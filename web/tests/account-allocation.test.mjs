@@ -82,3 +82,25 @@ test('legacy and strategy-free records share the exact display amount key', () =
     assert.equal(accountTradeKey(row).split('-').at(-2),strategy.startsWith('B') ? '1' : strategy.slice(0,1))
   }
 })
+
+test('latest quotes value restored and manual investing records consistently', () => {
+  for (const flag of ['collectingEntry', 'collectingSystemEntry']) {
+    const row = trade('VOO', { investmentType: 'long_term', [flag]: true,
+      investmentAmount: 900000, buyPrice: '$100', currentPrice: '$100' })
+    for (const [quote, expected] of [['$110',90000], ['$90',-90000]]) {
+      const result = calculate([row], [{ticker:'VOO',currentPrice:quote}], [], settings(), 'long_term', undefined, '2026-10-17T00:00:00Z')
+      assert.equal(result.unrealizedProfitAmount, expected)
+      assert.equal(result.profitAmount, expected)
+      assert.equal(result.positionValue, 900000 + expected)
+    }
+  }
+})
+
+test('missing current quotes fall back to a valid stored quote; closed returns stay realized', () => {
+  const row = trade('VOO', { investmentAmount: 1000000, currentPrice: '$110' })
+  for (const quote of [undefined, '-', '', '$0', 'Infinity']) {
+    assert.equal(calc([row], settings(), [{ticker:'VOO',currentPrice:quote}]).profitAmount, 100000)
+  }
+  const closed = {...row,status:'익절',sellDate:'2026.10.16',returnPct:10}
+  assert.equal(calc([closed],settings(),[{ticker:'VOO',currentPrice:'$150'}]).realizedProfitAmount,100000)
+})

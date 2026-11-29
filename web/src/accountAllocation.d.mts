@@ -9,5 +9,6 @@ export function calculateAccountPortfolio<T>(trades: T[], stocks: unknown[], tre
 export function normalizeAccountSettings(settings?: unknown): unknown
 
 export function accountTradeKey(trade: unknown): string
+export function currentTradePrice(trade: { ticker: string; currentPrice?: string }, stocks?: { ticker: string; currentPrice?: string }[]): string
 
 export function swingRiskGroupOverride(ticker: string): string | null

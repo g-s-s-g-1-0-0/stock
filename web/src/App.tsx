@@ -11,7 +11,7 @@ import { isSupabaseConfigured, supabase, userDisplayName } from './supabase'
 import { isUsagePage, seoulDate } from './usageMetrics'
 import { compareTradeSignals } from './tradeOrder'
 import { createReadRecovery } from './readRecovery'
-import { calculateAccountPortfolio, accountTradeKey, swingRiskGroupOverride } from './accountAllocation.mjs'
+import { calculateAccountPortfolio, accountTradeKey, currentTradePrice, swingRiskGroupOverride } from './accountAllocation.mjs'
 
 type Market = 'KR' | 'US'
 type Valuation = '저평가' | '보통' | '고평가' | '판단 불가'
@@ -3834,14 +3834,14 @@ function amountDraftValue(value: string) {
 
 function currentReturnPct(trade: TradeLog, stocks: Stock[] = searchUniverse) {
   const buyPrice = parsePriceValue(trade.buyPrice)
-  const currentPrice = parsePriceValue(trade.currentPrice || stocks.find((stock) => stock.ticker === trade.ticker)?.currentPrice || '')
+  const currentPrice = parsePriceValue(tradeCurrentPriceText(trade, stocks))
 
   if (!buyPrice || currentPrice === null) return null
   return ((currentPrice - buyPrice) / buyPrice) * 100
 }
 
 function tradeCurrentPriceText(trade: TradeLog, stocks: Stock[] = searchUniverse) {
-  return trade.currentPrice || stocks.find((stock) => stock.ticker === trade.ticker)?.currentPrice || '-'
+  return currentTradePrice(trade, stocks)
 }
 
 function displayedTradeReturnPct(trade: TradeLog, stocks: Stock[] = searchUniverse) {
@@ -9361,7 +9361,6 @@ function App() {
     if (targetTrades.length === 0) return
 
     setHoldingLiquidationDrafts(targetTrades.map((trade) => {
-      const fallbackStock = apiStocks.find((stock) => stock.ticker === trade.ticker)
       return {
         key: tradeKey(trade),
         ticker: trade.ticker,
@@ -9369,7 +9368,7 @@ function App() {
         buyDate: trade.buyDate,
         buyPrice: trade.buyPrice === '-' ? '' : trade.buyPrice,
         sellDate: todayTradeDateString(),
-        sellPrice: trade.currentPrice || fallbackStock?.currentPrice || '',
+        sellPrice: tradeCurrentPriceText(trade, apiStocks).replace(/^-$/, ''),
       }
     }))
     setIsHoldingLiquidationOpen(true)

@@ -69,6 +69,10 @@ const trendThemeRules = [
 
 const SWING_RISK_GROUP_MAX_PERCENT = 20
 const price = (value) => Number(String(value || '').replace(/[^0-9.-]/g, '')) || 0
+export function currentTradePrice(trade, stocks = []) {
+  const latest = stocks.find((stock) => stock.ticker === trade.ticker)?.currentPrice
+  return [latest, trade.currentPrice].find((value) => Number.isFinite(price(value)) && price(value) > 0) || '-'
+}
 const parseTradeDate = (value) => Date.parse(String(value || '').replaceAll('.', '-').slice(0, 10)) || 0
 const tradeDateObject = (value) => new Date(parseTradeDate(value))
 export function accountTradeKey(trade) {
@@ -121,7 +125,7 @@ const allocationWeightsForProfile = (type, settings) => settings.allocationByInv
 function displayedTradeReturnPct(trade, stocks) {
   if (!['보유 중','매수 보류'].includes(trade.status)) return trade.returnPct || 0
   const entry = price(trade.buyPrice)
-  const current = price(trade.currentPrice || stocks.find((s) => s.ticker === trade.ticker)?.currentPrice)
+  const current = price(currentTradePrice(trade, stocks))
   return entry && current ? (current / entry - 1) * 100 : 0
 }
 export function normalizeAccountSettings(candidate = {}) {
