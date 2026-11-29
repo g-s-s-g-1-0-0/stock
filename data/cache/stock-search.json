@@ -2,8 +2,8 @@
   "meta": {
     "kind": "stock-search",
     "schedule": "derived",
-    "updatedAt": "2026-11-29T13:52:03+00:00",
-    "lastSuccessfulRun": "2026-11-29T13:52:03+00:00",
+    "updatedAt": "2026-11-29T14:51:45+00:00",
+    "lastSuccessfulRun": "2026-11-29T14:51:45+00:00",
     "failedReason": null
   },
   "rows": [
@@ -2528,6 +2528,13 @@
       "industry": "바이오, 제약·헬스케어"
     },
     {
+      "ticker": "0061P0",
+      "name": "에이치스틸",
+      "market": "KR",
+      "category": "성장주",
+      "industry": "비철금속, 구리·알루미늄, 산업 소재"
+    },
+    {
       "ticker": "0061Z0",
       "name": "RISE 단기특수은행채액티브",
       "market": "KR",
@@ -4248,13 +4255,6 @@
       "market": "KR",
       "category": "가치주",
       "industry": "자동차, 전기차, 모빌리티"
-    },
-    {
-      "ticker": "0122W0",
-      "name": "RISE 26-11 회사채(AA-이상)액티브",
-      "market": "KR",
-      "category": "스윙주",
-      "industry": "RISE 26-11 회사채(AA-이상)액티브 ETF"
     },
     {
       "ticker": "012320",
@@ -7160,6 +7160,20 @@
       "market": "KR",
       "category": "성장주",
       "industry": "뷰티테크, 화장품·건기식, D2C 브랜드"
+    },
+    {
+      "ticker": "0270V0",
+      "name": "PLUS 글로벌AI병목인프라액티브",
+      "market": "KR",
+      "category": "스윙주",
+      "industry": "PLUS 글로벌AI병목인프라액티브 ETF"
+    },
+    {
+      "ticker": "0271B0",
+      "name": "TIGER 글로벌LLM액티브",
+      "market": "KR",
+      "category": "스윙주",
+      "industry": "TIGER 글로벌LLM액티브 ETF"
     },
     {
       "ticker": "027360",
@@ -15447,7 +15461,7 @@
       "name": "아이진",
       "market": "KR",
       "category": "성장주",
-      "industry": "당뇨성망막병증 치료제, 욕창치료제, 대상포진백신, 코로나19 예방백신"
+      "industry": "수막구균예방백신, mRNA백신, 보툴리눔톡신"
     },
     {
       "ticker": "185680",
@@ -16809,7 +16823,7 @@
     },
     {
       "ticker": "223310",
-      "name": "사토시홀딩스",
+      "name": "한국첨단솔루션",
       "market": "KR",
       "category": "혼합주",
       "industry": "소비재, 식품·유통, 브랜드 커머스"
@@ -20162,7 +20176,7 @@
     },
     {
       "ticker": "309930",
-      "name": "조이웍스앤코",
+      "name": "온길 넥스트",
       "market": "KR",
       "category": "혼합주",
       "industry": "소비재, 식품·유통, 브랜드 커머스"
@@ -25992,13 +26006,6 @@
       "industry": "에셋플러스 차이나일등기업포커스10액티브 ETF"
     },
     {
-      "ticker": "474930",
-      "name": "신한제13호스팩",
-      "market": "KR",
-      "category": "가치주",
-      "industry": "금융, 은행·보험·증권, 지주회사"
-    },
-    {
       "ticker": "475040",
       "name": "스트라드비젼",
       "market": "KR",
@@ -27497,6 +27504,13 @@
       "industry": "HANARO 바이오코리아액티브 ETF"
     },
     {
+      "ticker": "498150",
+      "name": "엠비디",
+      "market": "KR",
+      "category": "성장주",
+      "industry": "바이오, 제약·헬스케어"
+    },
+    {
       "ticker": "498180",
       "name": "파워 종합채권(AA-이상)액티브",
       "market": "KR",
@@ -27782,20 +27796,6 @@
       "market": "KR",
       "category": "스윙주",
       "industry": "대신 인버스 2X 미국달러 선물 2배 레버리지 인버스 ETF"
-    },
-    {
-      "ticker": "520046",
-      "name": "미래에셋 레버리지 옥수수 선물 ETN",
-      "market": "KR",
-      "category": "스윙주",
-      "industry": "미래에셋 레버리지 옥수수 선물 ETF"
-    },
-    {
-      "ticker": "520047",
-      "name": "미래에셋 인버스 2X 옥수수 선물 ETN",
-      "market": "KR",
-      "category": "스윙주",
-      "industry": "미래에셋 인버스 2X 옥수수 선물 2배 레버리지 인버스 ETF"
     },
     {
       "ticker": "520054",
@@ -29352,27 +29352,6 @@
       "industry": "채권·국채 2배 레버리지 인버스 ETF"
     },
     {
-      "ticker": "610034",
-      "name": "메리츠 대표 농산물 선물 ETN(H)",
-      "market": "KR",
-      "category": "스윙주",
-      "industry": "메리츠 대표 농산물 선물 (H) ETF"
-    },
-    {
-      "ticker": "610035",
-      "name": "메리츠 레버리지 대표 농산물 선물 ETN(H)",
-      "market": "KR",
-      "category": "스윙주",
-      "industry": "메리츠 레버리지 대표 농산물 선물 (H) ETF"
-    },
-    {
-      "ticker": "610036",
-      "name": "메리츠 인버스 2X 대표 농산물 선물 ETN(H)",
-      "market": "KR",
-      "category": "스윙주",
-      "industry": "메리츠 인버스 2X 대표 농산물 선물 (H) 2배 레버리지 인버스 ETF"
-    },
-    {
       "ticker": "610037",
       "name": "메리츠 미국채30년 ETN(H)",
       "market": "KR",
@@ -29833,34 +29812,6 @@
       "market": "KR",
       "category": "스윙주",
       "industry": "메리츠 인버스2X 대표농산물 선물 (H) B 인버스 ETF"
-    },
-    {
-      "ticker": "700011",
-      "name": "하나 레버리지 옥수수 선물 ETN(H)",
-      "market": "KR",
-      "category": "스윙주",
-      "industry": "하나 레버리지 옥수수 선물 (H) ETF"
-    },
-    {
-      "ticker": "700012",
-      "name": "하나 인버스 2X 옥수수 선물 ETN(H)",
-      "market": "KR",
-      "category": "스윙주",
-      "industry": "하나 인버스 2X 옥수수 선물 (H) 2배 레버리지 인버스 ETF"
-    },
-    {
-      "ticker": "700013",
-      "name": "하나 레버리지 콩 선물 ETN(H)",
-      "market": "KR",
-      "category": "스윙주",
-      "industry": "하나 레버리지 콩 선물 (H) ETF"
-    },
-    {
-      "ticker": "700014",
-      "name": "하나 인버스 2X 콩 선물 ETN(H)",
-      "market": "KR",
-      "category": "스윙주",
-      "industry": "하나 인버스 2X 콩 선물 (H) 2배 레버리지 인버스 ETF"
     },
     {
       "ticker": "700017",
@@ -32271,6 +32222,13 @@
       "industry": "First Active Factor Large Cap ETF"
     },
     {
+      "ticker": "AFLR",
+      "name": "Aligned Pathway Flourishing ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Aligned Pathway Flourishing ETF"
+    },
+    {
       "ticker": "AFMC",
       "name": "First Trust Active Factor Mid Cap ETF",
       "market": "US",
@@ -32936,6 +32894,13 @@
       "industry": "소프트웨어·클라우드, AI 플랫폼"
     },
     {
+      "ticker": "AIL",
+      "name": "GraniteShares 2x Long Anthropic Daily ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "GraniteShares 2x Long Anthropic 2배 레버리지 ETF"
+    },
+    {
       "ticker": "AIM",
       "name": "AIM ImmunoTech",
       "market": "US",
@@ -33599,6 +33564,13 @@
       "market": "US",
       "category": "가치주",
       "industry": "금융, 은행·자산운용·증권"
+    },
+    {
+      "ticker": "ALLZ",
+      "name": "Zacks All-Cap Core ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Zacks All-Cap Core ETF"
     },
     {
       "ticker": "ALM",
@@ -34448,6 +34420,13 @@
       "industry": "바이오, 제약·헬스케어"
     },
     {
+      "ticker": "ANDD",
+      "name": "Leverage Shares 2X Short Anthropic Daily ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Leverage 2X Short Anthropic 2배 레버리지 인버스 ETF"
+    },
+    {
       "ticker": "ANDE",
       "name": "The Andersons",
       "market": "US",
@@ -34602,6 +34581,20 @@
       "industry": "바이오, 제약·헬스케어"
     },
     {
+      "ticker": "ANS",
+      "name": "GraniteShares 2x Short Anthropic Daily ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "GraniteShares 2x Short Anthropic 2배 레버리지 인버스 ETF"
+    },
+    {
+      "ticker": "ANSS",
+      "name": "Leverage Shares 1X Short Anthropic Daily ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Leverage 1X Short Anthropic 인버스 ETF"
+    },
+    {
       "ticker": "ANT",
       "name": "Anthropic, PBC Class A",
       "market": "US",
@@ -34616,6 +34609,48 @@
       "industry": "-"
     },
     {
+      "ticker": "ANTC",
+      "name": "Defiance 2X ANT Long Daily ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Defiance 2X ANT Long 2배 레버리지 ETF"
+    },
+    {
+      "ticker": "ANTD",
+      "name": "Direxion Daily Anthropic Bear 2X ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Anthropic 2X 2배 레버리지 인버스 ETF"
+    },
+    {
+      "ticker": "ANTO",
+      "name": "Direxion Daily Anthropic Bull 2X ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Anthropic 2X 2배 레버리지 ETF"
+    },
+    {
+      "ticker": "ANTQ",
+      "name": "Defiance 2X ANT Short Daily ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Defiance 2X ANT Short 2배 레버리지 인버스 ETF"
+    },
+    {
+      "ticker": "ANTT",
+      "name": "Tradr 2X Long Anthropic Daily ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Tradr 2X Long Anthropic 2배 레버리지 ETF"
+    },
+    {
+      "ticker": "ANTU",
+      "name": "ProShares Ultra Anthropic",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Anthropic ETF"
+    },
+    {
       "ticker": "ANTW",
       "name": "Anthropic AI Lab Ecosystem ETF",
       "market": "US",
@@ -34628,6 +34663,27 @@
       "market": "US",
       "category": "성장주",
       "industry": "바이오, 제약·헬스케어"
+    },
+    {
+      "ticker": "ANTY",
+      "name": "ProShares UltraShort Anthropic",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "UltraShort Anthropic 인버스 ETF"
+    },
+    {
+      "ticker": "ANTZ",
+      "name": "Tradr 2X Short Anthropic Daily ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Tradr 2X Short Anthropic 2배 레버리지 인버스 ETF"
+    },
+    {
+      "ticker": "ANUU",
+      "name": "Leverage Shares 2X Long Anthropic Daily ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Leverage 2X Long Anthropic 2배 레버리지 ETF"
     },
     {
       "ticker": "ANV",
@@ -36394,6 +36450,13 @@
       "industry": "-"
     },
     {
+      "ticker": "ATHX",
+      "name": "2x Anthropic ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "2x Anthropic 2배 레버리지 ETF"
+    },
+    {
       "ticker": "ATI",
       "name": "ATI",
       "market": "US",
@@ -37274,6 +37337,13 @@
       "market": "US",
       "category": "혼합주",
       "industry": "-"
+    },
+    {
+      "ticker": "AVZO",
+      "name": "Avenzo Therapeutics",
+      "market": "US",
+      "category": "성장주",
+      "industry": "바이오, 제약·헬스케어"
     },
     {
       "ticker": "AWAY",
@@ -39250,6 +39320,13 @@
       "industry": "BufferLABS US Equity Dynamic Buffer ETF"
     },
     {
+      "ticker": "BFLR",
+      "name": "BlueFlare",
+      "market": "US",
+      "category": "혼합주",
+      "industry": "-"
+    },
+    {
       "ticker": "BFLX",
       "name": "iShares Flexible Equity Active ETF",
       "market": "US",
@@ -39930,14 +40007,7 @@
     },
     {
       "ticker": "BIP",
-      "name": "Brookfield Infrastructure Partners LP Limited Partnership Units",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "스팩·권리증권, 이벤트성 상장상품"
-    },
-    {
-      "ticker": "BIPC",
-      "name": "Brookfield Infrastructure Corporation Brookfield Infrastructure",
+      "name": "Brookfield Infrastructure Partners Inc. Subordinate Voting Shares Class A",
       "market": "US",
       "category": "혼합주",
       "industry": "-"
@@ -40242,27 +40312,6 @@
       "market": "US",
       "category": "스윙주",
       "industry": "BNY Mellon Global Infrastructure Income ETF"
-    },
-    {
-      "ticker": "BKHA",
-      "name": "Black Hawk Acquisition Class A",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "스팩·권리증권, 이벤트성 상장상품"
-    },
-    {
-      "ticker": "BKHAR",
-      "name": "Black Hawk Acquisition Corporation - Rights",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "스팩·권리증권, 이벤트성 상장상품"
-    },
-    {
-      "ticker": "BKHAU",
-      "name": "Black Hawk Acquisition Corporation - Units",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "스팩·권리증권, 이벤트성 상장상품"
     },
     {
       "ticker": "BKHY",
@@ -41327,13 +41376,6 @@
       "market": "US",
       "category": "스윙주",
       "industry": "CapForce IBD Breakout Opportunities ETF"
-    },
-    {
-      "ticker": "BOW",
-      "name": "Bowhead Specialty Holdings",
-      "market": "US",
-      "category": "혼합주",
-      "industry": "-"
     },
     {
       "ticker": "BOX",
@@ -46145,6 +46187,13 @@
       "industry": "-"
     },
     {
+      "ticker": "CLAU",
+      "name": "T-REX 2X Long Anthropic Daily Target ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "T-REX 2X Long Anthropic Target 2배 레버리지 ETF"
+    },
+    {
       "ticker": "CLB",
       "name": "Core Laboratories",
       "market": "US",
@@ -46493,6 +46542,13 @@
       "market": "US",
       "category": "혼합주",
       "industry": "-"
+    },
+    {
+      "ticker": "CLYD",
+      "name": "Clywedog Therapeutics Holdings",
+      "market": "US",
+      "category": "성장주",
+      "industry": "바이오, 제약·헬스케어"
     },
     {
       "ticker": "CLYM",
@@ -47191,7 +47247,7 @@
       "ticker": "COIN",
       "name": "Coinbase Global Class A",
       "market": "US",
-      "category": "성장주",
+      "category": "스윙주",
       "industry": "가상화폐, 핀테크, 블록체인"
     },
     {
@@ -47410,13 +47466,6 @@
       "market": "US",
       "category": "스윙주",
       "industry": "Tweedy, Browne Insider + Value ETF"
-    },
-    {
-      "ticker": "COPZ",
-      "name": "Defiance Daily Target 2X Long Copper Miners ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "Defiance Target 2X Long Copper Miners 2배 레버리지 ETF"
     },
     {
       "ticker": "COR",
@@ -49541,10 +49590,10 @@
     },
     {
       "ticker": "CWT",
-      "name": "California Water Service Group",
+      "name": "Watermark Utilities",
       "market": "US",
-      "category": "혼합주",
-      "industry": "-"
+      "category": "성장주",
+      "industry": "전력 인프라, 유틸리티, 신재생·청정에너지"
     },
     {
       "ticker": "CWVX",
@@ -51549,6 +51598,13 @@
       "industry": "Global X Super Dividend ETF"
     },
     {
+      "ticker": "DIVA",
+      "name": "AB Equity Income ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "AB Equity Income ETF"
+    },
+    {
       "ticker": "DIVB",
       "name": "iShares Core Dividend ETF",
       "market": "US",
@@ -53068,13 +53124,6 @@
       "industry": "U.S. Defense ETF"
     },
     {
-      "ticker": "DV",
-      "name": "DoubleVerify Holdings",
-      "market": "US",
-      "category": "혼합주",
-      "industry": "-"
-    },
-    {
       "ticker": "DVA",
       "name": "DaVita",
       "market": "US",
@@ -53563,13 +53612,6 @@
       "market": "US",
       "category": "스윙주",
       "industry": "Global X E-commerce ETF"
-    },
-    {
-      "ticker": "EBMT",
-      "name": "Eagle Bancorp Montana",
-      "market": "US",
-      "category": "가치주",
-      "industry": "금융, 은행·자산운용·증권"
     },
     {
       "ticker": "EBND",
@@ -55231,6 +55273,13 @@
       "industry": "iShares Enhanced Large Cap Core Active ETF"
     },
     {
+      "ticker": "ENHV",
+      "name": "iShares Enhanced Large Cap Value Active ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "iShares Enhanced Large Cap Value Active ETF"
+    },
+    {
       "ticker": "ENIC",
       "name": "Enel Chile",
       "market": "US",
@@ -56734,6 +56783,20 @@
       "market": "US",
       "category": "혼합주",
       "industry": "-"
+    },
+    {
+      "ticker": "EVRL",
+      "name": "Everli Global Holdings Class A",
+      "market": "US",
+      "category": "혼합주",
+      "industry": "-"
+    },
+    {
+      "ticker": "EVRLW",
+      "name": "Everli Global Holdings - Warrant",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "스팩·권리증권, 이벤트성 상장상품"
     },
     {
       "ticker": "EVSB",
@@ -60278,13 +60341,6 @@
       "industry": "MicroSectors FANG Index 2X ETNs due Janu 2배 레버리지 ETF"
     },
     {
-      "ticker": "FNGR",
-      "name": "FingerMotion, Inc. - common stock",
-      "market": "US",
-      "category": "혼합주",
-      "industry": "-"
-    },
-    {
       "ticker": "FNGS",
       "name": "MicroSectors FANG ETNs due January 8, 2038",
       "market": "US",
@@ -63009,7 +63065,7 @@
     },
     {
       "ticker": "GFAI",
-      "name": "Guardforce AI",
+      "name": "Guardforce AI Class A",
       "market": "US",
       "category": "성장주",
       "industry": "소프트웨어·클라우드, AI 플랫폼"
@@ -64766,10 +64822,10 @@
     },
     {
       "ticker": "GRDX",
-      "name": "GridAI Technologies",
+      "name": "GridAI Power",
       "market": "US",
       "category": "성장주",
-      "industry": "소프트웨어·클라우드, AI 플랫폼"
+      "industry": "전력 인프라, 유틸리티, 신재생·청정에너지"
     },
     {
       "ticker": "GREK",
@@ -66326,13 +66382,6 @@
       "industry": "바이오, 제약·헬스케어"
     },
     {
-      "ticker": "HCTI",
-      "name": "Healthcare Triangle",
-      "market": "US",
-      "category": "성장주",
-      "industry": "바이오, 제약·헬스케어"
-    },
-    {
       "ticker": "HCWB",
       "name": "HCW Biologics",
       "market": "US",
@@ -67850,6 +67899,13 @@
       "market": "US",
       "category": "혼합주",
       "industry": "-"
+    },
+    {
+      "ticker": "HTOEU",
+      "name": "H2O America - Equity Units",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "스팩·권리증권, 이벤트성 상장상품"
     },
     {
       "ticker": "HTOO",
@@ -71457,27 +71513,6 @@
       "industry": "-"
     },
     {
-      "ticker": "IPFX",
-      "name": "Inflection Point Acquisition Corp. VI Class A",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "스팩·권리증권, 이벤트성 상장상품"
-    },
-    {
-      "ticker": "IPFXU",
-      "name": "Inflection Point Acquisition Corp. VI - Units",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "스팩·권리증권, 이벤트성 상장상품"
-    },
-    {
-      "ticker": "IPFXW",
-      "name": "Inflection Point Acquisition Corp. VI - Warrant",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "스팩·권리증권, 이벤트성 상장상품"
-    },
-    {
       "ticker": "IPGP",
       "name": "IPG Photonics",
       "market": "US",
@@ -72449,6 +72484,13 @@
       "market": "US",
       "category": "스윙주",
       "industry": "S&P500 지수 ETF"
+    },
+    {
+      "ticker": "IVEA",
+      "name": "Dan IVES Wedbush AI Autocallable Income ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Dan IVES Wedbush AI Autocallable Income ETF"
     },
     {
       "ticker": "IVEP",
@@ -74878,13 +74920,6 @@
       "market": "US",
       "category": "혼합주",
       "industry": "-"
-    },
-    {
-      "ticker": "KEEX",
-      "name": "Defiance Daily Target 2x Long KEEL ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "Defiance Target 2x Long KEEL 2배 레버리지 ETF"
     },
     {
       "ticker": "KELYA",
@@ -78910,27 +78945,6 @@
       "market": "US",
       "category": "혼합주",
       "industry": "-"
-    },
-    {
-      "ticker": "MACI",
-      "name": "Melar Acquisition Corp. I Class A",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "스팩·권리증권, 이벤트성 상장상품"
-    },
-    {
-      "ticker": "MACIU",
-      "name": "Melar Acquisition Corp. I - Unit",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "스팩·권리증권, 이벤트성 상장상품"
-    },
-    {
-      "ticker": "MACIW",
-      "name": "Melar Acquisition Corp. I - Warrant",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "스팩·권리증권, 이벤트성 상장상품"
     },
     {
       "ticker": "MADE",
@@ -84142,7 +84156,7 @@
     },
     {
       "ticker": "NCA",
-      "name": "Nuveen California Municipal Value Fund",
+      "name": "Nuveen California Municipal Income Fund",
       "market": "US",
       "category": "혼합주",
       "industry": "-"
@@ -85465,7 +85479,7 @@
     },
     {
       "ticker": "NNY",
-      "name": "Nuveen New York Municipal Value Fund",
+      "name": "Nuveen New York Municipal Income Fund",
       "market": "US",
       "category": "혼합주",
       "industry": "-"
@@ -87370,6 +87384,13 @@
     {
       "ticker": "OBK",
       "name": "Origin Bancorp",
+      "market": "US",
+      "category": "가치주",
+      "industry": "금융, 은행·자산운용·증권"
+    },
+    {
+      "ticker": "OBMT",
+      "name": "Opportunity Bancorp",
       "market": "US",
       "category": "가치주",
       "industry": "금융, 은행·자산운용·증권"
@@ -89718,13 +89739,6 @@
       "market": "US",
       "category": "혼합주",
       "industry": "-"
-    },
-    {
-      "ticker": "PASG",
-      "name": "Passage Bio",
-      "market": "US",
-      "category": "성장주",
-      "industry": "바이오, 제약·헬스케어"
     },
     {
       "ticker": "PASW",
@@ -95306,6 +95320,13 @@
       "industry": "솔라나 2배 레버리지 ETF(일일 2배)"
     },
     {
+      "ticker": "QSPC",
+      "name": "Quantum Space, Inc. -1 Class A",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "스팩·권리증권, 이벤트성 상장상품"
+    },
+    {
       "ticker": "QSPT",
       "name": "FT Vest Nasdaq-100 Buffer ETF - September",
       "market": "US",
@@ -96004,13 +96025,6 @@
       "market": "US",
       "category": "혼합주",
       "industry": "-"
-    },
-    {
-      "ticker": "RCAX",
-      "name": "Defiance Daily Target 2x Long RCAT ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "Defiance Target 2x Long RCAT 2배 레버리지 ETF"
     },
     {
       "ticker": "RCBC",
@@ -97336,13 +97350,6 @@
       "industry": "Defiance Target 2X Long RKLB 2배 레버리지 ETF"
     },
     {
-      "ticker": "RKNG",
-      "name": "Defiance Retail Kings ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "Defiance Retail Kings ETF"
-    },
-    {
       "ticker": "RKSG",
       "name": "Ruk Strategic Growth ETF",
       "market": "US",
@@ -97432,13 +97439,6 @@
       "market": "US",
       "category": "스윙주",
       "industry": "State Street Multi-Asset Real Return ETF"
-    },
-    {
-      "ticker": "RLYB",
-      "name": "Rallybio",
-      "market": "US",
-      "category": "성장주",
-      "industry": "바이오, 제약·헬스케어"
     },
     {
       "ticker": "RM",
@@ -97618,6 +97618,13 @@
     {
       "ticker": "RMTI",
       "name": "Rockwell Medical",
+      "market": "US",
+      "category": "성장주",
+      "industry": "바이오, 제약·헬스케어"
+    },
+    {
+      "ticker": "RMTX",
+      "name": "Remix Therapeutics",
       "market": "US",
       "category": "성장주",
       "industry": "바이오, 제약·헬스케어"
@@ -99084,13 +99091,6 @@
       "market": "US",
       "category": "가치주",
       "industry": "보험·금융, 배당형 가치주"
-    },
-    {
-      "ticker": "SAFX",
-      "name": "XCF Global Class A",
-      "market": "US",
-      "category": "혼합주",
-      "industry": "-"
     },
     {
       "ticker": "SAGP",
@@ -100956,10 +100956,10 @@
     },
     {
       "ticker": "SGLY",
-      "name": "Singularity Future Technology",
+      "name": "Compower",
       "market": "US",
-      "category": "혼합주",
-      "industry": "-"
+      "category": "성장주",
+      "industry": "전력 인프라, 유틸리티, 신재생·청정에너지"
     },
     {
       "ticker": "SGML",
@@ -103377,13 +103377,6 @@
       "industry": "Defiance Target 2X Long SOUN 2배 레버리지 ETF"
     },
     {
-      "ticker": "SOVF",
-      "name": "Sovereign's Capital Flourish Fund",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "Sovereign's Capital Flourish ETF"
-    },
-    {
       "ticker": "SOWG",
       "name": "Sow Good",
       "market": "US",
@@ -104481,13 +104474,6 @@
       "market": "US",
       "category": "스윙주",
       "industry": "State Street Blackstone Senior Loan ETF"
-    },
-    {
-      "ticker": "SROI",
-      "name": "Calamos Antetokounmpo Global Sustainable Equities ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "Calamos Antetokounmpo Global Sustainable ETF"
     },
     {
       "ticker": "SRPT",
@@ -112995,6 +112981,13 @@
       "industry": "-"
     },
     {
+      "ticker": "VESI",
+      "name": "Vesicor Therapeutics Holdings Class A",
+      "market": "US",
+      "category": "성장주",
+      "industry": "바이오, 제약·헬스케어"
+    },
+    {
       "ticker": "VET",
       "name": "Vermilion Energy Inc. Common",
       "market": "US",
@@ -114603,13 +114596,6 @@
       "market": "US",
       "category": "스윙주",
       "industry": "Vanguard Morningstar Large-Cap ETF"
-    },
-    {
-      "ticker": "VVOS",
-      "name": "Vivos Therapeutics",
-      "market": "US",
-      "category": "성장주",
-      "industry": "바이오, 제약·헬스케어"
     },
     {
       "ticker": "VVPL",
@@ -118427,6 +118413,13 @@
       "industry": "FTSE China 3X 3배 레버리지 인버스 ETF"
     },
     {
+      "ticker": "YANT",
+      "name": "YieldMax ANT Option Income Strategy ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "YieldMax ANT Option Income Strategy ETF"
+    },
+    {
       "ticker": "YARW",
       "name": "Yarrow Bioscience",
       "market": "US",
@@ -119036,6 +119029,13 @@
       "industry": "-"
     },
     {
+      "ticker": "ZCAP",
+      "name": "Zacks Small-Cap Core ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "Zacks Small-Cap Core ETF"
+    },
+    {
       "ticker": "ZCBA",
       "name": "Global X Zero Coupon Bond 2030 ETF",
       "market": "US",
@@ -119139,6 +119139,13 @@
       "market": "US",
       "category": "스윙주",
       "industry": "Zacks Earnings Consistent Portfolio ETF"
+    },
+    {
+      "ticker": "ZECX",
+      "name": "2x ZCSH ETF",
+      "market": "US",
+      "category": "스윙주",
+      "industry": "2x ZCSH 2배 레버리지 ETF"
     },
     {
       "ticker": "ZENA",
