@@ -75,7 +75,7 @@ class CollectingNotificationsTest(TestCase):
         self.settings["accounts"].append({**self.settings["accounts"][0], "id": "isa", "nickname": "ISA"})
         self.trades.append({
             "collectingEntry": True, "collectingRecordedAt": self.now.isoformat(), "slotId": "actual",
-            "ticker": "VOO", "buyPrice": "$100", "investmentAmount": 350000, "strategy": "월 정기매수",
+            "ticker": "VOO", "buyPrice": "$100", "investmentAmount": 350000, "strategy": "공포 구간 매수 (선택)",
         })
         self.assertEqual(collecting.send_collecting_notifications(self.now), 1)
         body = self.send.call_args.args[2]
@@ -118,3 +118,67 @@ class CollectingNotificationsTest(TestCase):
         self.assertEqual(trade["status"], "보유 중")
         self.assertEqual(trade["investmentAmount"], 350000)
         self.assertIn("계획 금액 350,000원", self.send.call_args.args[2])
+
+    def test_continuous_fear_repeats_after_price_or_time_without_release(self):
+        self.settings["accounts"][0]["buyTiming"] = "월말"
+        self.assertEqual(collecting.send_collecting_notifications(self.now), 1)
+        self.stock["currentPrice"] = "$97"
+        self.assertEqual(collecting.send_collecting_notifications(self.now + timedelta(hours=47)), 0)
+        self.assertEqual(collecting.send_collecting_notifications(self.now + timedelta(hours=48)), 1)
+        self.assertEqual(collecting.send_collecting_notifications(self.now + timedelta(hours=50)), 0)
+        self.stock["currentPrice"] = "$100"
+        later = self.now + timedelta(days=17)
+        self.assertEqual(collecting.send_collecting_notifications(later), 1)
+        self.assertEqual(collecting.send_collecting_notifications(later), 0)
+
+    def test_strategy_cooldowns_are_independent(self):
+        self.settings["accounts"][0]["buyTiming"] = "월말"
+        self.assertEqual(collecting.send_collecting_notifications(self.now), 1)
+        self.stock.update(opinion="매수", strategies=["1."])
+        self.assertEqual(collecting.send_collecting_notifications(self.now + timedelta(hours=2)), 1)
+        body = self.send.call_args.args[2]
+        self.assertIn("전략 3", body)
+        self.assertNotIn("전략 2 공포", body)
+        self.assertEqual(collecting.send_collecting_notifications(self.now + timedelta(hours=4)), 0)
+
+    def test_monthly_signal_does_not_reset_optional_cooldown(self):
+        self.assertEqual(collecting.send_collecting_notifications(self.now), 1)
+        self.stock["currentPrice"] = "$97"
+        self.assertEqual(collecting.send_collecting_notifications(self.now + timedelta(days=2)), 1)
+
+    def test_expired_cooldown_still_requires_current_condition(self):
+        self.settings["accounts"][0]["buyTiming"] = "월말"
+        self.assertEqual(collecting.send_collecting_notifications(self.now), 1)
+        self.snapshot = {"VIX (변동성지수)": "19", "CNN 공포·탐욕지수": "50"}
+        collecting.send_collecting_notifications(self.now + timedelta(days=15))
+        self.assertEqual(collecting.send_collecting_notifications(self.now + timedelta(days=16)), 0)
+
+    def test_fresh_entry_codes_ignore_shared_watch_opinion(self):
+        self.settings["accounts"][0]["buyTiming"] = "월말"
+        self.snapshot = {"VIX (변동성지수)": "19", "CNN 공포·탐욕지수": "50"}
+        with patch.object(notifications, "technical_rows_by_ticker", return_value={"VOO": {"collectingEntrySignalCodes": ["1"]}}):
+            self.assertEqual(collecting.send_collecting_notifications(self.now), 1)
+        self.assertIn("전략 3", self.send.call_args.args[2])
+
+    def test_empty_fresh_entry_codes_do_not_reuse_holding_buy(self):
+        self.settings["accounts"][0]["buyTiming"] = "월말"
+        self.snapshot = {"VIX (변동성지수)": "19", "CNN 공포·탐욕지수": "50"}
+        self.stock.update(opinion="매수", strategies=["1."])
+        with patch.object(notifications, "technical_rows_by_ticker", return_value={"VOO": {"collectingEntrySignalCodes": []}}):
+            self.assertEqual(collecting.send_collecting_notifications(self.now), 0)
+
+    def test_operator_records_each_strategy_at_the_signal_price(self):
+        self.settings["accounts"][0]["buyTiming"] = "월말"
+        self.stock.update(opinion="매수", strategies=["1."])
+        recipient = notifications.Recipient("owner", "example@example.invalid", True, {})
+        trade_path = self.state_path.with_name("trade-logs.json")
+        with patch.dict("os.environ", {"ADMIN_EMAILS": recipient.email}), \
+             patch.object(notifications, "load_recipients", return_value=[recipient]), \
+             patch.object(notifications, "DEFAULT_CURRENT_TRADE_LOGS", trade_path), \
+             patch.object(collecting, "write_trade_logs", side_effect=lambda payload: notifications.write_json(trade_path, payload)):
+            self.assertEqual(collecting.send_collecting_notifications(self.now), 1)
+            self.assertEqual(collecting.send_collecting_notifications(self.now), 0)
+        rows = notifications.read_json(trade_path)["rows"]
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(len({row["slotId"] for row in rows}), 2)
+        self.assertEqual({row["buyPrice"] for row in rows}, {"$100"})

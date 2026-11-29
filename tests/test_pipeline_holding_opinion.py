@@ -261,3 +261,22 @@ def test_unheld_strategy4_does_not_buy_above_ma200(monkeypatch):
         STOCK, qqq_market_state={**RECOVERY_MARKET, "isRecoveryMarket": False,
                                 "regimeLabel": "정상장", "premiumPercent": 5.0}, vix=15)
     assert result["opinion"] == "관망"
+
+
+def test_collecting_fresh_entry_does_not_reuse_relaxed_holding_vix(monkeypatch):
+    patch_sources(monkeypatch, strategy1_hold_row())
+    market = {**RECOVERY_MARKET, "premiumPercent": -4.0, "isRecoveryMarket": False}
+    result = pipeline.latest_technical_row(
+        STOCK, qqq_market_state=market, vix=20.0, holding_strategy_type="1", season_open=True,
+    )
+    assert result["opinion"] == "매수"
+    assert result["collectingEntrySignalCodes"] == []
+    result = pipeline.latest_technical_row(
+        STOCK, qqq_market_state=market, vix=28.0, holding_strategy_type="1", season_open=True,
+    )
+    assert result["collectingEntrySignalCodes"] == ["1"]
+    result = pipeline.latest_technical_row(
+        STOCK, qqq_market_state=market, vix=28.0, holding_strategy_type="1", season_open=True,
+        market_event="CPI",
+    )
+    assert result["collectingEntrySignalCodes"] == []

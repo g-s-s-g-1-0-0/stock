@@ -11024,7 +11024,7 @@ function App() {
         <section className={`panel trading-log-panel ${shouldDimPanelsForFirstVisitGuide ? 'dimmed-panel' : ''}`}>
           <div className="log-header">
             <div className="log-title-row">
-              <h2>트레이딩 로그</h2>
+              <h2>{isLongTermInvestor ? '투자 로그' : '트레이딩 로그'}</h2>
               <div className="strategy-filter" aria-label="전략 필터">
                 <StrategyCriteriaLauncher investmentType={displayedInvestmentType} />
                 {['전체', ...activeStrategyFilters].map((code) => (
@@ -11081,7 +11081,7 @@ function App() {
                   <th className="home-name-header">
                     <span>종목명</span>
                     <button
-                      aria-label={isTradingPinned ? '트레이딩로그 종목명 고정 끄기' : '트레이딩로그 종목명 고정 켜기'}
+                      aria-label={`${isLongTermInvestor ? '투자 로그' : '트레이딩 로그'} 종목명 고정 ${isTradingPinned ? '끄기' : '켜기'}`}
                       aria-pressed={isTradingPinned}
                       className={`home-pin-toggle ${isTradingPinned ? 'active' : ''}`}
                       title={isTradingPinned ? '종목명 고정 끄기' : '종목명 고정 켜기'}

@@ -1,0 +1,70 @@
+name: Recover value investing signals
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Restore audited historical signals and email the operator"
+        type: boolean
+        default: false
+      end:
+        description: "Last affected published snapshot (UTC ISO timestamp)"
+        type: string
+        required: true
+        default: "2026-11-29T05:00:00+00:00"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: main-writers
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+      SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      SMTP_PORT: ${{ secrets.SMTP_PORT }}
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      SMTP_FROM: ${{ secrets.SMTP_FROM }}
+      SMTP_FROM_NAME: ${{ secrets.SMTP_FROM_NAME }}
+      EMAIL_PROVIDER: ${{ secrets.EMAIL_PROVIDER }}
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      WEB_APP_URL: ${{ secrets.WEB_APP_URL }}
+      NOTIFICATION_UNSUBSCRIBE_SECRET: ${{ secrets.NOTIFICATION_UNSUBSCRIBE_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Load latest published data
+        run: bash scripts/publish_live_data.sh --overlay
+      - name: Install exchange calendars
+        run: pip install --disable-pip-version-check exchange-calendars==4.11.1
+      - name: Replay historical signals
+        env:
+          APPLY_RECOVERY: ${{ inputs.apply }}
+          RECOVERY_END: ${{ inputs.end }}
+        run: |
+          if [ "$APPLY_RECOVERY" = "true" ]; then
+            python -m scripts.recover_collecting_signals --end "$RECOVERY_END" --apply
+          else
+            python -m scripts.recover_collecting_signals --end "$RECOVERY_END"
+          fi
+      - name: Publish recovered state
+        if: ${{ always() && inputs.apply }}
+        run: |
+          git add data/cache/web-notification-state.json data/cache/trade-logs.json web/public/api/trade-logs.json
+          bash scripts/publish_live_data.sh "Recover missed value investing signals"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: collecting-recovery-report
+          path: collecting-recovery-report.json
+          retention-days: 7

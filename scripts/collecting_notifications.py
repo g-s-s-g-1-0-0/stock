@@ -86,9 +86,11 @@ def target_conditions(settings, stocks, technical, fear, now):
                 codes.append("1")
             if fear:
                 codes.append("2")
-            if stock.get("opinion") == "매수":
-                entry = notifications.buy_strategy_codes(stock, technical.get(ticker, {}))
-                codes.extend(code for source, code in (("1", "3"), ("2", "4")) if source in entry)
+            row = technical.get(ticker, {})
+            entry = row.get("collectingEntrySignalCodes")
+            if entry is None:
+                entry = notifications.buy_strategy_codes(stock, row) if stock.get("opinion") == "매수" else []
+            codes.extend(code for source, code in (("1", "3"), ("2", "4")) if source in entry)
             budget = planned_amount(settings, account, percent)
             yield account_id, ticker, local_now, codes, budget
 
@@ -107,7 +109,7 @@ def operator_signal_row(account, ticker, stock, code, budget, now):
     account_id = account["id"]
     ready = budget is not None and budget > 0 and positive_price(stock.get("currentPrice")) is not None
     return {
-        "slotId": private_key(day, "operator-collecting", account_id, ticker),
+        "slotId": private_key(day, "operator-collecting", account_id, ticker, code),
         "investmentType": "long_term",
         "investmentAccountId": account_id,
         "investmentAccountName": account.get("nickname") or "계좌",
@@ -165,6 +167,12 @@ def repeat_buy_allowed(previous, price, market, now):
             return True
         month = (month.replace(day=28) + timedelta(days=4)).replace(day=1)
     return bool(reference_price and price and price <= reference_price * (1 - REENTRY_DROP))
+
+
+def collecting_strategy_code(strategy):
+    return next((code for code, label in STRATEGIES.items() if strategy == label),
+                {"1. 시장 공포 저점 진입": "3",
+                 "2. 상승 추세 이평선 눌림목": "4", "간편 공포 매수": "2"}.get(strategy))
 
 
 def strategy_criterion(code, account, settings, stock):
@@ -326,7 +334,7 @@ def send_collecting_notifications(now: datetime | None = None) -> int:
                 continue
             account_id = trade.get("investmentAccountId") or "default"
             ticker = str(trade.get("ticker") or "").strip().upper()
-            target = (account_id, ticker)
+            target = (account_id, ticker, collecting_strategy_code(trade.get("strategy")))
             previous = actual_buys.get(target)
             if previous is None or recorded > previous[0]:
                 actual_buys[target] = (recorded, positive_price(trade.get("buyPrice")))
@@ -346,44 +354,42 @@ def send_collecting_notifications(now: datetime | None = None) -> int:
         for account_id, ticker, local, codes, budget in target_conditions(settings, stocks, technical, fear, now):
             stock = stocks[ticker]
             market = stock["market"]
-            target_key = private_key("buy", owner_id, account_id, ticker)
-            last = last_buy.get(target_key, {})
-            last_time = date_time(last.get("at"))
-            previous = (last_time, positive_price(last.get("price"))) if last_time is not None else None
-            if previous is None:
-                for stamp in legacy_times:
-                    day = stamp.astimezone(local.tzinfo).date()
-                    if any(private_key(stamp.isoformat(), "signal", owner_id, f"{day}:{account_id}:{ticker}:{code}") in sent
-                           for code in ("2", "3", "4")):
-                        previous = (stamp, None)
-                        next_last_buy[target_key] = {"at": stamp.isoformat(), "price": None}
-                        break
-            actual = actual_buys.get((account_id, ticker))
-            if actual is not None and (previous is None or actual[0] >= previous[0]):
-                previous = actual
             price = positive_price(stock.get("currentPrice"))
-            bought = False
             if "1" in codes:
                 day = local.date().isoformat()
                 key = private_key(day, "signal", owner_id, f"{day}:{account_id}:{ticker}:1")
                 if key not in sent and key not in pending:
                     cards[account_id][ticker].append(("buy", "1", budget))
                     pending.add(key)
-                    bought = True
             optional_codes = ("2", "3", "4")
-            can_repeat = any(code in codes for code in optional_codes) and repeat_buy_allowed(
-                previous, price, market, now
-            )
             for code in optional_codes:
                 identity = private_key("active", owner_id, account_id, ticker, code)
+                target_key = private_key("buy", owner_id, account_id, ticker, code)
+                last = last_buy.get(target_key)
+                # Only an already-active strategy inherits the old shared cooldown.
+                if last is None and identity in active:
+                    last = last_buy.get(private_key("buy", owner_id, account_id, ticker))
+                if last is None:
+                    for stamp in legacy_times:
+                        day = stamp.astimezone(local.tzinfo).date()
+                        if private_key(stamp.isoformat(), "signal", owner_id, f"{day}:{account_id}:{ticker}:{code}") in sent:
+                            last = {"at": stamp.isoformat(), "price": None}
+                            break
+                last = last or {}
+                last_time = date_time(last.get("at"))
+                previous = (last_time, positive_price(last.get("price"))) if last_time is not None else None
+                actual = actual_buys.get((account_id, ticker, code))
+                if actual is not None and (previous is None or actual[0] >= previous[0]):
+                    previous = actual
+                can_repeat = repeat_buy_allowed(previous, price, market, now)
                 if code in codes:
-                    if identity not in active and can_repeat:
+                    if can_repeat:
                         key = private_key(now.isoformat(), "signal", identity)
                         if key not in sent and key not in pending:
                             cards[account_id][ticker].append(("buy", code, budget))
                             pending.add(key)
                             next_active.add(identity)
-                            bought = True
+                            next_last_buy[target_key] = {"at": now.isoformat(), "price": price}
                 elif identity in active:
                     if code == "2" and (vix is None or cnn is None):
                         continue
@@ -394,8 +400,6 @@ def send_collecting_notifications(now: datetime | None = None) -> int:
                         cards[account_id][ticker].append(("release", code, None))
                         pending.add(key)
                     next_active.discard(identity)
-            if bought:
-                next_last_buy[target_key] = {"at": now.isoformat(), "price": price}
 
         if pending:
             if operator:
@@ -403,7 +407,7 @@ def send_collecting_notifications(now: datetime | None = None) -> int:
                     operator_signal_row(accounts[account_id], ticker, stocks[ticker], entry[1], entry[2], now)
                     for account_id, tickers in cards.items()
                     for ticker, events in tickers.items()
-                    if (entry := next((event for event in events if event[0] == "buy"), None))
+                    for entry in events if entry[0] == "buy"
                 ]
                 if signals and append_operator_signals(operator_log, signals):
                     write_trade_logs(operator_log)
