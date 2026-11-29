@@ -109,7 +109,7 @@ def operator_signal_row(account, ticker, stock, code, budget, now):
     account_id = account["id"]
     ready = budget is not None and budget > 0 and positive_price(stock.get("currentPrice")) is not None
     return {
-        "slotId": private_key(now.isoformat(), "operator-collecting", account_id, ticker, code),
+        "slotId": private_key(day, "operator-collecting", account_id, ticker, code),
         "investmentType": "long_term",
         "investmentAccountId": account_id,
         "investmentAccountName": account.get("nickname") or "계좌",

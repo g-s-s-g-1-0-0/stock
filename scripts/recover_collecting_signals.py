@@ -144,6 +144,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--start", default="2026-11-09T00:00:00+00:00")
+    parser.add_argument("--end", required=True, help="Last affected published snapshot, with timezone")
     args = parser.parse_args()
     primary = next(email.strip().lower() for email in os.environ["ADMIN_EMAILS"].split(",") if email.strip())
     recipient = next(r for r in notifications.load_recipients() if r.is_admin and r.email.lower() == primary)
@@ -164,7 +165,9 @@ def main():
                     baselines[key] = trade
     if not baselines:
         raise RuntimeError("No recorded baseline holdings; refusing to infer historical targets")
-    end = datetime.now(timezone.utc)
+    end = collecting.date_time(args.end)
+    if end is None or end < start or end > datetime.now(timezone.utc):
+        raise ValueError("Recovery end must be between start and now")
     snapshots = published_snapshots(start, end, Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "collecting-replay")
     candidates, ledger = replay(baselines, snapshots, settings_rows[0].get("personal_trade_logs") or [])
     known = {row.get("slotId") for row in payload.get("rows", [])}

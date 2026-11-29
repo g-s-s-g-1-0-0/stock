@@ -7,6 +7,11 @@ on:
         description: "Restore audited historical signals and email the operator"
         type: boolean
         default: false
+      end:
+        description: "Last affected published snapshot (UTC ISO timestamp)"
+        type: string
+        required: true
+        default: "2026-11-29T05:00:00+00:00"
 
 permissions:
   contents: write
@@ -45,11 +50,12 @@ jobs:
       - name: Replay historical signals
         env:
           APPLY_RECOVERY: ${{ inputs.apply }}
+          RECOVERY_END: ${{ inputs.end }}
         run: |
           if [ "$APPLY_RECOVERY" = "true" ]; then
-            python -m scripts.recover_collecting_signals --apply
+            python -m scripts.recover_collecting_signals --end "$RECOVERY_END" --apply
           else
-            python -m scripts.recover_collecting_signals
+            python -m scripts.recover_collecting_signals --end "$RECOVERY_END"
           fi
       - name: Publish recovered state
         if: ${{ always() && inputs.apply }}
