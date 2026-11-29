@@ -1079,6 +1079,14 @@ def latest_technical_row(
         holding_signal_close=holding_signal_close,
         inverse=inverse,
     )
+    # Account investing evaluates fresh entries independently of shared swing holdings.
+    collecting_buy = evaluate_buy_condition(
+        ind, vix=vix, ixic_dist=ixic_dist, ixic_filter_active=ixic_filter_active,
+        nasdaq_buy_block_max=nasdaq_buy_block_max,
+        is_recovery_market=bool(qqq_market_state.get("isRecoveryMarket")) if qqq_market_state else False,
+        season_open=season_open, inverse=inverse,
+    )
+    collecting_code = collecting_buy.get("strategyType")
     event_watch_active = market_event != "당분간 없음"
     if event_watch_active:
         opinion = "관망"
@@ -1192,6 +1200,7 @@ def latest_technical_row(
         "marketEvent": market_event,
         "entryStrategy": strategy,
         "entrySignalCodes": ",".join(str(code) for code in entry_signal_codes if code),
+        "collectingEntrySignalCodes": [collecting_code] if not event_watch_active and collecting_code in {"1", "2"} else [],
         "entrySignals": ", ".join(strategy_display_name(code) for code in entry_signal_codes if code),
         "trendSignal": trend_signal,
         "tradingDates": [daily_price_date_label(value, stock["market"]) for value in row.get("tradingDates", [])],
