@@ -3547,6 +3547,7 @@ body.guest-personal-view .sheet-header-freeze {
 }
 
 .strategy-pill {
+  background: #e5e7eb;
   display: inline-flex;
   max-width: 270px;
   overflow: hidden;
