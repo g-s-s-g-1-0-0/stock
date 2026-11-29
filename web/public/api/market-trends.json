@@ -2,8 +2,8 @@
   "meta": {
     "kind": "market-trends",
     "schedule": "0 15 * * 0",
-    "updatedAt": "2026-11-29T14:51:45+00:00",
-    "lastSuccessfulRun": "2026-11-29T14:51:45+00:00",
+    "updatedAt": "2026-11-29T21:59:30+00:00",
+    "lastSuccessfulRun": "2026-11-29T21:59:30+00:00",
     "analysisStatus": "news-verified",
     "failedReason": null
   },
@@ -1789,40 +1789,68 @@
         "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징",
         "Communication | Communication, Services, Internet, Content, Information",
         "글로벌 K-뷰티 | K-뷰티, 뷰티테크, 홈 뷰티 디바이스, 글로벌 소비재, 글로벌",
-        "AI 데이터센터 | AI 데이터센터, 건설 노동, 미국",
-        "AI 쇼핑 에이전트 | AI 쇼핑 에이전트, Amazon, 경쟁",
-        "스페이스X | SpaceX, 주가 상승, 트위터 기부",
-        "스페이스X 스타링크 | Starlink, 유럽, 위성 공장",
-        "중국 반도체 | 중국 칩, 주가 급등, 중국 지원"
+        "인공지능 반도체 | Nvidia, AI, 칩",
+        "우주통신 | SpaceX, Starlink, 위성",
+        "K‑뷰티 | K‑beauty, 글로벌, 투자",
+        "AI 데이터센터 | AI, 데이터센터, 건설노동",
+        "사우디 비전2030 | 사우디, 비전2030, 지출"
       ],
-      "summary": "이번 주 시장은 주요 산업별 흐름이 엇갈렸습니다.",
+      "summary": "인공지능·우주·소비재 등 기술 중심 섹터가 활기를 띠며, 시장은 변동성 속에서도 성장 기대감이 확대되고 있습니다.",
       "newsEvidence": [
         {
-          "sector": "AI 반도체",
+          "sector": "인공지능 반도체",
           "articles": [
+            {
+              "title": "Chinese chip stocks notch biggest ever one-day gains as Beijing signals broader market support",
+              "url": "https://www.cnbc.com/2026/11/27/china-chip-stocks-beijing-market-support.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-11-27T10:13:44+00:00"
+            },
             {
               "title": "Jensen Huang's return did little to ease AI jitters. We used the weakness to buy",
               "url": "https://www.cnbc.com/investingclub/2026/11/27/jensen-huangs-return-did-little-to-ease-ai-jitters-we-bought-on-weakness.html",
-              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
               "publishedAt": "2026-11-27T18:46:20+00:00"
             },
             {
-              "title": "The Tech Download: Will Jensen Huang’s return be the spark the shaky AI market needs?",
-              "url": "https://www.cnbc.com/2026/11/27/tech-download-jensen-huang-ai-market.html",
+              "title": "Nvidia chip buyers told to rule out Chinese renters to purchase GPUs, sources say",
+              "url": "https://www.cnbc.com/2026/11/26/neoclouds-nvidia-china-ai.html",
               "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
-              "publishedAt": "2026-11-27T12:00:22+00:00"
-            },
-            {
-              "title": "S&P warns Nvidia credit rating could be cut over 'rising' management and governance risk",
-              "url": "https://www.cnbc.com/2026/11/26/nvidia-market-governance-risk.html",
-              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
-              "publishedAt": "2026-11-26T03:19:44+00:00"
+              "publishedAt": "2026-11-26T17:04:54+00:00"
             },
             {
               "title": "Nvidia sellers seek new buyers as U.S. curbs China AI chip access, sources tell CNBC",
               "url": "https://www.cnbc.com/2026/11/25/nvidia-china-ai-chip-remote-access.html",
               "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
               "publishedAt": "2026-11-25T17:28:24+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "우주통신",
+          "articles": [
+            {
+              "title": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
+              "url": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-11-29T20:10:34+00:00"
+            },
+            {
+              "title": "SpaceX wins FCC approval to deploy 1 million orbital data center satellites",
+              "url": "https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-11-26T02:35:39+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "K‑뷰티",
+          "articles": [
+            {
+              "title": "K-beauty’s global boom draws investors — but can the growth last?",
+              "url": "https://www.cnbc.com/2026/11/29/k-beauty-south-korea-us-investors.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-11-29T06:00:02+00:00"
             }
           ]
         },
@@ -1838,6 +1866,39 @@
           ]
         },
         {
+          "sector": "사우디 비전2030",
+          "articles": [
+            {
+              "title": "Saudi Arabia shifts Vision 2030 spending amid economic and security pressure",
+              "url": "https://www.cnbc.com/2026/11/28/saudi-arabia-vision-2030-spending.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-11-28T06:00:01+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "주식시장 전반",
+          "articles": [
+            {
+              "title": "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
+              "url": "https://www.cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-11-27T13:21:56+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "AI 의료 인력배치",
+          "articles": [
+            {
+              "title": "AI is tackling one of healthcare’s least glamorous problems: The staff rota",
+              "url": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-11-29T06:00:02+00:00"
+            }
+          ]
+        },
+        {
           "sector": "AI 쇼핑 에이전트",
           "articles": [
             {
@@ -1849,52 +1910,7 @@
           ]
         },
         {
-          "sector": "스페이스X",
-          "articles": [
-            {
-              "title": "SpaceX shares jump over 4% amid tech rally and after Musk says he will expand on Trump Account share donations",
-              "url": "https://www.cnbc.com/2026/11/27/spacex-shares-musk-donations.html",
-              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-              "publishedAt": "2026-11-27T18:24:06+00:00"
-            },
-            {
-              "title": "SpaceX, Musk pledge to donate a share each to active Trump Accounts",
-              "url": "https://www.cnbc.com/2026/11/25/spacex-musk-trump-account-stock.html",
-              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
-              "publishedAt": "2026-11-26T06:39:34+00:00"
-            },
-            {
-              "title": "SpaceX wins FCC approval to deploy 1 million orbital data center satellites",
-              "url": "https://www.cnbc.com/2026/11/25/spacex-fcc-satellite-approval.html",
-              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
-              "publishedAt": "2026-11-26T02:35:39+00:00"
-            }
-          ]
-        },
-        {
-          "sector": "스페이스X 스타링크",
-          "articles": [
-            {
-              "title": "Taking on Starlink: Europe’s largest satellite factory opens in push to rival Musk",
-              "url": "https://www.cnbc.com/2026/11/26/starlink-satellites-aerospacelab-factory-belgium.html",
-              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
-              "publishedAt": "2026-11-26T07:45:05+00:00"
-            }
-          ]
-        },
-        {
-          "sector": "중국 반도체",
-          "articles": [
-            {
-              "title": "Chinese chip stocks notch biggest ever one-day gains as Beijing signals broader market support",
-              "url": "https://www.cnbc.com/2026/11/27/china-chip-stocks-beijing-market-support.html",
-              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-              "publishedAt": "2026-11-27T10:13:44+00:00"
-            }
-          ]
-        },
-        {
-          "sector": "SAP AI 인력 감축",
+          "sector": "AI 소프트웨어",
           "articles": [
             {
               "title": "German software firm SAP is reportedly cutting at least 10,000 jobs in AI push",
@@ -1905,55 +1921,33 @@
           ]
         },
         {
-          "sector": "K-뷰티",
+          "sector": "자동차 가격",
           "articles": [
             {
-              "title": "K-beauty’s global boom draws investors — but can the growth last?",
-              "url": "https://www.cnbc.com/2026/11/29/k-beauty-south-korea-us-investors.html",
+              "title": "New car prices are at a record high. Here's where to look for deals",
+              "url": "https://www.cnbc.com/2026/11/27/new-car-buying-deals-buying-tips.html",
               "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-              "publishedAt": "2026-11-29T06:00:02+00:00"
-            }
-          ]
-        },
-        {
-          "sector": "스마트워치 의료",
-          "articles": [
-            {
-              "title": "The doctor, the patient and the smartwatch: What physicians think of the third voice at your appointment",
-              "url": "https://www.cnbc.com/make-it/2026/11/28/wearable-health-trackers-doctors.html",
-              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-              "publishedAt": "2026-11-28T13:00:02+00:00"
-            }
-          ]
-        },
-        {
-          "sector": "소비자 가전",
-          "articles": [
-            {
-              "title": "Inflation has shoppers hunting for value. That bodes well for Black Friday",
-              "url": "https://www.cnbc.com/2026/11/27/black-friday-2026-inflation-value-deals.html",
-              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-              "publishedAt": "2026-11-27T22:00:57+00:00"
+              "publishedAt": "2026-11-27T13:15:01+00:00"
             }
           ]
         }
       ],
       "newsRanks": [
-        "AI 반도체 | Nvidia, Jensen Huang, AI chip",
-        "AI 데이터센터 | AI 데이터센터, 건설 노동, 미국",
-        "AI 쇼핑 에이전트 | AI 쇼핑 에이전트, Amazon, 경쟁",
-        "스페이스X | SpaceX, 주가 상승, 트위터 기부",
-        "스페이스X 스타링크 | Starlink, 유럽, 위성 공장",
-        "중국 반도체 | 중국 칩, 주가 급등, 중국 지원",
-        "SAP AI 인력 감축 | SAP, AI 추진, 인력 감축",
-        "K-뷰티 | K-뷰티, 글로벌 붐, 투자자 관심",
-        "스마트워치 의료 | 스마트워치, 의료, 의사 의견",
-        "소비자 가전 | 블랙 프라이데이, 가치 추구, 소비자 행동"
+        "인공지능 반도체 | Nvidia, AI, 칩",
+        "우주통신 | SpaceX, Starlink, 위성",
+        "K‑뷰티 | K‑beauty, 글로벌, 투자",
+        "AI 데이터센터 | AI, 데이터센터, 건설노동",
+        "사우디 비전2030 | 사우디, 비전2030, 지출",
+        "주식시장 전반 | S&P 500, 수정, 시장",
+        "AI 의료 인력배치 | AI, 직원배치, 의료",
+        "AI 쇼핑 에이전트 | AI, 쇼핑, Amazon",
+        "AI 소프트웨어 | AI, 소프트웨어, SAP",
+        "자동차 가격 | 신차, 가격, 레코드"
       ],
       "analysis": {
         "status": "news-verified",
-        "model": "openai/gpt-oss-20b",
-        "attempts": 1,
+        "model": "openai/gpt-oss-120b",
+        "attempts": 3,
         "newsCount": 63,
         "sources": [
           "https://feeds.marketwatch.com/marketwatch/topstories/",
@@ -1961,7 +1955,10 @@
           "https://www.cnbc.com/id/100003114/device/rss/rss.html",
           "https://www.cnbc.com/id/19854910/device/rss/rss.html"
         ],
-        "recoveryErrors": []
+        "recoveryErrors": [
+          "sector는 한국어 섹터명이어야 합니다. 고유명사와 약어는 함께 사용할 수 있습니다.",
+          "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kr4cggx4etasf4stj59gdpdr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4747, Requested 3566. Please try again in 2.3475s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
+        ]
       }
     }
   ]

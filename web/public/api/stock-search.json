@@ -2,8 +2,8 @@
   "meta": {
     "kind": "stock-search",
     "schedule": "derived",
-    "updatedAt": "2026-11-29T20:57:00+00:00",
-    "lastSuccessfulRun": "2026-11-29T20:57:00+00:00",
+    "updatedAt": "2026-11-29T21:59:30+00:00",
+    "lastSuccessfulRun": "2026-11-29T21:59:30+00:00",
     "failedReason": null
   },
   "rows": [
@@ -5375,6 +5375,13 @@
       "market": "KR",
       "category": "성장주",
       "industry": "건설, 토목·인프라, 플랜트"
+    },
+    {
+      "ticker": "0175C0",
+      "name": "유캐스트",
+      "market": "KR",
+      "category": "성장주",
+      "industry": "LTE 및 5G 통신장비"
     },
     {
       "ticker": "017650",
@@ -16102,7 +16109,7 @@
     },
     {
       "ticker": "205500",
-      "name": "넥써쓰",
+      "name": "원",
       "market": "KR",
       "category": "성장주",
       "industry": "소프트웨어·클라우드, 보안, AI 플랫폼"
@@ -47247,7 +47254,7 @@
       "ticker": "COIN",
       "name": "Coinbase Global Class A",
       "market": "US",
-      "category": "스윙주",
+      "category": "성장주",
       "industry": "가상화폐, 핀테크, 블록체인"
     },
     {
