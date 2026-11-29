@@ -3415,7 +3415,7 @@ function StrategyTag({
       onMouseLeave={onTooltipClose}
       tabIndex={0}
     >
-      <span className={`strategy-pill strategy-${strategyCode(strategy).toLowerCase()}`}>
+      <span className={`strategy-pill strategy-${code.toLowerCase()}`}>
         {displayStrategy}
       </span>
     </span>
