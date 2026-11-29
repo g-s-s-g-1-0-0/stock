@@ -11093,6 +11093,7 @@ function App() {
                   <th>티커</th>
                   <th>매수 신호일</th>
                   <th>매수 신호 가격</th>
+                  {isLongTermInvestor && <th>현재/청산가(수익률)</th>}
                   {!isLongTermInvestor && <th>권장 매도가</th>}
                   {!isLongTermInvestor && <th>매도 신호일</th>}
                   {!isLongTermInvestor && <th>매도 신호 가격</th>}
@@ -11109,7 +11110,7 @@ function App() {
                       </MetricValue>
                     </th>
                   )}
-                  <th>{isLongTermInvestor ? '현재/청산가(수익률)' : '가격(수익률)'}</th>
+                  {!isLongTermInvestor && <th>가격(수익률)</th>}
                   <th>투자금</th>
                   <th title={BUY_QUANTITY_DESCRIPTION}>매수 수량</th>
                   <th>예상 손익</th>
@@ -11132,13 +11133,14 @@ function App() {
                     <td className="ticker-cell">{exampleStock.ticker}</td>
                     <td>신호 발생 시</td>
                     <td className="number-cell">{displayCurrentPriceText(exampleStock)}</td>
+                    {isLongTermInvestor && <td className="dash-cell">-</td>}
                     {!isLongTermInvestor && <td className="dash-cell">-</td>}
                     {!isLongTermInvestor && <td className="dash-cell">-</td>}
                     {!isLongTermInvestor && <td className="dash-cell">-</td>}
                     {isLongTermInvestor && <td className="dash-cell">-</td>}
                     <td><span className="example-note">매수 시그널 충족 시 기록됩니다.</span></td>
                     {!isLongTermInvestor && <td className="dash-cell">미충족</td>}
-                    <td className="dash-cell">-</td>
+                    {!isLongTermInvestor && <td className="dash-cell">-</td>}
                     <td className="dash-cell">-</td>
                     <td className="dash-cell">-</td>
                     <td className="dash-cell">-</td>
@@ -11152,6 +11154,13 @@ function App() {
                   const recommendedSellPrice = recommendedSellPriceText(trade)
                   const investedAmount = tradeInvestmentAmount(trade, portfolioSummary.amountByTradeKey)
                   const profitAmount = tradeProfitAmount(trade, apiStocks, portfolioSummary.amountByTradeKey)
+                  const returnPriceCell = profileReturnPct === null ? (
+                    <td className={returnPriceText === '-' ? 'dash-cell' : 'number-cell'}>{returnPriceText === '-' ? '-' : formatPriceWithReturn(returnPriceText, null)}</td>
+                  ) : (
+                    <td className={`number-cell ${tradeReturnClass(profileReturnPct)}`}>
+                      {formatPriceWithReturn(returnPriceText, profileReturnPct)}
+                    </td>
+                  )
                   return (
                     <tr key={tradeKey(trade)}>
                       <td className="numbering-cell">{rowNumber}</td>
@@ -11166,6 +11175,7 @@ function App() {
                       <td className="ticker-cell">{trade.ticker}</td>
                       <td>{tradeBuySignalDate(trade)}</td>
                       <td className="number-cell">{trade.buyPrice}</td>
+                      {isLongTermInvestor && returnPriceCell}
                       {!isLongTermInvestor && (
                         <td
                           className={recommendedSellPrice === '-' ? 'dash-cell' : 'number-cell'}
@@ -11194,13 +11204,7 @@ function App() {
                           {megaTrendStatus(trade)}
                         </td>
                       )}
-                      {profileReturnPct === null ? (
-                        <td className={returnPriceText === '-' ? 'dash-cell' : 'number-cell'}>{returnPriceText === '-' ? '-' : formatPriceWithReturn(returnPriceText, null)}</td>
-                      ) : (
-                        <td className={`number-cell ${tradeReturnClass(profileReturnPct)}`}>
-                          {formatPriceWithReturn(returnPriceText, profileReturnPct)}
-                        </td>
-                      )}
+                      {!isLongTermInvestor && returnPriceCell}
                       <td className="number-cell">{formatKrwAmount(investedAmount)}</td>
                       <td className="number-cell">{tradeBuyQuantityText(trade, investedAmount, cashFxRate)}</td>
                       <td className={`number-cell ${tradeProfitClass(profitAmount)}`}>{profitAmount === null ? '-' : formatKrwAmount(profitAmount)}</td>
