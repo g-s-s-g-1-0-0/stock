@@ -3042,6 +3042,50 @@
         "strategyCode": "2",
         "reason": "재매수 대기 해제 후 활성 신호 누락 복원"
       }
+    },
+    {
+      "slotId": "2026-12-01:69c74895caf9ff20759bff61c0cacd38b734208ed32c256abb653d98ccfb8915",
+      "investmentType": "long_term",
+      "investmentAccountId": "cfc679ee-c280-4e4c-bd2b-a2ae7b80e2f2",
+      "investmentAccountName": "일반증권",
+      "collectingSystemEntry": true,
+      "ticker": "QLD",
+      "name": "ProShares Ultra QQQ",
+      "market": "US",
+      "strategy": "월 정기매수",
+      "buyDate": "2026.12.01",
+      "buyTimestamp": "2026-12-01T18:00:09.769368+09:00",
+      "buyPrice": "$73.51",
+      "currentPrice": "$73.51",
+      "investmentAmount": 2100000,
+      "allocationRequestedAmount": 2100000,
+      "status": "보유 중",
+      "sellDate": "보유 중",
+      "sellPrice": "-",
+      "returnPct": 0,
+      "holdingDays": "-"
+    },
+    {
+      "slotId": "2026-12-01:726ecaccba1c04ae25b5496715d7059e14af83defe6397809fd43fb86706943b",
+      "investmentType": "long_term",
+      "investmentAccountId": "cfc679ee-c280-4e4c-bd2b-a2ae7b80e2f2",
+      "investmentAccountName": "일반증권",
+      "collectingSystemEntry": true,
+      "ticker": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "market": "US",
+      "strategy": "월 정기매수",
+      "buyDate": "2026.12.01",
+      "buyTimestamp": "2026-12-01T18:00:09.769368+09:00",
+      "buyPrice": "$674.50",
+      "currentPrice": "$674.50",
+      "investmentAmount": 900000,
+      "allocationRequestedAmount": 900000,
+      "status": "보유 중",
+      "sellDate": "보유 중",
+      "sellPrice": "-",
+      "returnPct": 0,
+      "holdingDays": "-"
     }
   ]
 }
