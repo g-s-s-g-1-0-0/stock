@@ -1,8 +1,8 @@
 {
   "version": "candidate-lab-v1",
   "startSession": "2026-10-05",
-  "lastSession": "2026-12-02",
-  "observations": 1822,
+  "lastSession": "2026-12-03",
+  "observations": 1866,
   "signalCounts": {
     "lab_p_rsi2_pullback": 37,
     "lab_p_pocket_pivot": 3,
@@ -45,8 +45,8 @@
     "lab_s3_entry_delay1": 59,
     "lab_s4_exit_time10": 27
   },
-  "filteredClosed": 14,
-  "filteredEntryDates": 5,
+  "filteredClosed": 15,
+  "filteredEntryDates": 6,
   "earliestReviewKST": "2026-12-08",
   "sampleReady": null,
   "status": "collecting",
