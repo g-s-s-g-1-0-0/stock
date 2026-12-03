@@ -1,8 +1,8 @@
 {
   "version": "facts-v1",
-  "capturedAt": "2026-12-03T16:22:32.881975Z",
-  "sourceArtifacts": 1290,
-  "membershipCaptures": 670,
+  "capturedAt": "2026-12-03T16:31:34.227881Z",
+  "sourceArtifacts": 1292,
+  "membershipCaptures": 671,
   "marketRows": 336,
   "missingSources": [],
   "status": "recording_inputs",
