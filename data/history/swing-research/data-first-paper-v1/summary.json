@@ -1,7 +1,7 @@
 {
   "version": "data-first-paper-v1",
   "startSession": "2026-10-05",
-  "lastSession": "2026-12-02",
+  "lastSession": "2026-12-03",
   "observations": 1822,
   "signalCounts": {
     "data_S3_ma200_distance25_base": 64,
@@ -34,19 +34,19 @@
       "knownObservations": 1817,
       "unknownObservations": 5,
       "data_S3_ma200_distance25_base": {
-        "closed": 17,
+        "closed": 18,
         "entryDates": 6
       },
       "data_S3_ma200_distance25_filtered": {
-        "closed": 17,
-        "entryDates": 5
+        "closed": 18,
+        "entryDates": 6
       }
     },
     "S3_rsi35": {
       "knownObservations": 1817,
       "unknownObservations": 5,
       "data_S3_rsi35_base": {
-        "closed": 17,
+        "closed": 18,
         "entryDates": 6
       },
       "data_S3_rsi35_filtered": {
@@ -139,5 +139,5 @@
       }
     }
   },
-  "waitingForSource": 1
+  "waitingForSource": 45
 }
