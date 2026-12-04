@@ -1,7 +1,7 @@
 {
   "version": "data-first-paper-v1",
   "startSession": "2026-10-05",
-  "lastSession": "2026-12-03",
+  "lastSession": "2026-12-04",
   "observations": 1866,
   "signalCounts": {
     "data_S3_ma200_distance25_base": 64,
@@ -70,11 +70,11 @@
       "knownObservations": 1624,
       "unknownObservations": 242,
       "data_S4_debt1_base": {
-        "closed": 13,
+        "closed": 14,
         "entryDates": 8
       },
       "data_S4_debt1_filtered": {
-        "closed": 12,
+        "closed": 13,
         "entryDates": 7
       }
     },
@@ -82,11 +82,11 @@
       "knownObservations": 1624,
       "unknownObservations": 242,
       "data_S4_eps_growth_base": {
-        "closed": 13,
+        "closed": 14,
         "entryDates": 8
       },
       "data_S4_eps_growth_filtered": {
-        "closed": 11,
+        "closed": 12,
         "entryDates": 7
       }
     },
@@ -94,32 +94,32 @@
       "knownObservations": 1861,
       "unknownObservations": 5,
       "data_S7_high52_drawdown30_base": {
-        "closed": 33,
-        "entryDates": 12
+        "closed": 34,
+        "entryDates": 13
       },
       "data_S7_high52_drawdown30_filtered": {
-        "closed": 18,
-        "entryDates": 8
+        "closed": 19,
+        "entryDates": 9
       }
     },
     "N_expanded_below200": {
       "knownObservations": 1861,
       "unknownObservations": 5,
       "data_N_expanded_below200_base": {
-        "closed": 124,
-        "entryDates": 12
+        "closed": 128,
+        "entryDates": 13
       },
       "data_N_expanded_below200_filtered": {
-        "closed": 67,
-        "entryDates": 16
+        "closed": 71,
+        "entryDates": 17
       }
     },
     "N_rsi_ahead_macd": {
       "knownObservations": 1861,
       "unknownObservations": 5,
       "data_N_rsi_ahead_macd_base": {
-        "closed": 124,
-        "entryDates": 12
+        "closed": 128,
+        "entryDates": 13
       },
       "data_N_rsi_ahead_macd_filtered": {
         "closed": 8,
@@ -130,14 +130,14 @@
       "knownObservations": 1624,
       "unknownObservations": 242,
       "data_N_value_laggard_base": {
-        "closed": 124,
-        "entryDates": 12
+        "closed": 128,
+        "entryDates": 13
       },
       "data_N_value_laggard_filtered": {
-        "closed": 27,
-        "entryDates": 9
+        "closed": 29,
+        "entryDates": 10
       }
     }
   },
-  "waitingForSource": 1
+  "waitingForSource": 45
 }

@@ -2,13 +2,13 @@
   "pairs": {
     "s1_ma200_rising": {
       "refine_s1_base": {
-        "closed": 7,
-        "entryDates": 3,
+        "closed": 8,
+        "entryDates": 4,
         "signals": 12
       },
       "refine_s1_ma200_rising": {
-        "closed": 6,
-        "entryDates": 3,
+        "closed": 7,
+        "entryDates": 4,
         "signals": 9
       }
     },
@@ -26,12 +26,12 @@
     },
     "s4_ma200_rising": {
       "refine_s4_base": {
-        "closed": 13,
+        "closed": 14,
         "entryDates": 8,
         "signals": 27
       },
       "refine_s4_ma200_rising": {
-        "closed": 9,
+        "closed": 10,
         "entryDates": 4,
         "signals": 19
       }
