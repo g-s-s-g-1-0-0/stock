@@ -33,6 +33,7 @@ jobs:
         env:
           INSPECT_RUN_ID: ${{ inputs.run_id }}
         with:
+          retries: 3
           script: |
             const fs = require('fs');
             const inspect = context.eventName === 'workflow_dispatch';
