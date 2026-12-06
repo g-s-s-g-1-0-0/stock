@@ -2,28 +2,12 @@
   "meta": {
     "kind": "market-trends",
     "schedule": "0 15 * * 0",
-    "updatedAt": "2026-11-29T21:59:30+00:00",
-    "lastSuccessfulRun": "2026-11-29T21:59:30+00:00",
+    "updatedAt": "2026-12-06T14:51:50+00:00",
+    "lastSuccessfulRun": "2026-12-06T14:51:50+00:00",
     "analysisStatus": "news-verified",
     "failedReason": null
   },
   "rows": [
-    {
-      "date": "2026.06.01",
-      "ranks": [
-        "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징",
-        "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드",
-        "전력 인프라 | 전력망, 원전, SMR, 데이터센터 전력, 에너지 저장",
-        "우주항공 | 위성, 발사체, 위성통신, 지구관측, SpaceX",
-        "MLCC | MLCC, 패키지기판, 카메라, 모듈",
-        "양자컴퓨팅 | 양자컴퓨팅, 이온트랩, 양자 네트워크, 양자칩, 양자보안",
-        "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스",
-        "전기차·배터리 | 전기차, 배터리, 리튬, 자율주행, 로보택시",
-        "암호화폐·핀테크 | 스테이블코인, 비트코인, 블록체인, 이더리움, 디지털 자산",
-        "AI | AI, 광고, 클라우드, Waymo, TPU"
-      ],
-      "summary": "이번 주 전체 시장 분위기는 인공지능과 관련된 기술 및 산업이 강세를 보이고 있는 것으로 나타났습니다."
-    },
     {
       "date": "2026.06.08",
       "ranks": [
@@ -1959,6 +1943,255 @@
           "sector는 한국어 섹터명이어야 합니다. 고유명사와 약어는 함께 사용할 수 있습니다.",
           "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kr4cggx4etasf4stj59gdpdr` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4747, Requested 3566. Please try again in 2.3475s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}"
         ]
+      }
+    },
+    {
+      "date": "2026.12.07",
+      "ranks": [
+        "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징",
+        "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스",
+        "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드",
+        "전력 인프라 | 전력망, 원전, SMR, 데이터센터 전력, 에너지 저장",
+        "방산·드론 | 방산, 드론, 무인체계, 유도무기, 레이더",
+        "인공지능·반도체 | Nvidia, Jensen Huang, AI",
+        "사이버보안 | 사이버 공격, 데이터 유출, 주식시장",
+        "암호화폐 | Bitcoin, AI 암호화, 가격 변동",
+        "에너지·인프라 | Trump 법안, 에너지 프로젝트, 소비자 영향",
+        "의료·제약 | 학생 대출 한도, 의료 직업, Angelman 증후군"
+      ],
+      "summary": "인공지능과 반도체, 사이버보안, 암호화폐 등 기술 중심 투자 테마가 주목받으며, 에너지·인프라와 그린테크, 양자 컴퓨팅입니다.",
+      "newsEvidence": [
+        {
+          "sector": "인공지능·반도체",
+          "articles": [
+            {
+              "title": "Nvidia CEO Huang told House lawmakers he couldn’t recall key details about Megaspeed, closed-hearing transcripts show",
+              "url": "https://www.cnbc.com/2026/12/05/nvidia-ceo-huang-said-he-couldnt-recall-key-details-about-megaspeed.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-05T13:52:30+00:00"
+            },
+            {
+              "title": "Nvidia's 10-Q delay adds to investor anxiety over Huang testimony",
+              "url": "https://www.cnbc.com/2026/12/05/nvidia-10-q-delay-investors.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-05T21:18:36+00:00"
+            },
+            {
+              "title": "Odds that Jensen Huang departs Nvidia again rise after congressional testimony",
+              "url": "https://www.cnbc.com/2026/12/04/odds-jensen-huang-departs-nvidia-again-rise-after-testimony.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-04T22:49:18+00:00"
+            },
+            {
+              "title": "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
+              "url": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-05T00:09:30+00:00"
+            },
+            {
+              "title": "Jensen Huang’s brutal congressional hearing was just the start for Nvidia. Here’s what comes next",
+              "url": "https://www.cnbc.com/2026/12/04/jensen-huang-hearing-nvidia-tech-download.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-04T12:26:31+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "사이버보안",
+          "articles": [
+            {
+              "title": "From drugmakers to IVF clinics, cyberattacks put sensitive patient data at risk",
+              "url": "https://www.cnbc.com/2026/12/06/cyber-attacks-health-pharma-patients.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-06T06:00:01+00:00"
+            },
+            {
+              "title": "Cybersecurity stocks surge, Nvidia sinks, and Salesforce fails to impress",
+              "url": "https://www.cnbc.com/investingclub/2026/12/05/cybersecurity-stocks-surge-nvidia-sinks-and-salesforce-fails-to-impress.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-05T19:16:29+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "암호화폐",
+          "articles": [
+            {
+              "title": "Bitcoin trades below $41,000, cut in half in one month from AI encryption fears",
+              "url": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-05T15:23:35+00:00"
+            },
+            {
+              "title": "Bitcoin faces a race against time to prepare for quantum threat",
+              "url": "https://www.cnbc.com/2026/12/04/bitcoin-faces-a-race-against-time-to-prepare-for-quantum-threat.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-04T21:28:07+00:00"
+            },
+            {
+              "title": "Bitcoin drops below $50,000 for the first time in 2 years on fears AI will crack its encryption",
+              "url": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-04T20:52:36+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "에너지·인프라",
+          "articles": [
+            {
+              "title": "Trump just signed a law to speed up energy projects. What it means for consumers and businesses",
+              "url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-05T16:58:33+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "의료·제약",
+          "articles": [
+            {
+              "title": "How new student loan limits could upend a growing healthcare profession",
+              "url": "https://www.cnbc.com/2026/12/05/student-loan-limits-physician-assistants.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-05T14:30:01+00:00"
+            },
+            {
+              "title": "The Path: A mother's fight to treat Angelman Syndrome",
+              "url": "https://www.cnbc.com/2026/12/04/the-path-a-mothers-fight-to-treat-angelman-syndrome.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-05T00:25:32+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "그린테크",
+          "articles": [
+            {
+              "title": "China has the world’s highest carbon emissions. It’s also the world's biggest exporter of green technology — by miles",
+              "url": "https://www.cnbc.com/2026/12/05/china-clean-tech-exports-carbon-emissions.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-05T06:00:01+00:00"
+            },
+            {
+              "title": "TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech",
+              "url": "https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-04T22:03:36+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "양자 컴퓨팅",
+          "articles": [
+            {
+              "title": "Bitcoin faces a race against time to prepare for quantum threat",
+              "url": "https://www.cnbc.com/2026/12/04/bitcoin-faces-a-race-against-time-to-prepare-for-quantum-threat.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-04T21:28:07+00:00"
+            },
+            {
+              "title": "How cryptography guards what matters most: Visualization",
+              "url": "https://www.cnbc.com/2026/12/04/cryptography-explainer.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-04T17:38:35+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "AI 규제·정책",
+          "articles": [
+            {
+              "title": "AI is changing engineering’s grunt work. Could that help solve its skills shortage?",
+              "url": "https://www.cnbc.com/2026/12/06/ai-engineering-jobs-career-work.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-06T06:00:01+00:00"
+            },
+            {
+              "title": "AI is changing the labor market — even if it’s not killing jobs",
+              "url": "https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-05T13:00:01+00:00"
+            },
+            {
+              "title": "Jensen Huang’s drubbing in Washington has open-source AI developers on edge",
+              "url": "https://www.cnbc.com/2026/12/05/jensen-huang-dc-hearings-china-open-weight-ai-models.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-05T12:00:01+00:00"
+            },
+            {
+              "title": "Jensen Huang to testify at closed-door House Intelligence hearing Dec. 10, committee says",
+              "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-04T22:49:55+00:00"
+            },
+            {
+              "title": "Fears over OpenAI's revenue target weighs on Nasdaq futures",
+              "url": "https://www.cnbc.com/2026/12/04/fears-over-openais-revenue-target-weighs-on-nasdaq-futures.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-04T15:19:13+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "주식시장 심리",
+          "articles": [
+            {
+              "title": "Stocks face two big headaches: fresh AI doubts and the Fed’s next decision on interest rates",
+              "url": "https://www.marketwatch.com/story/stocks-face-two-big-headaches-fresh-ai-doubts-and-the-feds-next-decision-on-interest-rates-2a3b6a5c?mod=mw_rss_topstories",
+              "source": "https://feeds.marketwatch.com/marketwatch/topstories/",
+              "publishedAt": "2026-12-06T14:00:00+00:00"
+            },
+            {
+              "title": "U.S. dollar rally faces a major test as the Fed and a key inflation report loom",
+              "url": "https://www.marketwatch.com/story/u-s-dollar-rally-faces-a-major-test-as-the-fed-and-a-key-inflation-report-loom-ee34db5d?mod=mw_rss_topstories",
+              "source": "https://feeds.marketwatch.com/marketwatch/topstories/",
+              "publishedAt": "2026-12-06T13:00:00+00:00"
+            },
+            {
+              "title": "Analysts see record S&P 500 earnings next year. But history shows they tend to overestimate growth.",
+              "url": "https://www.marketwatch.com/story/analysts-see-record-s-p-500-earnings-next-year-but-history-shows-they-tend-to-overestimate-growth-c9c6e263?mod=mw_rss_topstories",
+              "source": "https://feeds.marketwatch.com/marketwatch/topstories/",
+              "publishedAt": "2026-12-06T12:00:00+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "기회 구역·세금",
+          "articles": [
+            {
+              "title": "Opportunity Zone tax rules change in 2027: What wealthy investors need to know",
+              "url": "https://www.cnbc.com/2026/12/06/opportunity-zone-2027-tax-rules.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-06T13:50:35+00:00"
+            }
+          ]
+        }
+      ],
+      "newsRanks": [
+        "인공지능·반도체 | Nvidia, Jensen Huang, AI",
+        "사이버보안 | 사이버 공격, 데이터 유출, 주식시장",
+        "암호화폐 | Bitcoin, AI 암호화, 가격 변동",
+        "에너지·인프라 | Trump 법안, 에너지 프로젝트, 소비자 영향",
+        "의료·제약 | 학생 대출 한도, 의료 직업, Angelman 증후군",
+        "그린테크 | 중국 탄소 배출, 그린 기술 수출, TSMC",
+        "양자 컴퓨팅 | 양자 위협, 암호화, Bitcoin",
+        "AI 규제·정책 | Jensen Huang 청문회, AI 수익 목표, 미국 국회",
+        "주식시장 심리 | NASDAQ 선물, Fed 금리, S&P 500",
+        "기회 구역·세금 | Opportunity Zone, 투자자, 세금 규정"
+      ],
+      "analysis": {
+        "status": "news-verified",
+        "model": "openai/gpt-oss-20b",
+        "attempts": 1,
+        "newsCount": 58,
+        "sources": [
+          "https://feeds.marketwatch.com/marketwatch/topstories/",
+          "https://trends.google.com/trending/rss?geo=US",
+          "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+          "https://www.cnbc.com/id/19854910/device/rss/rss.html"
+        ],
+        "recoveryErrors": []
       }
     }
   ]
