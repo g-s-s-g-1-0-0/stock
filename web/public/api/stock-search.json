@@ -2,8 +2,8 @@
   "meta": {
     "kind": "stock-search",
     "schedule": "derived",
-    "updatedAt": "2026-12-06T20:57:17+00:00",
-    "lastSuccessfulRun": "2026-12-06T20:57:17+00:00",
+    "updatedAt": "2026-12-06T22:10:53+00:00",
+    "lastSuccessfulRun": "2026-12-06T22:10:53+00:00",
     "failedReason": null
   },
   "rows": [
@@ -23232,13 +23232,6 @@
       "market": "KR",
       "category": "스윙주",
       "industry": "솔라나 ETF"
-    },
-    {
-      "ticker": "413300",
-      "name": "티엘엔지니어링",
-      "market": "KR",
-      "category": "성장주",
-      "industry": "클린룸 설계 및 시공"
     },
     {
       "ticker": "413390",
