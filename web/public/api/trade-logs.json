@@ -3628,6 +3628,28 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-"
+    },
+    {
+      "slotId": "2026-12-07:6802049968aa9c3473678a165b33f80082c99bd9973a1e5c9236b67894008831",
+      "investmentType": "long_term",
+      "investmentAccountId": "cfc679ee-c280-4e4c-bd2b-a2ae7b80e2f2",
+      "investmentAccountName": "일반증권",
+      "collectingSystemEntry": true,
+      "ticker": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "market": "US",
+      "strategy": "공포 구간 매수 (선택)",
+      "buyDate": "2026.12.07",
+      "buyTimestamp": "2026-12-07T18:00:11.163794+09:00",
+      "buyPrice": "$665.21",
+      "currentPrice": "$665.21",
+      "investmentAmount": 900000,
+      "allocationRequestedAmount": 900000,
+      "status": "보유 중",
+      "sellDate": "보유 중",
+      "sellPrice": "-",
+      "returnPct": 0,
+      "holdingDays": "-"
     }
   ]
 }
