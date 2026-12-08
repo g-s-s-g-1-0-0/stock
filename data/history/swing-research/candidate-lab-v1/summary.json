@@ -1,8 +1,8 @@
 {
   "version": "candidate-lab-v1",
   "startSession": "2026-10-05",
-  "lastSession": "2026-12-07",
-  "observations": 1954,
+  "lastSession": "2026-12-08",
+  "observations": 1998,
   "signalCounts": {
     "lab_p_rsi2_pullback": 37,
     "lab_p_pocket_pivot": 3,
