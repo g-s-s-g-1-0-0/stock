@@ -1,8 +1,8 @@
 {
   "version": "data-first-paper-v1",
   "startSession": "2026-10-05",
-  "lastSession": "2026-12-08",
-  "observations": 1998,
+  "lastSession": "2026-12-09",
+  "observations": 2042,
   "signalCounts": {
     "data_S3_ma200_distance25_base": 64,
     "data_S3_ma200_distance25_filtered": 56,
@@ -31,7 +31,7 @@
   "collectorHash": "aa0d08cd3744aa0a6681f0e0f539bd888ff491a731adec78e9af7daa8ad5484d",
   "pairs": {
     "S3_ma200_distance25": {
-      "knownObservations": 1993,
+      "knownObservations": 2037,
       "unknownObservations": 5,
       "data_S3_ma200_distance25_base": {
         "closed": 18,
@@ -43,7 +43,7 @@
       }
     },
     "S3_rsi35": {
-      "knownObservations": 1993,
+      "knownObservations": 2037,
       "unknownObservations": 5,
       "data_S3_rsi35_base": {
         "closed": 18,
@@ -56,7 +56,7 @@
     },
     "S3_intraday_positive": {
       "knownObservations": 849,
-      "unknownObservations": 1149,
+      "unknownObservations": 1193,
       "data_S3_intraday_positive_base": {
         "closed": 15,
         "entryDates": 4
@@ -67,10 +67,10 @@
       }
     },
     "S4_debt1": {
-      "knownObservations": 1738,
-      "unknownObservations": 260,
+      "knownObservations": 1776,
+      "unknownObservations": 266,
       "data_S4_debt1_base": {
-        "closed": 16,
+        "closed": 17,
         "entryDates": 10
       },
       "data_S4_debt1_filtered": {
@@ -79,34 +79,34 @@
       }
     },
     "S4_eps_growth": {
-      "knownObservations": 1738,
-      "unknownObservations": 260,
+      "knownObservations": 1776,
+      "unknownObservations": 266,
       "data_S4_eps_growth_base": {
-        "closed": 16,
+        "closed": 17,
         "entryDates": 10
       },
       "data_S4_eps_growth_filtered": {
-        "closed": 13,
+        "closed": 14,
         "entryDates": 8
       }
     },
     "S7_high52_drawdown30": {
-      "knownObservations": 1993,
+      "knownObservations": 2037,
       "unknownObservations": 5,
       "data_S7_high52_drawdown30_base": {
-        "closed": 39,
+        "closed": 41,
         "entryDates": 14
       },
       "data_S7_high52_drawdown30_filtered": {
-        "closed": 24,
+        "closed": 26,
         "entryDates": 10
       }
     },
     "N_expanded_below200": {
-      "knownObservations": 1993,
+      "knownObservations": 2037,
       "unknownObservations": 5,
       "data_N_expanded_below200_base": {
-        "closed": 142,
+        "closed": 144,
         "entryDates": 13
       },
       "data_N_expanded_below200_filtered": {
@@ -115,10 +115,10 @@
       }
     },
     "N_rsi_ahead_macd": {
-      "knownObservations": 1993,
+      "knownObservations": 2037,
       "unknownObservations": 5,
       "data_N_rsi_ahead_macd_base": {
-        "closed": 142,
+        "closed": 144,
         "entryDates": 13
       },
       "data_N_rsi_ahead_macd_filtered": {
@@ -127,10 +127,10 @@
       }
     },
     "N_value_laggard": {
-      "knownObservations": 1738,
-      "unknownObservations": 260,
+      "knownObservations": 1776,
+      "unknownObservations": 266,
       "data_N_value_laggard_base": {
-        "closed": 142,
+        "closed": 144,
         "entryDates": 13
       },
       "data_N_value_laggard_filtered": {
