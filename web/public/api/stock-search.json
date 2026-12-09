@@ -2,8 +2,8 @@
   "meta": {
     "kind": "stock-search",
     "schedule": "derived",
-    "updatedAt": "2026-12-09T10:57:07+00:00",
-    "lastSuccessfulRun": "2026-12-09T10:57:07+00:00",
+    "updatedAt": "2026-12-09T12:59:11+00:00",
+    "lastSuccessfulRun": "2026-12-09T12:59:11+00:00",
     "failedReason": null
   },
   "rows": [
