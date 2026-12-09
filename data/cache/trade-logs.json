@@ -3655,6 +3655,28 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-"
+    },
+    {
+      "slotId": "2026-12-09:ea7367387717c2eef45d59274d709dab7d46b566703e3715da42f097face874c",
+      "investmentType": "long_term",
+      "investmentAccountId": "45e8efc0-e806-4446-beee-e5437275755a",
+      "investmentAccountName": "다이렉트 IRP",
+      "collectingSystemEntry": true,
+      "ticker": "435420",
+      "name": "TIGER 미국나스닥100채권혼합50",
+      "market": "KR",
+      "strategy": "공포 구간 매수 (선택)",
+      "buyDate": "2026.12.09",
+      "buyTimestamp": "2026-12-09T10:00:10.768362+09:00",
+      "buyPrice": "₩13,250",
+      "currentPrice": "₩13,250",
+      "investmentAmount": 900000,
+      "allocationRequestedAmount": 900000,
+      "status": "보유 중",
+      "sellDate": "보유 중",
+      "sellPrice": "-",
+      "returnPct": 0,
+      "holdingDays": "-"
     }
   ]
 }
