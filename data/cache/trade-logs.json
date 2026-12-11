@@ -3700,6 +3700,28 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-"
+    },
+    {
+      "slotId": "2026-12-11:5c044694e7d6da35fb6b09107c60344553c72babcf0620c6588c22a683f3abfb",
+      "investmentType": "long_term",
+      "investmentAccountId": "cfc679ee-c280-4e4c-bd2b-a2ae7b80e2f2",
+      "investmentAccountName": "일반증권",
+      "collectingSystemEntry": true,
+      "ticker": "QLD",
+      "name": "ProShares Ultra QQQ",
+      "market": "US",
+      "strategy": "공포 구간 매수 (선택)",
+      "buyDate": "2026.12.11",
+      "buyTimestamp": "2026-12-11T18:00:12.953072+09:00",
+      "buyPrice": "$66.87",
+      "currentPrice": "$66.87",
+      "investmentAmount": 2100000,
+      "allocationRequestedAmount": 2100000,
+      "status": "보유 중",
+      "sellDate": "보유 중",
+      "sellPrice": "-",
+      "returnPct": 0,
+      "holdingDays": "-"
     }
   ]
 }
