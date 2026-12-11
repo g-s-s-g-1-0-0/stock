@@ -1,8 +1,8 @@
 {
   "version": "strategy-refinements-v1",
   "startSession": "2026-10-05",
-  "lastSession": "2026-12-10",
-  "observations": 2086,
+  "lastSession": "2026-12-11",
+  "observations": 2130,
   "signalCounts": {
     "refine_s1_base": 12,
     "refine_s1_ma200_rising": 9,
