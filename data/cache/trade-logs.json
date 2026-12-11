@@ -3678,6 +3678,28 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-"
+    },
+    {
+      "slotId": "2026-12-11:e3edf68e417a80e5c8b036aa3ce07a9c9a2a9054eaa5a42540725d32310c4fd6",
+      "investmentType": "long_term",
+      "investmentAccountId": "default",
+      "investmentAccountName": "퇴직연금",
+      "collectingSystemEntry": true,
+      "ticker": "133690",
+      "name": "TIGER 미국나스닥100",
+      "market": "KR",
+      "strategy": "공포 구간 매수 (선택)",
+      "buyDate": "2026.12.11",
+      "buyTimestamp": "2026-12-11T16:00:11.856811+09:00",
+      "buyPrice": "₩151,275",
+      "currentPrice": "₩151,275",
+      "investmentAmount": 1800000,
+      "allocationRequestedAmount": 1800000,
+      "status": "보유 중",
+      "sellDate": "보유 중",
+      "sellPrice": "-",
+      "returnPct": 0,
+      "holdingDays": "-"
     }
   ]
 }
