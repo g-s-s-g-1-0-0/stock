@@ -59,16 +59,22 @@ class MarketMailTest(unittest.TestCase):
             alerts.closing_scores(None,{})
 
     def test_greed_only_highest_selected_threshold(self):
-        self.user.preferences.update(greed3Email=True,greed4Email=True,greed5Email=True)
+        self.user.preferences.update(greed3Email=True,greed5Email=True)
         self.assertEqual(self.deliver(1,4,'greed'),1)
         self.assertEqual(self.deliver(2,5,'greed'),1)
         self.assertEqual(self.deliver(3,4,'greed'),0)
+
+    def test_retired_greed4_preference_does_not_send(self):
+        self.user.preferences.update(greed4Email=True)
+        self.assertEqual(self.deliver(1,4,'greed'),0)
+        self.assertEqual(self.deliver(2,5,'greed'),0)
+        self.send_email.assert_not_called()
 
     def test_after_close_pipeline(self):
         from datetime import datetime, timedelta
         now = datetime(2026,10,12,18,tzinfo=alerts.mail.ET)
         meta = {'lastSuccessfulRun':now.isoformat()}
-        self.user.preferences.update(greed4Email=True)
+        self.user.preferences.update(greed5Email=True)
         prices = {now.date()-timedelta(days=i):100 for i in range(252)}
         prices[now.date()] = 130
         with patch.object(alerts,'datetime') as dt, patch.object(alerts.mail,'read_json',side_effect=[{'meta':meta},self.state]), \

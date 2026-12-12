@@ -52,7 +52,7 @@ def deliver(date, readings, recipients, state):
     count = errors = 0
     for side, (flags, values) in readings.items():
         score = current[side] = sum(flags)
-        thresholds = (5, 4, 3) if side == "greed" else (5, 3)
+        thresholds = (5, 3)
         levels = [n for n in thresholds if previous.get(side, 0) < n <= score]
         if not levels:
             continue

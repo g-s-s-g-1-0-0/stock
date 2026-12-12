@@ -40,7 +40,6 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from calculator.market_regime import build_qqq_market_state, qqq_recent_ma200_min_distance
-from calculator.market_signals import MARKET_SIGNAL_RULES, aggregate_market_signal_status
 from calculator.portfolio_risk import RISK_GROUP_MAX_PERCENT, swing_entry_decision
 from calculator.opinion_reasons import format_sell_opinion_reason
 from calculator.rules import STRATEGY_RULES, enrich_profit_exit_reason
@@ -1053,10 +1052,8 @@ def notification_preference_label(preference_key: str) -> str:
         "fear3Email": "시장 공포 3점 이상 알림",
         "fear5Email": "시장 공포 5점 알림",
         "greed3Email": "시장 탐욕 3점 이상 알림",
-        "greed4Email": "시장 탐욕 4점 이상 알림",
         "greed5Email": "시장 탐욕 5점 알림",
         "nasdaqPeakEmail": "나스닥 고점 과열 알림",
-        "nasdaqWarnEmail": "나스닥 과열 청산선 근접 경고",
         "weeklyTrendReport": "주간 트렌드 리포트",
         "earningsDayBefore": "실적발표 전날 알림",
         "adminAutoUpdateFailureEmail": "자동 업데이트 실패 알림",
@@ -2422,250 +2419,6 @@ def send_nasdaq_peak_notifications() -> int:
     return sent
 
 
-def nasdaq_warn_email_body(snapshot: dict[str, Any]) -> str:
-    kst_date, et_date = now_labels()
-    regime = html.escape(str(snapshot.get("regimeLabel") or "-"))
-    warn_dist = float(snapshot.get("peakWarnDist") or 0)
-    direct_dist = float(snapshot.get("peakDirectDist") or 0)
-    confirm_dist = float(snapshot.get("peakConfirmDist") or 0)
-    if snapshot.get("isRecoveryMarket"):
-        trigger_rule = (
-            f"회복장에서는 QQQ가 200일선보다 +{direct_dist:.0f}% 이상 높으면 과열 청산으로 봅니다. "
-            f"지금은 그 직전인 +{warn_dist:.0f}%에 도달했습니다."
-        )
-    else:
-        trigger_rule = (
-            f"비회복장에서는 QQQ가 200일선보다 +{direct_dist:.0f}% 이상(또는 +{confirm_dist:.0f}% 이상에서 RSI·MACD 둔화) "
-            f"이면 과열 청산으로 봅니다. 지금은 그 직전인 +{warn_dist:.0f}%에 도달했습니다."
-        )
-    premium = _finite_float(snapshot.get("premiumPercent"))
-    rows = [
-        ("현재가", f"{snapshot['currentPrice']:.2f}", ""),
-        ("200일 이평선", f"{snapshot['ma200']:.2f}", ""),
-        ("60일 최저 이격", fmt_signed(snapshot.get("recent60MinPremiumPercent"), "%"), ""),
-        ("시장 국면", regime, ""),
-        (f"경고선 +{warn_dist:.0f}%", f"{snapshot['warnThreshold']:.2f}", "지금 도달한 지점"),
-        (f"직접 청산선 +{direct_dist:.0f}%", f"{snapshot['directThreshold']:.2f}", "이 위면 과열로 바로 판단"),
-    ]
-    return _alert_card(
-        accent="#d97706",
-        pill="근접 경고",
-        pill_bg="#fff7ed",
-        pill_color="#9a3412",
-        title="QQQ(나스닥 100 추종 ETF)가 과열 청산선 근접 구간에 들어왔습니다.",
-        lede="아직 매수 차단·청산은 켜지지 않았습니다. 다만 이격도가 청산선 직전까지 올라와, 곧 하락이 나올 수 있는 구간입니다.",
-        hero=fmt_signed(premium, "%"),
-        hero_color="#9a3412",
-        hero_caption=_exit_gap_caption(premium, direct_dist),
-        meter_html=_alert_meter(_meter_ratio(premium, direct_dist), "#d97706", "200일선", f"청산선 +{direct_dist:.0f}%"),
-        rows_html=_alert_rows(rows),
-        action_bg="#fff7ed",
-        action_label_color="#9a3412",
-        action_html="새 매수와 추가매수는 신중하게 보고, 보유 종목은 청산 기준을 미리 확인해 두세요. 실제 청산이 켜지면 별도의 과열 청산 알림이 이어서 발송됩니다.",
-        footnote=html.escape(trigger_rule),
-        kst_date=html.escape(kst_date),
-        et_date=html.escape(et_date),
-    )
-
-
-def send_nasdaq_warn_notifications() -> int:
-    if should_defer_us_market_signal():
-        print("Nasdaq warn notification deferred until the US market is open.")
-        return 0
-
-    state = read_json(NOTIFICATION_STATE)
-    if not isinstance(state, dict):
-        state = {}
-    snapshot = qqq_peak_snapshot()
-    warn_state = state.get("nasdaqWarn") if isinstance(state.get("nasdaqWarn"), dict) else {}
-    was_sent = warn_state.get("sent") is True
-
-    warn_reset_threshold = snapshot.get("warnResetThreshold") or snapshot["warnThreshold"]
-    if snapshot["currentPrice"] <= warn_reset_threshold and was_sent:
-        state["nasdaqWarn"] = {"sent": False, "resetAt": datetime.now().astimezone().isoformat()}
-        write_json(NOTIFICATION_STATE, state)
-        print("Nasdaq warn state reset.")
-        return 0
-
-    if not snapshot["warnTriggered"]:
-        print("Nasdaq warn signal not triggered.")
-        return 0
-    if was_sent:
-        print("Nasdaq warn notification already sent.")
-        return 0
-
-    recipients = [
-        recipient
-        for recipient in load_recipients()
-        if enabled(recipient, "nasdaqWarnEmail")
-    ]
-    recipients = dedupe_recipients(recipients)
-    if not recipients:
-        print("No recipients for nasdaq warn notification.")
-        return 0
-
-    subject = "나스닥 과열 청산선 근접 경고"
-    body = nasdaq_warn_email_body(snapshot)
-    sent = 0
-    for recipient in recipients:
-        send_notification(recipient, subject, append_notification_footer(body, recipient, "nasdaqWarnEmail"))
-        sent += 1
-
-    state["nasdaqWarn"] = {
-        "sent": True,
-        "sentAt": datetime.now().astimezone().isoformat(),
-        "snapshot": snapshot,
-    }
-    write_json(NOTIFICATION_STATE, state)
-    print(f"Sent nasdaq warn notifications: {sent}")
-    return sent
-
-
-def market_signal_email_body(signals: dict[str, Any]) -> str:
-    breadth = signals.get("breadth", {})
-    treasury = signals.get("treasury", {})
-    credit = signals.get("credit", {})
-    breadth_value = breadth.get("value")
-    breadth_count = breadth.get("count")
-    breadth_numerator = breadth.get("numerator")
-    breadth_count_text = (
-        f" ({breadth_numerator:,}/{breadth_count:,})"
-        if isinstance(breadth_count, int) and breadth_count > 0 and isinstance(breadth_numerator, int) else ""
-    )
-    breadth_text = (
-        f"{breadth_value:.0f}%{breadth_count_text} · {breadth.get('status', '판단 불가')}"
-        if isinstance(breadth_value, (int, float)) else "데이터 수집 실패 · 판단 불가"
-    )
-    treasury_text = (
-        f"{treasury['current']:.2f}% · 20거래일 {treasury['change']:+.2f}%p · {treasury['status']}"
-        if isinstance(treasury.get("change"), (int, float)) else "수집 실패 · 판단 불가"
-    )
-    credit_text = (
-        f"{credit['current']:.2f}%p · 20거래일 {credit['change']:+.2f}%p · {credit['status']}"
-        if isinstance(credit.get("change"), (int, float)) else "수집 실패 · 판단 불가"
-    )
-    overall_status = str(signals.get("status", "판단 불가"))
-    recommended_action = {
-        "경고": "신규 매수는 관망하고, 보유 종목은 각 전략의 보유·청산 신호를 따르세요.",
-        "주의": "종목별 신호를 선별해 확인하고, 각 전략 기준에 따라 대응하세요.",
-        "정상": "시장 지표상 별도 경고는 없습니다. 종목별 전략 신호에 따라 대응하세요.",
-    }.get(overall_status, "판정 자료가 부족합니다. 종목별 전략 신호와 기준을 확인하세요.")
-    return f"""
-    <style>
-      @media only screen and (max-width:600px) {{
-        .market-signal-shell {{ padding:16px !important; }}
-        .market-signal-title {{ font-size:18px !important; line-height:1.3 !important; }}
-        .market-signal-action {{ font-size:13px !important; padding:8px 10px !important; }}
-        .market-signal-table td {{ padding:8px 6px !important; font-size:13px !important; }}
-        .market-signal-rules {{ font-size:11px !important; line-height:1.45 !important; }}
-      }}
-    </style>
-    <div class="market-signal-shell" style="font-family:Arial,sans-serif;line-height:1.55;color:#222;max-width:680px;padding:20px">
-      <h2 class="market-signal-title" style="font-size:24px;line-height:1.35;margin:0 0 12px">미국 시장 고점 신호: {html.escape(str(signals.get('status', '판단 불가')))}</h2>
-      <div class="market-signal-action" style="margin:0 0 12px;padding:10px 12px;background:#f3f6fa;border-radius:8px;font-size:15px;line-height:1.5"><strong>권장 행동</strong> · {html.escape(recommended_action)}</div>
-      <table class="market-signal-table" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 14px">
-        <tr><td width="38%" style="padding:10px 8px;border-bottom:1px solid #e7eaf0;color:#596579;font-size:15px">20일선 상회율</td><td style="padding:10px 8px;border-bottom:1px solid #e7eaf0;font-size:16px;font-weight:600">{html.escape(breadth_text)}</td></tr>
-        <tr><td style="padding:10px 8px;border-bottom:1px solid #e7eaf0;color:#596579;font-size:15px">미국 10년물</td><td style="padding:10px 8px;border-bottom:1px solid #e7eaf0;font-size:16px;font-weight:600">{html.escape(treasury_text.replace(' · 20거래일 ', ' · '))}</td></tr>
-        <tr><td style="padding:10px 8px;border-bottom:1px solid #e7eaf0;color:#596579;font-size:15px">저신용 추가금리</td><td style="padding:10px 8px;border-bottom:1px solid #e7eaf0;font-size:16px;font-weight:600">{html.escape(credit_text.replace(' · 20거래일 ', ' · '))}</td></tr>
-      </table>
-      <div class="market-signal-rules" style="border-top:1px solid #ddd;padding-top:10px;font-size:12px;color:#666;line-height:1.6">
-        <strong>판정 기준</strong><br>
-        상회율: 정상 ≥{MARKET_SIGNAL_RULES['breadth']['cautionBelow']}% · 주의 {MARKET_SIGNAL_RULES['breadth']['warningBelow']}–{MARKET_SIGNAL_RULES['breadth']['cautionBelow']}% · 경고 &lt;{MARKET_SIGNAL_RULES['breadth']['warningBelow']}%<br>
-        10년물: 주의 ≥+{MARKET_SIGNAL_RULES['treasury']['caution']:.2f}%p · 경고 ≥+{MARKET_SIGNAL_RULES['treasury']['warning']:.2f}%p<br>
-        추가금리: 주의 ≥+{MARKET_SIGNAL_RULES['credit']['caution']:.2f}%p · 경고 ≥+{MARKET_SIGNAL_RULES['credit']['warning']:.2f}%p<br>
-        종합: 경고 {MARKET_SIGNAL_RULES['combined']['warningSignalCount']}개 이상 또는 주의 {MARKET_SIGNAL_RULES['combined']['cautionCountForWarning']}개 이상이면 경고. 참고용 시장 지표입니다.
-      </div>
-    </div>
-    """
-
-
-def send_market_signal_notifications() -> int:
-    payload = read_json(DEFAULT_TECHNICAL)
-    signals = payload.get("marketSignals") if isinstance(payload, dict) else None
-    if not isinstance(signals, dict):
-        print("Market signal data is unavailable.")
-        return 0
-
-    state = read_json(NOTIFICATION_STATE)
-    if not isinstance(state, dict):
-        state = {}
-    keys = ("breadth", "treasury", "credit")
-    previous = state.get("marketHighSignals") if isinstance(state.get("marketHighSignals"), dict) else {}
-    current = {key: str(signals.get(key, {}).get("status") or "판단 불가") for key in keys}
-    current_status = str(signals.get("status") or "판단 불가")
-    previous_status = state.get("marketHighSignalStatus")
-    if not isinstance(previous_status, str):
-        previous_parts = [str(previous[key]) for key in keys if previous.get(key) in {"정상", "주의", "경고", "판단 불가"}]
-        previous_status = aggregate_market_signal_status(previous_parts) if previous_parts else current_status
-    # Missing feeds must never clear an alert or arm another warning.
-    if any(value not in {"정상", "주의", "경고"} for value in current.values()):
-        print("Market signal data is incomplete; preserving alert state.")
-        return 0
-
-    episode = state.get("marketHighWarningEpisode")
-    if not isinstance(episode, dict):
-        episode = {"active": previous_status == "경고" and bool(state.get("marketHighSignalsSentAt"))}
-    state["marketHighWarningEpisode"] = episode
-    state["marketHighSignals"] = {**current, "overallStatus": current_status}
-    state["marketHighSignalStatus"] = current_status
-    session = datetime.now(ET).date()
-    if all(value == "정상" for value in current.values()):
-        # Multiple refreshes in one session count as only one recovery check.
-        if session.weekday() < 5 and episode.get("normalSession") != session.isoformat():
-            episode["normalSessions"] = int(episode.get("normalSessions", 0)) + 1
-            episode["normalSession"] = session.isoformat()
-        if episode.get("normalSessions", 0) >= 2:
-            episode["active"] = False
-            episode.pop("sentEmails", None)
-    else:
-        episode["normalSessions"] = 0
-        episode.pop("normalSession", None)
-    if current_status != "경고" or episode.get("active"):
-        write_json(NOTIFICATION_STATE, state)
-        print("Market warning already sent or not triggered.")
-        return 0
-
-    admin_recipients = dedupe_recipients([
-        recipient for recipient in load_recipients()
-        if recipient.is_admin and recipient.email
-    ])
-    recipients = [
-        recipient for recipient in admin_recipients
-        if enabled(recipient, "marketHighSignalsEmail", default=True)
-    ]
-    if not admin_recipients:
-        recipients = dedupe_recipients(fallback_admin_recipients())
-    if not recipients:
-        state["marketHighSignals"] = {**current, "overallStatus": current_status}
-        state["marketHighSignalStatus"] = current_status
-        write_json(NOTIFICATION_STATE, state)
-        print("No enabled admin recipients for market signal alert.")
-        return 0
-
-    subject = f"미국 시장 고점 신호 {signals.get('status', '판단 불가')} 알림"
-    body = market_signal_email_body(signals)
-    sent_emails = set(episode.get("sentEmails", []))
-    sent = 0
-    for recipient in recipients:
-        email_key = recipient.email.strip().lower()
-        if email_key in sent_emails:
-            continue
-        send_email(recipient.email, subject, body)
-        sent += 1
-        sent_emails.add(email_key)
-        episode["sentEmails"] = sorted(sent_emails)
-        write_json(NOTIFICATION_STATE, state)
-    episode["active"] = True
-    state["marketHighSignals"] = {**current, "overallStatus": current_status}
-    state["marketHighSignalStatus"] = current_status
-    state["marketHighSignalsSentAt"] = datetime.now().astimezone().isoformat()
-    write_json(NOTIFICATION_STATE, state)
-    print(f"Sent market signal notifications to admins: {sent}")
-    return sent
-
-
-
-
 def earnings_candidates(
     tickers: set[str],
     stocks: dict[str, dict[str, Any]],
@@ -3270,8 +3023,6 @@ def main() -> int:
     earnings_parser.add_argument("--valuation", type=Path, default=DEFAULT_VALUATION)
 
     subparsers.add_parser("nasdaq-peak")
-    subparsers.add_parser("nasdaq-warn")
-    subparsers.add_parser("market-signals")
     subparsers.add_parser("weekly-trend")
     stock_universe_parser = subparsers.add_parser("stock-universe-report")
     stock_universe_parser.add_argument("--previous", type=Path, default=DEFAULT_PREVIOUS_SEARCH_UNIVERSE)
@@ -3299,12 +3050,6 @@ def main() -> int:
         return 0
     if args.command == "nasdaq-peak":
         send_nasdaq_peak_notifications()
-        return 0
-    if args.command == "nasdaq-warn":
-        send_nasdaq_warn_notifications()
-        return 0
-    if args.command == "market-signals":
-        send_market_signal_notifications()
         return 0
     if args.command == "weekly-trend":
         send_weekly_trend_notifications()
