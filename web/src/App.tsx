@@ -444,6 +444,7 @@ const DEFAULT_CONTRIBUTION_SETTINGS: ContributionSettings = {
   dayOfMonth: 1,
   allocationByInvestmentType: DEFAULT_ALLOCATION_SETTINGS,
 }
+const EMPTY_PUBLIC_CONTRIBUTION_SETTINGS = { ...DEFAULT_CONTRIBUTION_SETTINGS, initialCapital: 0, amount: 0 }
 const weekdayOptions = [
   { value: 0, label: '일요일' },
   { value: 1, label: '월요일' },
@@ -2181,16 +2182,18 @@ function SheetScrollSurface({
 
   useLayoutEffect(() => {
     const frame = scaleFrameRef.current
-    const table = frame?.querySelector<HTMLTableElement>('table.sheet-table')
-    if (!frame || !table) return
+    if (!frame) return
     const scroller = xScrollRef.current
     const wrap = wrapRef.current
     if (!scroller || !wrap) return
     const resize = () => {
-      wrap.style.height = ''
-      if (!isMobileSheetViewport()) return
+      if (!isMobileSheetViewport()) {
+        wrap.style.height = ''
+        return
+      }
       const scale = parseFloat(window.getComputedStyle(frame).getPropertyValue('--mobile-view-scale')) || 1
-      wrap.style.height = `${scroller.offsetHeight * scale}px`
+      const height = `${scroller.offsetHeight * scale}px`
+      if (wrap.style.height !== height) wrap.style.height = height
     }
     resize()
     const observer = new ResizeObserver(resize)
@@ -2203,7 +2206,7 @@ function SheetScrollSurface({
       window.removeEventListener('mobile-table-zoom-change', resize)
       wrap.style.height = ''
     }
-  }, [children])
+  }, [])
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current
@@ -8662,7 +8665,7 @@ function App() {
     return () => controller.abort()
   }, [isPublicPortfolioView, contributionDraft !== null])
   const visibleContributionSettings = isPublicPortfolioView
-    ? publicOperatorSettings ?? { ...DEFAULT_CONTRIBUTION_SETTINGS, initialCapital: 0, amount: 0 }
+    ? publicOperatorSettings ?? EMPTY_PUBLIC_CONTRIBUTION_SETTINGS
     : contributionSettings
   const portfolioAccountStorageKey = `${PORTFOLIO_ACCOUNT_STORAGE_KEY}:${effectiveViewMode}:${userSession?.id ?? 'guest'}`
   const portfolioAccountOrderKey = `${portfolioAccountStorageKey}:order`
@@ -8675,14 +8678,17 @@ function App() {
     }
   }, [portfolioAccountOrderKey])
   const portfolioAccountOrder = portfolioAccountOrders[portfolioAccountOrderKey] ?? storedPortfolioAccountOrder
-  const orderPortfolioAccounts = (accounts: InvestmentAccount[]) => accounts.slice().sort((a, b) => {
+  const orderPortfolioAccounts = useCallback((accounts: InvestmentAccount[]) => accounts.slice().sort((a, b) => {
     const rank = (id: string) => {
       const index = portfolioAccountOrder.indexOf(id)
       return index < 0 ? portfolioAccountOrder.length : index
     }
     return rank(a.id) - rank(b.id)
-  })
-  const portfolioAccounts = orderPortfolioAccounts(contributionSettingsDraftFrom(visibleContributionSettings).accounts)
+  }), [portfolioAccountOrder])
+  const portfolioAccounts = useMemo(
+    () => orderPortfolioAccounts(contributionSettingsDraftFrom(visibleContributionSettings).accounts),
+    [orderPortfolioAccounts, visibleContributionSettings],
+  )
   const storedPortfolioAccountId = useMemo(() => readSelectedPortfolioAccount(portfolioAccountStorageKey), [portfolioAccountStorageKey])
   const selectedPortfolioAccountId = portfolioAccountSelections[portfolioAccountStorageKey] ?? storedPortfolioAccountId
   const isAllPortfolioAccounts = selectedPortfolioAccountId === ALL_PORTFOLIO_ACCOUNTS_ID
@@ -8719,34 +8725,46 @@ function App() {
       // The current selection still works when the browser blocks storage.
     }
   }
-  const rawScopedTrades = isOperatorDataMode
-    ? shouldApplyInvestmentTypeView
-      ? systemTradeLogs.filter((trade) => tradeMatchesInvestmentType(trade, displayedInvestmentType))
-      : systemTradeLogs
-    : personalTradeLogs.filter((trade) => tradeMatchesInvestmentType(trade, displayedInvestmentType))
-  const portfolioAsOf = new Date().toISOString()
-  const calculatePortfolioForAccount = (account: typeof selectedPortfolioAccount) => {
-    const settings = account.id === 'default' ? visibleContributionSettings : {
-      ...visibleContributionSettings,
-      initialCapital: account.initialCapital ?? 0,
-      amount: account.monthlyDeposit,
-      frequency: account.frequency ?? 'monthly',
-      monthOfYear: account.monthOfYear ?? 1,
-      dayOfWeek: account.dayOfWeek ?? 1,
-      dayOfMonth: account.dayOfMonth ?? 1,
+  const sourceTrades = isOperatorDataMode ? systemTradeLogs : personalTradeLogs
+  const filterPortfolioInvestmentType = !isOperatorDataMode || shouldApplyInvestmentTypeView
+  const useConfiguredInitialCash = Boolean(userSession || isOperatorDataMode)
+  const portfolioDay = new Date().toISOString().slice(0, 10)
+  const accountSummaries = useMemo(() => {
+    const tradesByAccount = new Map<string, TradeLog[]>()
+    for (const trade of sourceTrades) {
+      if (filterPortfolioInvestmentType && !tradeMatchesInvestmentType(trade, displayedInvestmentType)) continue
+      const accountId = trade.investmentAccountId ?? 'default'
+      const trades = tradesByAccount.get(accountId)
+      if (trades) trades.push(trade)
+      else tradesByAccount.set(accountId, [trade])
     }
-    return calculateAccountPortfolio(
-      rawScopedTrades.filter((trade) => (trade.investmentAccountId ?? 'default') === account.id),
-      apiStocks, apiMarketTrendRows, settings, displayedInvestmentType,
-      userSession || isOperatorDataMode ? settings.initialCapital : 0, portfolioAsOf,
-    )
-  }
-  const accountSummaries = portfolioAccounts.map((account) => ({
-    account, nickname: account.nickname, summary: calculatePortfolioForAccount(account),
-  }))
-  const portfolioSummary = isAllPortfolioAccounts
+    return portfolioAccounts.map((account) => {
+      const settings = account.id === 'default' ? visibleContributionSettings : {
+        ...visibleContributionSettings,
+        initialCapital: account.initialCapital ?? 0,
+        amount: account.monthlyDeposit,
+        frequency: account.frequency ?? 'monthly',
+        monthOfYear: account.monthOfYear ?? 1,
+        dayOfWeek: account.dayOfWeek ?? 1,
+        dayOfMonth: account.dayOfMonth ?? 1,
+      }
+      return {
+        account,
+        nickname: account.nickname,
+        summary: calculateAccountPortfolio(
+          tradesByAccount.get(account.id) ?? [],
+          apiStocks, apiMarketTrendRows, settings, displayedInvestmentType,
+          useConfiguredInitialCash ? settings.initialCapital : 0, portfolioDay,
+        ),
+      }
+    })
+  }, [sourceTrades, filterPortfolioInvestmentType, portfolioAccounts, visibleContributionSettings,
+    apiStocks, apiMarketTrendRows, displayedInvestmentType, useConfiguredInitialCash, portfolioDay])
+  const selectedAccountId = selectedPortfolioAccount.id
+  const portfolioSummary = useMemo(() => isAllPortfolioAccounts
     ? combineAccountPortfolios(accountSummaries.map(({ summary }) => summary))
-    : accountSummaries.find(({ account }) => account.id === selectedPortfolioAccount.id)!.summary
+    : accountSummaries.find(({ account }) => account.id === selectedAccountId)!.summary,
+  [accountSummaries, isAllPortfolioAccounts, selectedAccountId])
   const visibleAccountReturns = isLongTermInvestor ? (() => {
     const totals = accountSummaries.reduce((total, { summary }) => ({
       principal: total.principal + summary.cumulativeInvestmentAmount,
@@ -8765,13 +8783,14 @@ function App() {
     ].join(' · ')
   })() : ''
   const scopedTrades: TradeLog[] = portfolioSummary.trades
-  const scopedOpenTrades = scopedTrades.filter((trade) => trade.status === '보유 중')
+  const scopedOpenTrades = useMemo(() => scopedTrades.filter((trade) => trade.status === '보유 중'), [scopedTrades])
   const visibleProfileTrades = scopedTrades
-  const tradeSignalOrder = new Map(visibleProfileTrades.map((trade, index) => [tradeKey(trade), index]))
-  const filteredTrades = visibleProfileTrades
-    .filter((trade) => selectedStrategy === '전체' || tradeStrategyCode(trade.strategy, displayedInvestmentType) === selectedStrategy)
-    .slice()
-    .sort((a, b) => compareTradeSignals(a, b, sortDirection, tradeSignalOrder.get(tradeKey(a)), tradeSignalOrder.get(tradeKey(b))))
+  const filteredTrades = useMemo(() => {
+    const tradeSignalOrder = new Map(visibleProfileTrades.map((trade, index) => [tradeKey(trade), index]))
+    return visibleProfileTrades
+      .filter((trade) => selectedStrategy === '전체' || tradeStrategyCode(trade.strategy, displayedInvestmentType) === selectedStrategy)
+      .sort((a, b) => compareTradeSignals(a, b, sortDirection, tradeSignalOrder.get(tradeKey(a)), tradeSignalOrder.get(tradeKey(b))))
+  }, [visibleProfileTrades, selectedStrategy, displayedInvestmentType, sortDirection])
   const displayedTradeRows = filteredTrades.map((trade, index) => ({
     trade,
     rowNumber: index + 1,
