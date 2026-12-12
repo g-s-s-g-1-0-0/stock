@@ -281,17 +281,14 @@ jobs:
           pip install --disable-pip-version-check exchange-calendars==4.11.1
           python -m scripts.collecting_notifications
 
+      - name: Send opt-in fear and greed emails
+        if: ${{ env.SKIP_REFRESH != 'true' && env.SEND_NOTIFICATIONS == 'true' && contains(env.REFRESH_TASKS, 'technical') }}
+        continue-on-error: true
+        run: python -m scripts.market_extreme_mail
+
       - name: Send Nasdaq peak emails
         if: ${{ env.SKIP_REFRESH != 'true' && env.SEND_NOTIFICATIONS == 'true' && contains(env.REFRESH_TASKS, 'technical') }}
         run: python scripts/web_refresh_notifications.py nasdaq-peak
-
-      - name: Send Nasdaq warn emails
-        if: ${{ env.SKIP_REFRESH != 'true' && env.SEND_NOTIFICATIONS == 'true' && contains(env.REFRESH_TASKS, 'technical') }}
-        run: python scripts/web_refresh_notifications.py nasdaq-warn
-
-      - name: Send market high-signal emails to admins
-        if: ${{ env.SKIP_REFRESH != 'true' && env.SEND_NOTIFICATIONS == 'true' && contains(env.REFRESH_TASKS, 'technical') }}
-        run: python scripts/web_refresh_notifications.py market-signals
 
       - name: Send earnings D-1 emails
         if: ${{ env.SKIP_REFRESH != 'true' && env.SEND_NOTIFICATIONS == 'true' && contains(env.REFRESH_TASKS, 'valuation') }}

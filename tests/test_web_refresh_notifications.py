@@ -17,6 +17,11 @@ GAP_GO_WORKFLOW_PATH = ROOT_DIR / ".github" / "workflows" / "gap-go-observation.
 
 
 class WebRefreshWorkflowTest(unittest.TestCase):
+    def test_workflow_saves_state_after_later_failure(self):
+        workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
+        step = workflow.split('- name: Commit notification send state', 1)[1].split('- name:', 1)[0]
+        self.assertIn("always()", step)
+
     def test_market_events_installs_browser_http_client_before_refresh(self) -> None:
         workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
         self.assertIn("curl_cffi==0.13.0", workflow)
@@ -1914,34 +1919,6 @@ class WebRefreshNotificationsTest(unittest.TestCase):
         self.assertFalse(self.notifications.is_us_market_open(datetime(2026, 6, 26, 20, 0, tzinfo=et)))
         self.assertFalse(self.notifications.is_us_market_open(datetime(2026, 6, 27, 12, 0, tzinfo=et)))
 
-    def test_nasdaq_warn_email_leads_with_distance_to_the_exit_line(self) -> None:
-        body = self.notifications.nasdaq_warn_email_body({
-            "currentPrice": 761.32,
-            "ma200": 670.13,
-            "premiumPercent": 13.61,
-            "recent60MinPremiumPercent": 2.73,
-            "regimeLabel": "횡보장 고점",
-            "peakWarnDist": 13,
-            "peakDirectDist": 16,
-            "peakConfirmDist": 14,
-            "warnThreshold": 757.25,
-            "directThreshold": 777.35,
-            "isRecoveryMarket": False,
-        })
-
-        self.assertIn("근접 경고", body)
-        self.assertIn("QQQ(나스닥 100 추종 ETF)가 과열 청산선 근접 구간에 들어왔습니다.", body)
-        self.assertIn("+13.61%", body)
-        self.assertIn("청산선까지 2.39%p", body)
-        self.assertIn("761.32", body)
-        self.assertIn("670.13", body)
-        self.assertIn("757.25", body)
-        self.assertIn("777.35", body)
-        self.assertIn("횡보장 고점", body)
-        self.assertIn("아직 매수 차단", body)
-        self.assertIn("비회복장", body)
-        self.assertNotIn("<strong>QQQ 현재가:</strong>", body)
-
     def test_nasdaq_peak_email_keeps_the_momentum_readings(self) -> None:
         body = self.notifications.nasdaq_peak_email_body({
             "currentPrice": 120.0,
@@ -1966,62 +1943,6 @@ class WebRefreshNotificationsTest(unittest.TestCase):
         self.assertIn("70.00", body)
         self.assertIn("확인 청산선 +18%", body)
         self.assertIn("+1.00 / +1.20 / +1.40", body)
-
-    def test_nasdaq_warn_does_not_reset_until_deeper_pullback(self) -> None:
-        with TemporaryDirectory() as temp_dir:
-            state_path = Path(temp_dir) / "web-notification-state.json"
-            state_path.write_text(json.dumps({"nasdaqWarn": {"sent": True}}), encoding="utf-8")
-            original_state_path = self.notifications.NOTIFICATION_STATE
-            original_snapshot = self.notifications.qqq_peak_snapshot
-            self.notifications.NOTIFICATION_STATE = state_path
-            self.notifications.qqq_peak_snapshot = lambda: {
-                "currentPrice": 112.0,
-                "ma200": 100.0,
-                "premiumPercent": 12.0,
-                "recent60MinPremiumPercent": -2.0,
-                "regimeLabel": "test",
-                "peakDirectDist": 16.0,
-                "peakConfirmDist": 14.0,
-                "peakWarnDist": 13.0,
-                "peakWarnResetDist": 5.0,
-                "warnThreshold": 113.0,
-                "warnResetThreshold": 105.0,
-                "directThreshold": 116.0,
-                "isRecoveryMarket": False,
-                "warnTriggered": False,
-            }
-            try:
-                sent = self.notifications.send_nasdaq_warn_notifications()
-                state = json.loads(state_path.read_text(encoding="utf-8"))
-            finally:
-                self.notifications.NOTIFICATION_STATE = original_state_path
-                self.notifications.qqq_peak_snapshot = original_snapshot
-
-        self.assertEqual(0, sent)
-        self.assertIs(state["nasdaqWarn"]["sent"], True)
-
-    def test_nasdaq_warn_resets_after_deeper_pullback(self) -> None:
-        with TemporaryDirectory() as temp_dir:
-            state_path = Path(temp_dir) / "web-notification-state.json"
-            state_path.write_text(json.dumps({"nasdaqWarn": {"sent": True}}), encoding="utf-8")
-            original_state_path = self.notifications.NOTIFICATION_STATE
-            original_snapshot = self.notifications.qqq_peak_snapshot
-            self.notifications.NOTIFICATION_STATE = state_path
-            self.notifications.qqq_peak_snapshot = lambda: {
-                "currentPrice": 104.0,
-                "warnThreshold": 113.0,
-                "warnResetThreshold": 105.0,
-                "warnTriggered": False,
-            }
-            try:
-                sent = self.notifications.send_nasdaq_warn_notifications()
-                state = json.loads(state_path.read_text(encoding="utf-8"))
-            finally:
-                self.notifications.NOTIFICATION_STATE = original_state_path
-                self.notifications.qqq_peak_snapshot = original_snapshot
-
-        self.assertEqual(0, sent)
-        self.assertIs(state["nasdaqWarn"]["sent"], False)
 
 
 class WebMarketEventPipelineTest(unittest.TestCase):
