@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { calculateAccountPortfolio as calculate, accountTradeKey } from '../src/accountAllocation.mjs'
+import { calculateAccountPortfolio as calculate, combineAccountPortfolios, accountTradeKey } from '../src/accountAllocation.mjs'
 
 const trade = (ticker, overrides = {}) => ({ slotId: ticker, ticker, name: ticker, investmentType: 'swing',
   strategy: '3. 정상장 볼린저 워시아웃', buyDate: '2026.10.15', buyPrice: '$100', currentPrice: '$100',
@@ -103,4 +103,22 @@ test('missing current quotes fall back to a valid stored quote; closed returns s
   }
   const closed = {...row,status:'익절',sellDate:'2026.10.16',returnPct:10}
   assert.equal(calc([closed],settings(),[{ticker:'VOO',currentPrice:'$150'}]).realizedProfitAmount,100000)
+})
+
+
+test('combined accounts preserve independent allocations and weight returns by invested principal', () => {
+  const first = calc([trade('A', {investmentAccountId: 'default', currentPrice: '$110'})])
+  const second = calc([trade('A', {investmentAccountId: 'isa', currentPrice: '$90'})], settings({initialCapital:20000000}))
+  const combined = combineAccountPortfolios([first, second])
+  assert.equal(combined.trades.length, 2)
+  assert.equal(combined.amountByTradeKey.size, 2)
+  assert.equal(combined.amountByTradeKey.get(accountTradeKey(first.trades[0])), 1000000)
+  assert.equal(combined.amountByTradeKey.get(accountTradeKey(second.trades[0])), 2000000)
+  assert.equal(combined.cash, first.cash + second.cash)
+  assert.equal(combined.totalAsset, first.totalAsset + second.totalAsset)
+  assert.equal(combined.profitAmount, first.profitAmount + second.profitAmount)
+  assert.ok(Math.abs(combined.profitRate - combined.profitAmount / combined.cumulativeInvestmentAmount * 100) < 1e-10)
+  assert.notEqual(accountTradeKey(first.trades[0]), accountTradeKey(second.trades[0]))
+  assert.deepEqual(combineAccountPortfolios([]).trades, [])
+  assert.equal(combineAccountPortfolios([]).profitRate, 0)
 })

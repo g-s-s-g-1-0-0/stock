@@ -7388,9 +7388,45 @@ html.modal-scroll-lock body {
 }
 
 .cash-account-row strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.cash-account-row .cash-account-drag-handle {
+  flex-shrink: 0;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.cash-account-grip {
+  width: 12px;
+  height: 18px;
+  background: radial-gradient(circle, currentColor 1.25px, transparent 1.5px) 0 0 / 6px 6px;
+}
+
+.cash-account-sorting:not(.dragging) { transition: transform 150ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cash-account-sorting:not(.dragging) { transition: none; }
+}
+
+.cash-account-row.dragging {
+  position: relative;
+  z-index: 1;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: var(--shadow, 0 4px 12px #0002);
+}
+
+.cash-account-row.dragging .cash-account-drag-handle { cursor: grabbing; }
+.cash-account-total { border-color: var(--accent); }
+.portfolio-account-cell { min-width: 90px; max-width: 180px; white-space: normal; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .cash-account-picker { flex-direction: column; align-items: stretch; }
+  .cash-account-list { flex: auto; width: 100%; }
+  .cash-account-picker > .add-stock-button { align-self: flex-start; }
 }
 
 .cash-account-row small {

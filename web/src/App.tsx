@@ -11,7 +11,7 @@ import { isSupabaseConfigured, supabase, userDisplayName } from './supabase'
 import { isUsagePage, seoulDate } from './usageMetrics'
 import { compareTradeSignals } from './tradeOrder'
 import { createReadRecovery } from './readRecovery'
-import { calculateAccountPortfolio, accountTradeKey, currentTradePrice, swingRiskGroupOverride } from './accountAllocation.mjs'
+import { calculateAccountPortfolio, combineAccountPortfolios, accountTradeKey, currentTradePrice, swingRiskGroupOverride } from './accountAllocation.mjs'
 
 type Market = 'KR' | 'US'
 type Valuation = '저평가' | '보통' | '고평가' | '판단 불가'
@@ -366,6 +366,7 @@ const USER_SETTINGS_REMOTE_CACHE_STORAGE_KEY = 'gongsu-user-settings-remote-cach
 const OPERATOR_WATCHLIST_SORT_STORAGE_KEY = 'gongsu-operator-watchlist-sort'
 const CONTRIBUTION_SETTINGS_STORAGE_KEY = 'gongsu-contribution-settings'
 const PORTFOLIO_ACCOUNT_STORAGE_KEY = 'gongsu-selected-portfolio-account'
+const ALL_PORTFOLIO_ACCOUNTS_ID = '__all__'
 const API_LOGS_STORAGE_KEY = 'gongsu-api-logs'
 const ACTIVE_PAGE_STORAGE_KEY = 'gongsu-active-page'
 const DEFAULT_ADMIN_EMAILS = ['admin@gongsu.local']
@@ -7254,6 +7255,19 @@ function App() {
 
   const [cashAccountId, setCashAccountId] = useState('')
   const [portfolioAccountSelections, setPortfolioAccountSelections] = useState<Record<string, string>>({})
+  const [portfolioAccountOrders, setPortfolioAccountOrders] = useState<Record<string, string[]>>({})
+  const accountDragRef = useRef<{
+    list: HTMLElement
+    startY: number
+    center: number
+    centers: number[]
+    from: number
+    to: number
+    rowSpace: number
+  } | null>(null)
+  const [accountDrag, setAccountDrag] = useState<{
+    from: number; to: number; offset: number; rowSpace: number
+  } | null>(null)
   const [collectingAccountReturnId, setCollectingAccountReturnId] = useState<string | null>(null)
   const [collectingImportTickers, setCollectingImportTickers] = useState<string[] | null>(null)
   const [cashAccountDeleteOpen, setCashAccountDeleteOpen] = useState(false)
@@ -8650,11 +8664,52 @@ function App() {
   const visibleContributionSettings = isPublicPortfolioView
     ? publicOperatorSettings ?? { ...DEFAULT_CONTRIBUTION_SETTINGS, initialCapital: 0, amount: 0 }
     : contributionSettings
-  const portfolioAccounts = contributionSettingsDraftFrom(visibleContributionSettings).accounts
   const portfolioAccountStorageKey = `${PORTFOLIO_ACCOUNT_STORAGE_KEY}:${effectiveViewMode}:${userSession?.id ?? 'guest'}`
+  const portfolioAccountOrderKey = `${portfolioAccountStorageKey}:order`
+  const storedPortfolioAccountOrder = useMemo<string[]>(() => {
+    try {
+      const value: unknown = JSON.parse(localStorage.getItem(portfolioAccountOrderKey) ?? '[]')
+      return Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : []
+    } catch {
+      return []
+    }
+  }, [portfolioAccountOrderKey])
+  const portfolioAccountOrder = portfolioAccountOrders[portfolioAccountOrderKey] ?? storedPortfolioAccountOrder
+  const orderPortfolioAccounts = (accounts: InvestmentAccount[]) => accounts.slice().sort((a, b) => {
+    const rank = (id: string) => {
+      const index = portfolioAccountOrder.indexOf(id)
+      return index < 0 ? portfolioAccountOrder.length : index
+    }
+    return rank(a.id) - rank(b.id)
+  })
+  const portfolioAccounts = orderPortfolioAccounts(contributionSettingsDraftFrom(visibleContributionSettings).accounts)
   const storedPortfolioAccountId = useMemo(() => readSelectedPortfolioAccount(portfolioAccountStorageKey), [portfolioAccountStorageKey])
   const selectedPortfolioAccountId = portfolioAccountSelections[portfolioAccountStorageKey] ?? storedPortfolioAccountId
-  const selectedPortfolioAccount = portfolioAccounts.find(({ id }) => id === selectedPortfolioAccountId) ?? portfolioAccounts[0]
+  const isAllPortfolioAccounts = selectedPortfolioAccountId === ALL_PORTFOLIO_ACCOUNTS_ID
+  const selectedPortfolioAccount = isAllPortfolioAccounts
+    ? { ...portfolioAccounts[0], id: ALL_PORTFOLIO_ACCOUNTS_ID, nickname: '통합 계좌' }
+    : portfolioAccounts.find(({ id }) => id === (selectedPortfolioAccountId ?? 'default')) ?? portfolioAccounts[0]
+  const portfolioAccountName = (trade: TradeLog) => portfolioAccounts.find(({ id }) => id === (trade.investmentAccountId ?? 'default'))?.nickname
+    ?? trade.investmentAccountName ?? '기본 계좌'
+  function movePortfolioAccount(id: string, targetId: string) {
+    if (!contributionDraft) return
+    const accounts = isPublicPortfolioView ? orderPortfolioAccounts(contributionDraft.accounts) : [...contributionDraft.accounts]
+    const from = accounts.findIndex((account) => account.id === id)
+    const to = accounts.findIndex((account) => account.id === targetId)
+    if (from < 0 || to < 0 || from === to) return
+    accounts.splice(to, 0, accounts.splice(from, 1)[0])
+    if (!isPublicPortfolioView) {
+      setContributionDraft((current) => current && { ...current, accounts })
+      return
+    }
+    const order = accounts.map((account) => account.id)
+    setPortfolioAccountOrders((current) => ({ ...current, [portfolioAccountOrderKey]: order }))
+    try {
+      localStorage.setItem(portfolioAccountOrderKey, JSON.stringify(order))
+    } catch {
+      // Reordering remains available when storage is blocked.
+    }
+  }
   const selectPortfolioAccount = (id: string) => {
     setSelectedHoldingTradeKeys([])
     setPortfolioAccountSelections((current) => ({ ...current, [portfolioAccountStorageKey]: id }))
@@ -8686,12 +8741,13 @@ function App() {
       userSession || isOperatorDataMode ? settings.initialCapital : 0, portfolioAsOf,
     )
   }
-  const portfolioSummary = calculatePortfolioForAccount(selectedPortfolioAccount)
+  const accountSummaries = portfolioAccounts.map((account) => ({
+    account, nickname: account.nickname, summary: calculatePortfolioForAccount(account),
+  }))
+  const portfolioSummary = isAllPortfolioAccounts
+    ? combineAccountPortfolios(accountSummaries.map(({ summary }) => summary))
+    : accountSummaries.find(({ account }) => account.id === selectedPortfolioAccount.id)!.summary
   const visibleAccountReturns = isLongTermInvestor ? (() => {
-    const accountSummaries = portfolioAccounts.map((account) => ({
-      nickname: account.nickname,
-      summary: account.id === selectedPortfolioAccount.id ? portfolioSummary : calculatePortfolioForAccount(account),
-    }))
     const totals = accountSummaries.reduce((total, { summary }) => ({
       principal: total.principal + summary.cumulativeInvestmentAmount,
       profit: total.profit + summary.profitAmount,
@@ -9166,14 +9222,20 @@ function App() {
     setCollectingAccountReturnId(null)
     setCashAccountId('')
     setContributionSettingsMode('cash')
-    setContributionDraft(contributionSettingsDraftFrom(visibleContributionSettings))
+    setContributionDraft({
+      ...contributionSettingsDraftFrom(visibleContributionSettings),
+      accounts: portfolioAccounts,
+    })
   }
 
   function openInvestmentAllocationSettings() {
     setCollectingAccountReturnId(null)
-    setCashAccountId(selectedPortfolioAccount.id)
-    setContributionSettingsMode('investment')
-    setContributionDraft(contributionSettingsDraftFrom(visibleContributionSettings))
+    setCashAccountId(isAllPortfolioAccounts ? '' : selectedPortfolioAccount.id)
+    setContributionSettingsMode(isAllPortfolioAccounts ? 'cash' : 'investment')
+    setContributionDraft({
+      ...contributionSettingsDraftFrom(visibleContributionSettings),
+      accounts: portfolioAccounts,
+    })
   }
 
   const saveContributionSettings = () => {
@@ -9205,6 +9267,13 @@ function App() {
       },
     }
     setContributionSettings(nextSettings)
+    // The saved account array now carries the order from the settings list.
+    setPortfolioAccountOrders((current) => ({ ...current, [portfolioAccountOrderKey]: [] }))
+    try {
+      localStorage.removeItem(portfolioAccountOrderKey)
+    } catch {
+      // Browser storage may be unavailable.
+    }
     if (collectingSettings && cashAccount) {
       selectPortfolioAccount(cashAccount.id)
     }
@@ -11099,6 +11168,7 @@ function App() {
                     </button>
                   </th>
                   <th>티커</th>
+                  {isAllPortfolioAccounts && <th>계좌명</th>}
                   <th>매수 신호일</th>
                   <th>매수 신호 가격</th>
                   {isLongTermInvestor && <th>현재/청산가(수익률)</th>}
@@ -11139,6 +11209,7 @@ function App() {
                       />
                     </td>
                     <td className="ticker-cell">{exampleStock.ticker}</td>
+                    {isAllPortfolioAccounts && <td className="dash-cell">-</td>}
                     <td>신호 발생 시</td>
                     <td className="number-cell">{displayCurrentPriceText(exampleStock)}</td>
                     {isLongTermInvestor && <td className="dash-cell">-</td>}
@@ -11181,6 +11252,7 @@ function App() {
                         />
                       </td>
                       <td className="ticker-cell">{trade.ticker}</td>
+                      {isAllPortfolioAccounts && <td className="portfolio-account-cell">{portfolioAccountName(trade)}</td>}
                       <td>{tradeBuySignalDate(trade)}</td>
                       <td className="number-cell">{trade.buyPrice}</td>
                       {isLongTermInvestor && returnPriceCell}
@@ -11229,7 +11301,7 @@ function App() {
                 })}
                 {Array.from({ length: tradeBlankRows }).map((_, index) => (
                   <tr className="blank-row" key={`trade-blank-${index}`}>
-                    {Array.from({ length: isLongTermInvestor ? 13 : 16 }).map((_, cellIndex) => (
+                    {Array.from({ length: (isLongTermInvestor ? 13 : 16) + Number(isAllPortfolioAccounts) }).map((_, cellIndex) => (
                       <td className={cellIndex === 0 ? 'numbering-cell' : undefined} key={`trade-blank-${index}-${cellIndex}`}>{cellIndex === 0 ? '\u00a0' : ''}</td>
                     ))}
                   </tr>
@@ -11581,6 +11653,7 @@ function App() {
                       </button>
                     </th>
                     <th>티커</th>
+                    {isAllPortfolioAccounts && <th>계좌명</th>}
                     <th>매수 신호일</th>
                     <th>매수 신호 가격</th>
                     <th title={BUY_QUANTITY_DESCRIPTION}>매수 수량</th>
@@ -11604,6 +11677,7 @@ function App() {
                         />
                       </td>
                       <td className="ticker-cell">{exampleStock.ticker}</td>
+                      {isAllPortfolioAccounts && <td className="dash-cell">-</td>}
                       <td>신호 발생 시</td>
                       <td className="number-cell">{displayCurrentPriceText(exampleStock)}</td>
                       <td className="dash-cell">-</td>
@@ -11642,6 +11716,7 @@ function App() {
                           />
                         </td>
                         <td className="ticker-cell">{trade.ticker}</td>
+                        {isAllPortfolioAccounts && <td className="portfolio-account-cell">{portfolioAccountName(trade)}</td>}
                         <td>{tradeBuySignalDate(trade)}</td>
                         <td className="number-cell">{trade.buyPrice}</td>
                         <td className="number-cell">{tradeBuyQuantityText(trade, investedAmount, cashFxRate)}</td>
@@ -11678,6 +11753,7 @@ function App() {
                       <td className="numbering-cell">&nbsp;</td>
                       <td></td>
                       <td>&nbsp;</td>
+                      {isAllPortfolioAccounts && <td></td>}
                       <td></td>
                       <td></td>
                       <td></td>
@@ -12292,44 +12368,125 @@ function App() {
                 <h3>계좌 설정</h3>
                 {!cashAccount ? (
                   <div className="cash-account-picker">
-                    <div className="cash-account-list" aria-label="계좌 목록">
-                      {contributionDraft.accounts.map((account) => (
-                        <div className="custom-select-trigger cash-account-row" key={account.id}>
-                          <div className="cash-account-row-name">
-                            <strong>{account.nickname.trim() || '새 계좌'}</strong>
-                            <small>{account.type}</small>
-                          </div>
-                          <div className="cash-account-row-actions">
-                            <button className="cash-account-icon-button" type="button"
-                              aria-label={`${account.nickname} 계좌 선택`} title="계좌 선택"
-                              disabled={!portfolioAccounts.some(({ id }) => id === account.id)}
-                              aria-pressed={selectedPortfolioAccount.id === account.id}
-                              onClick={() => {
-                                selectPortfolioAccount(account.id)
-                                setContributionDraft(null)
-                              }}>
-                              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="m5 12 4 4L19 6" />
-                              </svg>
-                            </button>
-                            <button className="cash-account-icon-button" type="button"
-                              aria-label={`${account.nickname} 계좌 ${isPublicPortfolioView ? '보기' : '수정'}`} title={isPublicPortfolioView ? '계좌 보기' : '계좌 수정'}
-                              onClick={() => setCashAccountId(account.id)}>
-                              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                                {isPublicPortfolioView ? <>
-                                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
-                                  <circle cx="12" cy="12" r="2.5" />
-                                </> : <>
-                                  <path d="m16 3 5 5-12 12-6 1 1-6L16 3Z" />
-                                  <path d="m14 5 5 5" />
-                                </>}
-                              </svg>
-                            </button>
-                          </div>
+                    <div className="cash-account-list" aria-label="계좌 목록" role="list">
+                      <div className="custom-select-trigger cash-account-row cash-account-total" role="listitem">
+                        <div className="cash-account-row-name"><strong>통합 계좌</strong><small>전체 계좌</small></div>
+                        <div className="cash-account-row-actions">
+                          <button className="cash-account-icon-button" type="button" aria-label="통합 계좌 선택"
+                            aria-pressed={isAllPortfolioAccounts}
+                            onClick={() => { selectPortfolioAccount(ALL_PORTFOLIO_ACCOUNTS_ID); setContributionDraft(null) }}>
+                            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="m5 12 4 4L19 6" />
+                            </svg>
+                          </button>
                         </div>
-                      ))}
+                      </div>
+                      {(isPublicPortfolioView ? orderPortfolioAccounts(contributionDraft.accounts) : contributionDraft.accounts).map((account, index, accounts) => {
+                        const isDragging = accountDrag?.from === index
+                        let offset = 0
+                        if (accountDrag) {
+                          const { from, to, rowSpace } = accountDrag
+                          if (isDragging) offset = accountDrag.offset
+                          else if (from < index && index <= to) offset = -rowSpace
+                          else if (to <= index && index < from) offset = rowSpace
+                        }
+                        return (
+                          <div
+                            className={`custom-select-trigger cash-account-row ${accountDrag ? 'cash-account-sorting' : ''} ${isDragging ? 'dragging' : ''}`}
+                            key={account.id}
+                            data-cash-account-id={account.id}
+                            role="listitem"
+                            style={offset ? { transform: `translateY(${offset}px)` } : undefined}
+                          >
+                            {accounts.length > 1 && (
+                              <button
+                                className="cash-account-icon-button cash-account-drag-handle"
+                                type="button"
+                                aria-label={`${account.nickname.trim() || '새 계좌'} 순서 변경`}
+                                aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+                                title="드래그하여 순서 변경"
+                                onPointerDown={(event) => {
+                                  if (!event.isPrimary || event.button !== 0) return
+                                  const list = event.currentTarget.closest<HTMLElement>('.cash-account-list')
+                                  if (!list) return
+                                  const top = list.getBoundingClientRect().top
+                                  const rows = Array.from(list.querySelectorAll('[data-cash-account-id]'), (row) => row.getBoundingClientRect())
+                                  const gap = rows[1].top - rows[0].bottom
+                                  const centers = rows.map((row) => row.top + row.height / 2 - top)
+                                  accountDragRef.current = {
+                                    list, startY: event.clientY - top, center: centers[index], centers,
+                                    from: index, to: index, rowSpace: rows[index].height + gap,
+                                  }
+                                  event.currentTarget.setPointerCapture(event.pointerId)
+                                }}
+                                onPointerMove={(event) => {
+                                  const drag = accountDragRef.current
+                                  if (!event.isPrimary || !drag) return
+                                  const offset = event.clientY - drag.list.getBoundingClientRect().top - drag.startY
+                                  if (!accountDrag && Math.abs(offset) < 6) return
+                                  // Keep the original row positions as the drag thresholds while cards animate.
+                                  const center = drag.center + offset
+                                  drag.to = drag.centers.filter((position, index) => index !== drag.from && position <= center).length
+                                  setAccountDrag({ from: drag.from, to: drag.to, offset, rowSpace: drag.rowSpace })
+                                }}
+                                onPointerUp={(event) => {
+                                  if (!event.isPrimary) return
+                                  const drag = accountDragRef.current
+                                  accountDragRef.current = null
+                                  setAccountDrag(null)
+                                  if (drag && drag.from !== drag.to) movePortfolioAccount(account.id, accounts[drag.to].id)
+                                }}
+                                onLostPointerCapture={() => {
+                                  accountDragRef.current = null
+                                  setAccountDrag(null)
+                                }}
+                                onKeyDown={(event) => {
+                                  if (!event.altKey || !['ArrowUp', 'ArrowDown'].includes(event.key)) return
+                                  event.preventDefault()
+                                  const target = accounts[index + (event.key === 'ArrowUp' ? -1 : 1)]
+                                  if (target) movePortfolioAccount(account.id, target.id)
+                                }}
+                              >
+                                <span className="cash-account-grip" aria-hidden="true" />
+                              </button>
+                            )}
+                            <div className="cash-account-row-name">
+                              <strong>{account.nickname.trim() || '새 계좌'}</strong>
+                              <small>{account.type}</small>
+                            </div>
+                            <div className="cash-account-row-actions">
+                              <button className="cash-account-icon-button" type="button"
+                                aria-label={`${account.nickname} 계좌 선택`} title="계좌 선택"
+                                disabled={!portfolioAccounts.some(({ id }) => id === account.id)}
+                                aria-pressed={selectedPortfolioAccount.id === account.id}
+                                onClick={() => {
+                                  selectPortfolioAccount(account.id)
+                                  setContributionDraft(null)
+                                }}>
+                                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"
+                                  fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                  <path d="m5 12 4 4L19 6" />
+                                </svg>
+                              </button>
+                              <button className="cash-account-icon-button" type="button"
+                                aria-label={`${account.nickname} 계좌 ${isPublicPortfolioView ? '보기' : '수정'}`} title={isPublicPortfolioView ? '계좌 보기' : '계좌 수정'}
+                                onClick={() => setCashAccountId(account.id)}>
+                                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"
+                                  fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                                  {isPublicPortfolioView ? <>
+                                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                                    <circle cx="12" cy="12" r="2.5" />
+                                  </> : <>
+                                    <path d="m16 3 5 5-12 12-6 1 1-6L16 3Z" />
+                                    <path d="m14 5 5 5" />
+                                  </>}
+                                </svg>
+                              </button>
+                            </div>
+                          </div>
+                        )
+                      })}
                     </div>
                     {!isPublicPortfolioView && (<button className="add-stock-button" disabled={isPublicPortfolioView || cashAccountLimit} type="button" onClick={addCashAccount}>+ 계좌 추가</button>)}
                   </div>
