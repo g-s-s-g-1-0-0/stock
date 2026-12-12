@@ -7649,7 +7649,7 @@ html.modal-scroll-lock body {
 
 /* Let the browser pass vertical scroll from home tables to the page. */
 .dashboard-grid .sheet-wrap,
-.dashboard-grid .sheet-x-scroll {
+.dashboard-grid .sheet-wrap .sheet-x-scroll {
   overscroll-behavior-x: none;
   overscroll-behavior-y: auto;
 }
