@@ -261,6 +261,11 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
         ? Math.max(0, Math.round(requestedAmount)) : null
       if (investmentType === 'long_term' && (trade.collectingEntry || trade.collectingSystemEntry)) {
         const amount = fixedAmount ?? 0
+        if (trade.collectingSystemEntry && !trade.collectingEntry && amount > Math.max(0, runningCash)) {
+          amountByTradeKey.set(key, 0)
+          allocationReasons.set(key, '매수 시점 보유 현금 부족')
+          continue
+        }
         amountByTradeKey.set(key, amount)
         cumulativeInvestmentAmount += amount
         runningCash -= amount

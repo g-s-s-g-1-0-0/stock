@@ -122,3 +122,21 @@ test('combined accounts preserve independent allocations and weight returns by i
   assert.deepEqual(combineAccountPortfolios([]).trades, [])
   assert.equal(combineAccountPortfolios([]).profitRate, 0)
 })
+
+test('system collecting signals cannot overdraw cash, but recorded purchases keep their amount', () => {
+  const config = settings({ initialCapital: 1000000 })
+  const first = trade('A', { collectingSystemEntry: true, investmentAmount: 600000 })
+  const second = trade('B', { collectingSystemEntry: true, investmentAmount: 600000, buyDate: '2026.10.16' })
+  const summarize = (rows) => calculate(rows, [], [], config, 'long_term', undefined, '2026-10-17T00:00:00Z')
+  const result = summarize([first, second])
+
+  assert.equal(result.cash, 400000)
+  assert.equal(result.openInvestmentAmount, 600000)
+  assert.equal(result.trades[1].status, '매수 보류')
+  assert.match(result.trades[1].allocationReason, /현금 부족/)
+  assert.deepEqual(summarize(result.trades).trades, result.trades)
+
+  const recorded = summarize([first, { ...second, collectingSystemEntry: false, collectingEntry: true }])
+  assert.equal(recorded.cash, -200000)
+  assert.equal(recorded.trades[1].investmentAmount, 600000)
+})
