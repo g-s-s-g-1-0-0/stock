@@ -7646,3 +7646,14 @@ html.modal-scroll-lock body {
   -webkit-appearance: none;
   margin: 0;
 }
+
+/* Let the browser pass vertical scroll from home tables to the page. */
+.dashboard-grid .sheet-wrap,
+.dashboard-grid .sheet-x-scroll {
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: auto;
+}
+
+.dashboard-grid .trading-log-scroll {
+  touch-action: pan-x pan-y;
+}

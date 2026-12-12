@@ -2399,13 +2399,13 @@ function SheetScrollSurface({
   )
 }
 
-function useEdgeScrollWheelRef(externalRef?: RefObject<HTMLDivElement | null>) {
+function useEdgeScrollWheelRef(externalRef?: RefObject<HTMLDivElement | null>, nativeScroll = false) {
   const cleanupRef = useRef<(() => void) | null>(null)
   return useCallback((node: HTMLDivElement | null) => {
     cleanupRef.current?.()
     cleanupRef.current = null
     if (externalRef) externalRef.current = node
-    if (node) {
+    if (node && !nativeScroll) {
       node.addEventListener('wheel', releaseVerticalScrollAtEdge, { passive: false })
       node.addEventListener('touchstart', rememberHorizontalTouchStart, { passive: true })
       node.addEventListener('touchmove', lockHorizontalOverscroll, { passive: false })
@@ -2419,7 +2419,7 @@ function useEdgeScrollWheelRef(externalRef?: RefObject<HTMLDivElement | null>) {
         node.removeEventListener('touchcancel', clearHorizontalTouchOrigin)
       }
     }
-  }, [externalRef])
+  }, [externalRef, nativeScroll])
 }
 
 function isOpenTradeStatus(status: TradeStatus) {
@@ -7115,12 +7115,22 @@ function App() {
       document.body.style.width = '100%'
       document.body.style.overflow = 'hidden'
       document.body.style.overscrollBehavior = 'none'
+      document.addEventListener('touchstart', onTouchStart, { capture: true, passive: true })
+      document.addEventListener('touchmove', onTouchMove, { capture: true, passive: false })
+      document.addEventListener('wheel', onWheel, { capture: true, passive: false })
+      window.addEventListener('scroll', keepBackgroundStill)
+      window.visualViewport?.addEventListener('scroll', keepBackgroundStill)
     }
 
     const unlockBackgroundScroll = () => {
       if (lockedScrollY === null) return
       const scrollY = lockedScrollY
       lockedScrollY = null
+      document.removeEventListener('touchstart', onTouchStart, true)
+      document.removeEventListener('touchmove', onTouchMove, true)
+      document.removeEventListener('wheel', onWheel, true)
+      window.removeEventListener('scroll', keepBackgroundStill)
+      window.visualViewport?.removeEventListener('scroll', keepBackgroundStill)
       document.documentElement.classList.remove('modal-scroll-lock')
       document.documentElement.style.overflow = ''
       document.documentElement.style.overscrollBehavior = ''
@@ -7184,19 +7194,9 @@ function App() {
 
     const observer = new MutationObserver(syncModalScrollLock)
     observer.observe(document.body, { childList: true, subtree: true })
-    document.addEventListener('touchstart', onTouchStart, { capture: true, passive: true })
-    document.addEventListener('touchmove', onTouchMove, { capture: true, passive: false })
-    document.addEventListener('wheel', onWheel, { capture: true, passive: false })
-    window.addEventListener('scroll', keepBackgroundStill)
-    window.visualViewport?.addEventListener('scroll', keepBackgroundStill)
     syncModalScrollLock()
     return () => {
       observer.disconnect()
-      document.removeEventListener('touchstart', onTouchStart, true)
-      document.removeEventListener('touchmove', onTouchMove, true)
-      document.removeEventListener('wheel', onWheel, true)
-      window.removeEventListener('scroll', keepBackgroundStill)
-      window.visualViewport?.removeEventListener('scroll', keepBackgroundStill)
       unlockBackgroundScroll()
     }
   }, [])
@@ -7350,10 +7350,9 @@ function App() {
   const tradingLogScrollRef = useRef<HTMLDivElement | null>(null)
   const watchlistSheetRef = useRef<HTMLDivElement | null>(null)
   const holdingSheetRef = useRef<HTMLDivElement | null>(null)
-  // 기존 스크롤 ref를 유지하면서 비-passive wheel 리스너를 함께 붙인다.
-  const tradingLogWheelRef = useEdgeScrollWheelRef(tradingLogScrollRef)
-  const watchlistSheetWheelRef = useEdgeScrollWheelRef(watchlistSheetRef)
-  const holdingSheetWheelRef = useEdgeScrollWheelRef(holdingSheetRef)
+  const tradingLogWheelRef = useEdgeScrollWheelRef(tradingLogScrollRef, true)
+  const watchlistSheetWheelRef = useEdgeScrollWheelRef(watchlistSheetRef, true)
+  const holdingSheetWheelRef = useEdgeScrollWheelRef(holdingSheetRef, true)
   const [holdingVisibleRowCapacity, setHoldingVisibleRowCapacity] = useState(12)
   const [tradingVisibleRowCapacity, setTradingVisibleRowCapacity] = useState(22)
   const apiMetasRef = useRef<AppDataMetas>(apiMetas)
