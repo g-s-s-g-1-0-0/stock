@@ -2,6 +2,11 @@ import crypto from 'node:crypto'
 
 const DEFAULT_NOTIFICATION_PREFERENCES = {
   opinionChangeEmail: true,
+  fear3Email: false,
+  fear5Email: false,
+  greed3Email: false,
+  greed4Email: false,
+  greed5Email: false,
   nasdaqPeakEmail: true,
   nasdaqWarnEmail: true,
   weeklyTrendReport: false,

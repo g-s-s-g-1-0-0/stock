@@ -28,6 +28,11 @@ type WatchlistSortSettings = {
 
 type NotificationPreferences = {
   opinionChangeEmail: boolean
+  fear3Email: boolean
+  fear5Email: boolean
+  greed3Email: boolean
+  greed4Email: boolean
+  greed5Email: boolean
   nasdaqPeakEmail: boolean
   nasdaqWarnEmail: boolean
   marketHighSignalsEmail: boolean
@@ -83,7 +88,7 @@ type WatchlistPersistResult =
   | { ok: true }
   | { ok: false; reason?: 'auth'; error?: unknown }
 
-type NotificationPreferenceKey = 'opinionChangeEmail' | 'nasdaqPeakEmail' | 'nasdaqWarnEmail' | 'marketHighSignalsEmail' | 'weeklyTrendReport' | 'earningsDayBefore' | 'adminAutoUpdateFailureEmail'
+type NotificationPreferenceKey = 'opinionChangeEmail' | 'fear3Email' | 'fear5Email' | 'greed3Email' | 'greed4Email' | 'greed5Email' | 'nasdaqPeakEmail' | 'nasdaqWarnEmail' | 'marketHighSignalsEmail' | 'weeklyTrendReport' | 'earningsDayBefore' | 'adminAutoUpdateFailureEmail'
 
 type Stock = {
   ticker: string
@@ -393,6 +398,11 @@ const activePages: ActivePage[] = ['home', 'value-analysis', 'technical-analysis
 let usageRecordingUnavailable = false
 const DEFAULT_NOTIFICATION_PREFERENCES: NotificationPreferences = {
   opinionChangeEmail: true,
+  fear3Email: false,
+  fear5Email: false,
+  greed3Email: false,
+  greed4Email: false,
+  greed5Email: false,
   nasdaqPeakEmail: true,
   nasdaqWarnEmail: true,
   marketHighSignalsEmail: true,
@@ -1051,6 +1061,11 @@ function normalizeNotificationPreferences(value: unknown): NotificationPreferenc
 
   return {
     opinionChangeEmail: typeof candidate?.opinionChangeEmail === 'boolean' ? candidate.opinionChangeEmail : DEFAULT_NOTIFICATION_PREFERENCES.opinionChangeEmail,
+    fear3Email: candidate?.fear3Email === true,
+    fear5Email: candidate?.fear5Email === true,
+    greed3Email: candidate?.greed3Email === true,
+    greed4Email: candidate?.greed4Email === true,
+    greed5Email: candidate?.greed5Email === true,
     nasdaqPeakEmail: typeof candidate?.nasdaqPeakEmail === 'boolean' ? candidate.nasdaqPeakEmail : DEFAULT_NOTIFICATION_PREFERENCES.nasdaqPeakEmail,
     nasdaqWarnEmail: typeof candidate?.nasdaqWarnEmail === 'boolean' ? candidate.nasdaqWarnEmail : DEFAULT_NOTIFICATION_PREFERENCES.nasdaqWarnEmail,
     marketHighSignalsEmail: typeof candidate?.marketHighSignalsEmail === 'boolean' ? candidate.marketHighSignalsEmail : DEFAULT_NOTIFICATION_PREFERENCES.marketHighSignalsEmail,
@@ -4259,6 +4274,11 @@ const watchlistSortOptions: Array<{ value: WatchlistSortKey; label: string; desc
 ]
 const notificationOptions: Array<{ key: NotificationPreferenceKey; title: string; description: string }> = [
   { key: 'opinionChangeEmail', title: '투자의견 변경', description: '관심종목의 매수/관망/매도 신호가 바뀔 때' },
+  { key: 'fear3Email', title: '시장 공포 3점 이상', description: '미국 장 마감 후 5개 지표 중 3개 이상 충족 구간에 진입할 때 이메일로만 받기' },
+  { key: 'fear5Email', title: '시장 공포 5점', description: '미국 장 마감 후 5개 지표 중 5개 모두 충족 구간에 진입할 때 이메일로만 받기' },
+  { key: 'greed3Email', title: '시장 탐욕 3점 이상', description: '미국 장 마감 후 5개 지표 중 3개 이상 충족 구간에 진입할 때 이메일로만 받기' },
+  { key: 'greed4Email', title: '시장 탐욕 4점 이상', description: '미국 장 마감 후 5개 지표 중 4개 이상 충족 구간에 진입할 때 이메일로만 받기' },
+  { key: 'greed5Email', title: '시장 탐욕 5점', description: '미국 장 마감 후 5개 지표 중 5개 모두 충족 구간에 진입할 때 이메일로만 받기' },
   { key: 'nasdaqPeakEmail', title: '나스닥 고점 과열', description: 'QQQ 과열과 RSI 둔화가 동시에 감지될 때' },
   { key: 'nasdaqWarnEmail', title: '나스닥 과열 청산선 근접 경고', description: 'QQQ 이격도가 과열 청산선 직전까지 올라와 곧 하락이 나올 수 있을 때' },
   { key: 'weeklyTrendReport', title: '주간 트렌드 리포트', description: '시장 트렌드와 관심종목 흐름을 주 1회 정리' },

@@ -1050,6 +1050,11 @@ def unsubscribe_token(recipient: Recipient, preference_key: str) -> str:
 def notification_preference_label(preference_key: str) -> str:
     labels = {
         "opinionChangeEmail": "투자의견 변경 알림",
+        "fear3Email": "시장 공포 3점 이상 알림",
+        "fear5Email": "시장 공포 5점 알림",
+        "greed3Email": "시장 탐욕 3점 이상 알림",
+        "greed4Email": "시장 탐욕 4점 이상 알림",
+        "greed5Email": "시장 탐욕 5점 알림",
         "nasdaqPeakEmail": "나스닥 고점 과열 알림",
         "nasdaqWarnEmail": "나스닥 과열 청산선 근접 경고",
         "weeklyTrendReport": "주간 트렌드 리포트",
