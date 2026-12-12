@@ -79,7 +79,30 @@ export function accountTradeKey(trade) {
   const strategy = String(trade.strategy || '')
   const code = strategy.trim().match(/^([1-7])\b/)?.[1]
     || (/^B\b/i.test(strategy.trim()) ? '1' : strategy.slice(0, 1))
-  return trade.slotId || `${trade.investmentType ?? 'shared'}-${trade.ticker}-${trade.buyDate}-${code}-${trade.buyPrice}`
+  const key = trade.slotId || `${trade.investmentType ?? 'shared'}-${trade.ticker}-${trade.buyDate}-${code}-${trade.buyPrice}`
+  return trade.investmentAccountId && trade.investmentAccountId !== 'default'
+    ? `${trade.investmentAccountId}:${key}` : key
+}
+
+export function combineAccountPortfolios(summaries) {
+  const total = {
+    trades: [], amountByTradeKey: new Map(), profitRate: 0,
+    cash: 0, projectedCash: 0, totalCapital: 0, investedAmount: 0,
+    openInvestmentAmount: 0, cumulativeInvestmentAmount: 0, positionValue: 0,
+    totalAsset: 0, profitAmount: 0, realizedProfitAmount: 0, unrealizedProfitAmount: 0,
+  }
+  for (const summary of summaries) {
+    total.trades.push(...summary.trades)
+    for (const [key, amount] of summary.amountByTradeKey) total.amountByTradeKey.set(key, amount)
+    for (const key of ['cash', 'projectedCash', 'totalCapital', 'investedAmount',
+      'openInvestmentAmount', 'cumulativeInvestmentAmount', 'positionValue',
+      'totalAsset', 'profitAmount', 'realizedProfitAmount', 'unrealizedProfitAmount']) {
+      total[key] += summary[key]
+    }
+  }
+  total.profitRate = total.cumulativeInvestmentAmount > 0
+    ? total.profitAmount / total.cumulativeInvestmentAmount * 100 : 0
+  return total
 }
 const tradeKey = accountTradeKey
 const normalizeTrendText = (value) => String(value || '').toLowerCase().replace(/\s+/g, '').replace(/[·,|/()]/g, '')
@@ -238,6 +261,11 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
         ? Math.max(0, Math.round(requestedAmount)) : null
       if (investmentType === 'long_term' && (trade.collectingEntry || trade.collectingSystemEntry)) {
         const amount = fixedAmount ?? 0
+        if (trade.collectingSystemEntry && !trade.collectingEntry && amount > Math.max(0, runningCash)) {
+          amountByTradeKey.set(key, 0)
+          allocationReasons.set(key, '매수 시점 보유 현금 부족')
+          continue
+        }
         amountByTradeKey.set(key, amount)
         cumulativeInvestmentAmount += amount
         runningCash -= amount
