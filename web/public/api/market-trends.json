@@ -2,28 +2,12 @@
   "meta": {
     "kind": "market-trends",
     "schedule": "0 15 * * 0",
-    "updatedAt": "2026-12-06T22:10:53+00:00",
-    "lastSuccessfulRun": "2026-12-06T22:10:53+00:00",
+    "updatedAt": "2026-12-13T14:52:04+00:00",
+    "lastSuccessfulRun": "2026-12-13T14:52:04+00:00",
     "analysisStatus": "news-verified",
     "failedReason": null
   },
   "rows": [
-    {
-      "date": "2026.06.08",
-      "ranks": [
-        "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징",
-        "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드",
-        "전력 인프라 | 전력망, 원전, SMR, 데이터센터 전력, 에너지 저장",
-        "우주항공 | 위성, 발사체, 위성통신, 지구관측, SpaceX",
-        "암호화폐·핀테크 | 스테이블코인, 비트코인, 블록체인, 이더리움, 디지털 자산",
-        "방산·드론 | 방산, 드론, 무인체계, 유도무기, 레이더",
-        "MLCC | MLCC, 패키지기판, 카메라, 모듈",
-        "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스",
-        "전기차·배터리 | 전기차, 배터리, 리튬, 자율주행, 로보택시",
-        "양자컴퓨팅 | 양자컴퓨팅, 이온트랩, 양자 네트워크, 양자칩, 양자보안"
-      ],
-      "summary": "이번 주 전체 시장은 인공지능과 기술 관련 주가가 강세를 보이며, 특히 인공지능 반도체와 인프라 관련 주가가 두드러지는 추세를 보이고 있습니다."
-    },
     {
       "date": "2026.06.15",
       "ranks": [
@@ -2185,6 +2169,231 @@
         "model": "openai/gpt-oss-20b",
         "attempts": 1,
         "newsCount": 59,
+        "sources": [
+          "https://feeds.marketwatch.com/marketwatch/topstories/",
+          "https://trends.google.com/trending/rss?geo=US",
+          "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+          "https://www.cnbc.com/id/19854910/device/rss/rss.html"
+        ],
+        "recoveryErrors": []
+      }
+    },
+    {
+      "date": "2026.12.14",
+      "ranks": [
+        "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징",
+        "우주항공 | 위성, 발사체, 위성통신, 지구관측, SpaceX",
+        "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드",
+        "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스",
+        "방산·드론 | 방산, 드론, 무인체계, 유도무기, 레이더",
+        "인공지능·테크 | AI, Nvidia, OpenAI",
+        "에너지 | AI 에너지 스타트업, 전력, 전기차",
+        "방위·국방 | 자동차 산업 침체, 방위 부문, 고용",
+        "사이버보안 | 사이버 공격, 보안 취약점, 인공지능",
+        "금융·은행 | FDIC 승인, 은행 설립, 금리 인상"
+      ],
+      "summary": "인공지능과 방위, 에너지 등 핵심 산업이 주목받으며, 사이버보안과 금융 규제 변화가 시장에 영향을 주고 있습니다.",
+      "newsEvidence": [
+        {
+          "sector": "인공지능·테크",
+          "articles": [
+            {
+              "title": "AI is changing how shoppers find gifts this holiday season",
+              "url": "https://www.cnbc.com/2026/12/13/ai-shopping-product-discovery-holiday-retail.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-13T13:00:01+00:00"
+            },
+            {
+              "title": "AI financing fears and a hawkish Fed hammer stocks. Here's what we're buying and selling",
+              "url": "https://www.cnbc.com/investingclub/2026/12/12/ai-financing-fears-and-a-hawkish-fed-hammer-stocks-heres-what-were-buying-and-selling.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-12T15:33:14+00:00"
+            },
+            {
+              "title": "Nvidia’s China problem: A map through the indictments",
+              "url": "https://www.cnbc.com/2026/12/10/nvidias-china-problem.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-10T17:31:32+00:00"
+            },
+            {
+              "title": "OpenAI announces GPT-6.3 Astra after lukewarm reception to its previous model",
+              "url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-11T19:00:01+00:00"
+            },
+            {
+              "title": "Nvidia-backed Nscale signed $100 billion in AI deals. Now it’s scrambling for financing",
+              "url": "https://www.cnbc.com/2026/12/11/the-tech-download-nscale-financing.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-11T12:42:27+00:00"
+            },
+            {
+              "title": "Forward-deployed engineers: The six-figure AI job companies can’t fill",
+              "url": "https://www.cnbc.com/2026/12/11/forward-deployed-engineer-ai-jobs.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-11T06:00:01+00:00"
+            },
+            {
+              "title": "Nasdaq, Cboe accelerate Wall Street’s push into tokenized securities",
+              "url": "https://www.cnbc.com/2026/12/10/nasdaq-cboe-tokenized-securities.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-10T20:59:16+00:00"
+            },
+            {
+              "title": "Nvidia's late quarterly filing removes 'worst-case outcomes.' But Huang's troubles remain",
+              "url": "https://www.cnbc.com/2026/12/10/nvidia-10-q-jensen-huang-investigations.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-10T18:25:01+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "에너지",
+          "articles": [
+            {
+              "title": "Europe is betting on homegrown energy startups to power its AI ambitions",
+              "url": "https://www.cnbc.com/2026/12/12/-europe-energy-startups-ai-power-demand.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-12T06:00:01+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "방위·국방",
+          "articles": [
+            {
+              "title": "Auto industry slump gives booming defense sector a hiring boost",
+              "url": "https://www.cnbc.com/2026/12/13/auto-slump-defense-renk.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-13T06:00:01+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "사이버보안",
+          "articles": [
+            {
+              "title": "Cyberattack onslaught has companies shuffling staff and racing to hire",
+              "url": "https://www.cnbc.com/2026/12/12/cyberattack-onslaught-has-companies-shuffling-staff-and-racing-to-hire.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-12T12:00:01+00:00"
+            },
+            {
+              "title": "Bill Gates says cyberattacks will be ‘happening every week’ as AI proliferates",
+              "url": "https://www.cnbc.com/2026/12/11/bill-gates-cyberattacks-warning.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-11T15:29:07+00:00"
+            },
+            {
+              "title": "Border cybersecurity flaws exposed passport data of Sam Altman, Bill Gates and British royals, U.S. researcher finds",
+              "url": "https://www.cnbc.com/2026/12/11/passport-data-cyber-hack-altman-gates-royals.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-12T12:06:27+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "금융·은행",
+          "articles": [
+            {
+              "title": "Affirm wins FDIC approval to establish its own bank as Fed raises interest rates",
+              "url": "https://www.cnbc.com/2026/12/10/affirm-fdic-bank-approval.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-10T18:22:39+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "석유·가스",
+          "articles": [
+            {
+              "title": "Iran claims three oil tankers hit mines and caught fire in the Strait of Hormuz",
+              "url": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-13T13:40:54+00:00"
+            },
+            {
+              "title": "BP weathered takeover talk. Now investors want to know what it’ll do with its Iran war windfall",
+              "url": "https://www.cnbc.com/2026/12/13/bp-strategy-day-iran-war-buybacks.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-13T06:00:01+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "반도체",
+          "articles": [
+            {
+              "title": "Nvidia CEO 'Jensen Huang was focused on one thing: cash over country,' Rep. Gottheimer says",
+              "url": "https://www.cnbc.com/2026/12/11/nvidia-jensen-huang-house-intelligence-gotteheimer-chips.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-11T14:46:51+00:00"
+            },
+            {
+              "title": "Chip export control bills in peril as House fails to advance defense authorization measure",
+              "url": "https://www.cnbc.com/2026/12/10/congress-tries-to-squeeze-chip-export-controls-through-year-end-logjam.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-10T21:36:33+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "의료·보건",
+          "articles": [
+            {
+              "title": "New Medicaid work rules arrive in 2027. Here's who is affected and who may be exempt",
+              "url": "https://www.cnbc.com/2026/12/12/new-medicaid-work-rules-arrive-in-2027-whos-affected-who-may-be-exempt-.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-12T14:30:01+00:00"
+            },
+            {
+              "title": "Medicaid work-rule ‘grace period’ allows millions to keep health insurance for now",
+              "url": "https://www.marketwatch.com/story/medicaid-work-rule-grace-period-allows-millions-to-keep-health-insurance-for-now-bb24b5e4?mod=mw_rss_topstories",
+              "source": "https://feeds.marketwatch.com/marketwatch/topstories/",
+              "publishedAt": "2026-12-12T18:28:00+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "소매·리테일",
+          "articles": [
+            {
+              "title": "AI is changing how shoppers find gifts this holiday season",
+              "url": "https://www.cnbc.com/2026/12/13/ai-shopping-product-discovery-holiday-retail.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-13T13:00:01+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "운송·물류",
+          "articles": [
+            {
+              "title": "Amazon taps Eric Schmidt’s Relativity Space to launch next-gen internet satellites",
+              "url": "https://www.cnbc.com/2026/12/10/amazon-relativity-space-leo-launches.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-10T19:45:39+00:00"
+            }
+          ]
+        }
+      ],
+      "newsRanks": [
+        "인공지능·테크 | AI, Nvidia, OpenAI",
+        "에너지 | AI 에너지 스타트업, 전력, 전기차",
+        "방위·국방 | 자동차 산업 침체, 방위 부문, 고용",
+        "사이버보안 | 사이버 공격, 보안 취약점, 인공지능",
+        "금융·은행 | FDIC 승인, 은행 설립, 금리 인상",
+        "석유·가스 | 오일 탱커, 오일 파이프라인, 전쟁",
+        "반도체 | Nvidia CEO, 반도체 수출, 정책",
+        "의료·보건 | Medicaid 규정, 보건보험, 규제",
+        "소매·리테일 | AI 쇼핑, 기프트, 소비자",
+        "운송·물류 | 우주 위성, 인터넷 위성, 스페이스"
+      ],
+      "analysis": {
+        "status": "news-verified",
+        "model": "openai/gpt-oss-20b",
+        "attempts": 1,
+        "newsCount": 64,
         "sources": [
           "https://feeds.marketwatch.com/marketwatch/topstories/",
           "https://trends.google.com/trending/rss?geo=US",
