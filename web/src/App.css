@@ -7179,6 +7179,17 @@ html.modal-scroll-lock body {
   }
 }
 
+@media (max-width: 360px) {
+  .account-modal {
+    width: calc(100vw - 16px);
+    padding-inline: 14px;
+  }
+
+  .account-alert-toggle {
+    gap: 8px;
+  }
+}
+
 @media (max-width: 1024px) {
   .app-header > .refresh-data-button {
     display: none !important;
