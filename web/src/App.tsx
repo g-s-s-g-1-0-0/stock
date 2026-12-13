@@ -4269,10 +4269,10 @@ const watchlistSortOptions: Array<{ value: WatchlistSortKey; label: string; desc
 ]
 const notificationOptions: Array<{ key: NotificationPreferenceKey; title: string; description: string }> = [
   { key: 'opinionChangeEmail', title: '투자의견 변경', description: '관심종목의 매수/관망/매도 신호가 바뀔 때' },
-  { key: 'fear3Email', title: '시장 공포 3점 이상', description: '미국 장 마감 후 5개 지표 중 3개 이상 충족 구간에 진입할 때 이메일로만 받기' },
-  { key: 'fear5Email', title: '시장 공포 5점', description: '미국 장 마감 후 5개 지표 중 5개 모두 충족 구간에 진입할 때 이메일로만 받기' },
-  { key: 'greed3Email', title: '시장 탐욕 3점 이상', description: '미장 마감 후 기준 진입 시 메일만' },
-  { key: 'greed5Email', title: '시장 탐욕 5점', description: '미장 마감 후 기준 진입 시 메일만' },
+  { key: 'fear3Email', title: '시장 공포 3점 이상', description: '미장 마감 후 지표 3개 이상 구간 진입 시 메일' },
+  { key: 'fear5Email', title: '시장 공포 5점', description: '미장 마감 후 지표 5개 충족 구간 진입 시 메일' },
+  { key: 'greed3Email', title: '시장 탐욕 3점 이상', description: '미장 마감 후 지표 3개 이상 구간 진입 시 메일' },
+  { key: 'greed5Email', title: '시장 탐욕 5점', description: '미장 마감 후 지표 5개 충족 구간 진입 시 메일' },
   { key: 'nasdaqPeakEmail', title: '나스닥 고점 과열', description: 'QQQ 과열과 RSI 둔화가 동시에 감지될 때' },
   { key: 'weeklyTrendReport', title: '주간 트렌드 리포트', description: '시장 트렌드와 관심종목 흐름을 주 1회 정리' },
   { key: 'earningsDayBefore', title: '실적발표 전날', description: '관심종목 실적발표 전 리스크 점검' },
