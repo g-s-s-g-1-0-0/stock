@@ -2,14 +2,14 @@
   "pairs": {
     "s1_ma200_rising": {
       "refine_s1_base": {
-        "closed": 8,
-        "entryDates": 4,
-        "signals": 12
+        "closed": 0,
+        "entryDates": 0,
+        "signals": 0
       },
       "refine_s1_ma200_rising": {
-        "closed": 7,
-        "entryDates": 4,
-        "signals": 9
+        "closed": 0,
+        "entryDates": 0,
+        "signals": 0
       }
     },
     "s2_volume": {
@@ -26,21 +26,21 @@
     },
     "s4_ma200_rising": {
       "refine_s4_base": {
-        "closed": 18,
-        "entryDates": 10,
-        "signals": 27
+        "closed": 0,
+        "entryDates": 0,
+        "signals": 0
       },
       "refine_s4_ma200_rising": {
-        "closed": 13,
-        "entryDates": 6,
-        "signals": 19
+        "closed": 0,
+        "entryDates": 0,
+        "signals": 0
       }
     },
     "s6_ma50_above200": {
       "refine_s6_base": {
-        "closed": 1,
-        "entryDates": 1,
-        "signals": 2
+        "closed": 0,
+        "entryDates": 0,
+        "signals": 0
       },
       "refine_s6_ma50_above200": {
         "closed": 0,
@@ -49,6 +49,6 @@
       }
     }
   },
-  "seasonUnknownObservations": 5,
+  "seasonUnknownObservations": 2,
   "review": "2026-12-08"
 }
