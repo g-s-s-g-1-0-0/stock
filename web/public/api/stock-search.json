@@ -2,8 +2,8 @@
   "meta": {
     "kind": "stock-search",
     "schedule": "derived",
-    "updatedAt": "2026-12-14T04:57:24+00:00",
-    "lastSuccessfulRun": "2026-12-14T04:57:24+00:00",
+    "updatedAt": "2026-12-14T05:23:32+00:00",
+    "lastSuccessfulRun": "2026-12-14T05:23:32+00:00",
     "failedReason": null
   },
   "rows": [
@@ -5027,6 +5027,13 @@
       "industry": "금융, 은행·보험·증권, 지주회사"
     },
     {
+      "ticker": "0159C0",
+      "name": "해드림에너지",
+      "market": "KR",
+      "category": "성장주",
+      "industry": "태양광발전장치"
+    },
+    {
       "ticker": "016090",
       "name": "대현",
       "market": "KR",
@@ -6425,6 +6432,13 @@
       "market": "KR",
       "category": "스윙주",
       "industry": "WON 피지컬AI TOP2플러스액티브 ETF"
+    },
+    {
+      "ticker": "0227D0",
+      "name": "우리투자제1호스팩",
+      "market": "KR",
+      "category": "가치주",
+      "industry": "금융, 은행·보험·증권, 지주회사"
     },
     {
       "ticker": "0227K0",
@@ -18203,6 +18217,13 @@
     {
       "ticker": "258830",
       "name": "세종메디칼",
+      "market": "KR",
+      "category": "성장주",
+      "industry": "바이오, 제약·헬스케어"
+    },
+    {
+      "ticker": "258890",
+      "name": "미라셀",
       "market": "KR",
       "category": "성장주",
       "industry": "바이오, 제약·헬스케어"
@@ -37171,6 +37192,13 @@
       "industry": "Avantis Real Estate ETF"
     },
     {
+      "ticker": "AVRX",
+      "name": "Avere Therapeutics",
+      "market": "US",
+      "category": "성장주",
+      "industry": "바이오, 제약·헬스케어"
+    },
+    {
       "ticker": "AVRY",
       "name": "Avory Foundational ETF",
       "market": "US",
@@ -38408,13 +38436,6 @@
       "market": "US",
       "category": "혼합주",
       "industry": "-"
-    },
-    {
-      "ticker": "BBYY",
-      "name": "GraniteShares YieldBOOST BABA ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "GraniteShares YieldBOOST BABA ETF"
     },
     {
       "ticker": "BC",
@@ -49603,13 +49624,6 @@
       "industry": "Tradr 2X Long CRWV 2배 레버리지 ETF"
     },
     {
-      "ticker": "CWY",
-      "name": "GraniteShares YieldBOOST CRWV ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "GraniteShares YieldBOOST CRWV ETF"
-    },
-    {
       "ticker": "CX",
       "name": "Cemex, S.A.B. de C.V. Sponsored ADR",
       "market": "US",
@@ -57828,13 +57842,6 @@
       "industry": "스팩·권리증권, 이벤트성 상장상품"
     },
     {
-      "ticker": "FBYY",
-      "name": "GraniteShares YieldBOOST META ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "GraniteShares YieldBOOST META ETF"
-    },
-    {
       "ticker": "FC",
       "name": "Franklin Covey Company",
       "market": "US",
@@ -59298,13 +59305,6 @@
       "industry": "Global X FinTech ETF"
     },
     {
-      "ticker": "FINY",
-      "name": "GraniteShares YieldBOOST Financials ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "GraniteShares YieldBOOST Financials ETF"
-    },
-    {
       "ticker": "FIP",
       "name": "FTAI Infrastructure",
       "market": "US",
@@ -59443,13 +59443,6 @@
       "market": "US",
       "category": "스윙주",
       "industry": "Leverage 2X Long FIX 2배 레버리지 ETF"
-    },
-    {
-      "ticker": "FIYY",
-      "name": "GraniteShares YieldBOOST 20Y Treasuries ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "GraniteShares YieldBOOST 20Y Treasuries ETF"
     },
     {
       "ticker": "FIZY",
@@ -60266,6 +60259,13 @@
     {
       "ticker": "FMNB",
       "name": "Farmers National Banc",
+      "market": "US",
+      "category": "혼합주",
+      "industry": "-"
+    },
+    {
+      "ticker": "FMND",
+      "name": "Formind Group Class A",
       "market": "US",
       "category": "혼합주",
       "industry": "-"
@@ -67362,13 +67362,6 @@
       "industry": "원자재, 광산·금속 소재, 배터리 공급망"
     },
     {
-      "ticker": "HMYY",
-      "name": "GraniteShares YieldBoost HIMS ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "GraniteShares YieldBoost HIMS ETF"
-    },
-    {
       "ticker": "HNDL",
       "name": "Strategy Shares Nasdaq 7HANDL Index ETF",
       "market": "US",
@@ -67710,13 +67703,6 @@
       "market": "US",
       "category": "스윙주",
       "industry": "Raub Brock Dividend Growth ETF"
-    },
-    {
-      "ticker": "HQGO",
-      "name": "Hartford US Quality Growth ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "Hartford US Quality Growth ETF"
     },
     {
       "ticker": "HQH",
@@ -83077,13 +83063,6 @@
       "industry": "원자재, 광산·금속 소재, 배터리 공급망"
     },
     {
-      "ticker": "MTYY",
-      "name": "GraniteShares YieldBOOST MSTR ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "GraniteShares YieldBOOST MSTR ETF"
-    },
-    {
       "ticker": "MTZ",
       "name": "MasTec",
       "market": "US",
@@ -87233,13 +87212,6 @@
       "market": "US",
       "category": "성장주",
       "industry": "전력 인프라, 유틸리티, 신재생·청정에너지"
-    },
-    {
-      "ticker": "NXTC",
-      "name": "NextCure",
-      "market": "US",
-      "category": "혼합주",
-      "industry": "-"
     },
     {
       "ticker": "NXTE",
@@ -99065,13 +99037,6 @@
       "industry": "-"
     },
     {
-      "ticker": "RYET",
-      "name": "Ruanyun Edai Technology Class A",
-      "market": "US",
-      "category": "성장주",
-      "industry": "소프트웨어·클라우드, AI 플랫폼"
-    },
-    {
       "ticker": "RYLD",
       "name": "Global X Russell 2000 Covered Call ETF",
       "market": "US",
@@ -107150,13 +107115,6 @@
       "industry": "-"
     },
     {
-      "ticker": "TECY",
-      "name": "GraniteShares YieldBOOST Technology ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "GraniteShares YieldBOOST Technology ETF"
-    },
-    {
       "ticker": "TEI",
       "name": "Templeton Emerging Markets Income Fund",
       "market": "US",
@@ -108571,13 +108529,6 @@
       "industry": "T. Rowe Price Small-Mid Cap ETF"
     },
     {
-      "ticker": "TMSWW",
-      "name": "Teamshares Inc. - Warrants",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "스팩·권리증권, 이벤트성 상장상품"
-    },
-    {
       "ticker": "TMTS",
       "name": "Spartacus Acquisition Corp. II Class A",
       "market": "US",
@@ -108639,13 +108590,6 @@
       "market": "US",
       "category": "스윙주",
       "industry": "Thrivent Mid Cap Value ETF"
-    },
-    {
-      "ticker": "TMYY",
-      "name": "GraniteShares YieldBOOST TSM ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "GraniteShares YieldBOOST TSM ETF"
     },
     {
       "ticker": "TNA",
@@ -117118,13 +117062,6 @@
       "industry": "Corgi Europe Equities 2x 2배 레버리지 ETF"
     },
     {
-      "ticker": "XEY",
-      "name": "GraniteShares YieldBOOST Ether ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "이더리움 ETF"
-    },
-    {
       "ticker": "XFEB",
       "name": "FT Vest U.S. Equity Enhance & Moderate Buffer ETF - February",
       "market": "US",
@@ -118693,25 +118630,11 @@
       "industry": "비트코인 ETF"
     },
     {
-      "ticker": "YBST",
-      "name": "GraniteShares YieldBoost Single Stock Universe ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "GraniteShares YieldBoost Single Stock Un ETF"
-    },
-    {
       "ticker": "YBTC",
       "name": "Roundhill Bitcoin Covered Call Strategy ETF",
       "market": "US",
       "category": "스윙주",
       "industry": "비트코인 ETF"
-    },
-    {
-      "ticker": "YBTY",
-      "name": "GraniteShares YieldBoost TopYielders ETF",
-      "market": "US",
-      "category": "스윙주",
-      "industry": "GraniteShares YieldBoost TopYielders ETF"
     },
     {
       "ticker": "YCBD",
