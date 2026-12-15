@@ -2,22 +2,46 @@
   "collecting": {
     "sentKeys": [
       "2026-12-15T06:08:14.096251+09:00:06f3c1a15c4bc1fcef05e9a5d7f87888674c0b904b56806b8341781d38c41742",
-      "2026-12-15T06:08:14.096251+09:00:cb119d64228dfef71177c50957f9853b70f9a0957d0cd94d1e72433b1b32439d"
+      "2026-12-15T06:08:14.096251+09:00:cb119d64228dfef71177c50957f9853b70f9a0957d0cd94d1e72433b1b32439d",
+      "2026-12-15T10:00:09.694848+09:00:3e846b54563e95df2c1dc773adc53b00a9cb55445f9ce9c7d7671a40b0d67c0d",
+      "2026-12-15T10:00:09.694848+09:00:8a729260e5d675a05176552a734b0739ed2cbdd5b39051ff6dd88bd4cc4109c8",
+      "2026-12-15T10:00:09.694848+09:00:9ee1a0b95ffd20877bd5bbee6a3f899d8e447e666d92be7f6272cbc6ed867667",
+      "2026-12-15T10:00:09.694848+09:00:b2003b99b115670ce6784c928469d0eb7749aa201627519f6f1aafc24fb113a3"
     ],
-    "updatedAt": "2026-12-15T06:08:14.096251+09:00"
+    "updatedAt": "2026-12-15T10:00:09.694848+09:00"
   },
   "collectingActive": [
+    "active:3d0888da8ade77f83a9ff7f93408a5297694a41407a76304c00d10a2019656dd",
     "active:60d6c4dc2c251dcd1eaef374f7b6f2568444f0653e1c781f54cc57aba4d50652",
-    "active:cf4a7e30243980d88bd9640bfaa973c585465cdebdbef2bef9c5cb70c612d037"
+    "active:92607b47bb70df84fad7aef6f24ebf35fbfaacb8c1ac306d4b4ad65d988fe91b",
+    "active:bc3aa5a2c274acabe17facb42d1d7272ea64ec653349452331d74bc44ddd48ca",
+    "active:cf4a7e30243980d88bd9640bfaa973c585465cdebdbef2bef9c5cb70c612d037",
+    "active:db87952fa730fa3e36284aac34922b5957ced7f6cdf5f89bfb1083db316a7312"
   ],
   "collectingLastBuy": {
+    "buy:3d0888da8ade77f83a9ff7f93408a5297694a41407a76304c00d10a2019656dd": {
+      "at": "2026-12-15T10:00:09.694848+09:00",
+      "price": 23105.0
+    },
     "buy:60d6c4dc2c251dcd1eaef374f7b6f2568444f0653e1c781f54cc57aba4d50652": {
       "at": "2026-12-15T06:08:14.096251+09:00",
       "price": 642.01
     },
+    "buy:92607b47bb70df84fad7aef6f24ebf35fbfaacb8c1ac306d4b4ad65d988fe91b": {
+      "at": "2026-12-15T10:00:09.694848+09:00",
+      "price": 153170.0
+    },
+    "buy:bc3aa5a2c274acabe17facb42d1d7272ea64ec653349452331d74bc44ddd48ca": {
+      "at": "2026-12-15T10:00:09.694848+09:00",
+      "price": 13185.0
+    },
     "buy:cf4a7e30243980d88bd9640bfaa973c585465cdebdbef2bef9c5cb70c612d037": {
       "at": "2026-12-15T06:08:14.096251+09:00",
       "price": 67.54
+    },
+    "buy:db87952fa730fa3e36284aac34922b5957ced7f6cdf5f89bfb1083db316a7312": {
+      "at": "2026-12-15T10:00:09.694848+09:00",
+      "price": 23105.0
     }
   },
   "earnings": {
@@ -185,7 +209,7 @@
     "openedAt": "2026-08-16T08:23:12.862536Z",
     "openedByTicker": "MSFT",
     "sawRecovery": false,
-    "updatedAt": "2026-12-14T23:00:00+00:00"
+    "updatedAt": "2026-12-15T01:00:00+00:00"
   },
   "weeklyTrend": {
     "sentKeys": [
