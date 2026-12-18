@@ -1,7 +1,7 @@
 {
   "version": "data-first-paper-v1",
   "startSession": "2026-10-05",
-  "lastSession": "2026-12-17",
+  "lastSession": "2026-12-18",
   "observations": 431,
   "signalCounts": {
     "data_S3_ma200_distance25_base": 1,
@@ -139,5 +139,5 @@
       }
     }
   },
-  "waitingForSource": 1
+  "waitingForSource": 45
 }
