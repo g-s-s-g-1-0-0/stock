@@ -1,10 +1,12 @@
 {
   "version": "facts-v1",
-  "capturedAt": "2026-12-18T18:42:56.194889Z",
-  "sourceArtifacts": 238,
-  "membershipCaptures": 144,
+  "capturedAt": "2026-12-18T18:51:53.463119Z",
+  "sourceArtifacts": 240,
+  "membershipCaptures": 145,
   "marketRows": 80,
-  "missingSources": [],
+  "missingSources": [
+    "IEF"
+  ],
   "status": "recording_inputs",
   "newPaperArms": 0,
   "liveChanges": false
