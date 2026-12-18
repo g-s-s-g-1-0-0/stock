@@ -1,11 +1,11 @@
 {
   "version": "swing-paired-v1",
   "startSession": "2026-10-05",
-  "lastSession": "2026-12-17",
-  "observations": 431,
+  "lastSession": "2026-12-18",
+  "observations": 475,
   "signalCounts": {
-    "s7_base": 0,
-    "s7_rs_positive": 0,
+    "s7_base": 19,
+    "s7_rs_positive": 11,
     "laggard_rebound": 0
   },
   "filteredClosed": 0,
