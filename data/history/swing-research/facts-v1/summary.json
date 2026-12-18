@@ -1,12 +1,10 @@
 {
   "version": "facts-v1",
-  "capturedAt": "2026-12-18T17:42:15.119473Z",
-  "sourceArtifacts": 234,
-  "membershipCaptures": 142,
+  "capturedAt": "2026-12-18T18:09:41.281571Z",
+  "sourceArtifacts": 236,
+  "membershipCaptures": 143,
   "marketRows": 80,
-  "missingSources": [
-    "HYG"
-  ],
+  "missingSources": [],
   "status": "recording_inputs",
   "newPaperArms": 0,
   "liveChanges": false
