@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -146,8 +147,22 @@ def supabase_request(path: str, method: str = "GET", payload: Any | None = None)
             "Prefer": "return=minimal",
         },
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        raw = response.read()
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                raw = response.read()
+            break
+        except (TimeoutError, ConnectionError, URLError) as error:
+            if method != "GET" or attempt == 3:
+                raise
+            if isinstance(error, HTTPError):
+                if error.code not in (502, 503, 504):
+                    raise
+                error.close()
+            elif isinstance(error, URLError) and not isinstance(error.reason, (TimeoutError, ConnectionError)):
+                raise
+            print(f"[api_logs] Supabase GET failed ({type(error).__name__}), retrying after {attempt * 2}s")
+            time.sleep(attempt * 2)
     if method == "GET" and raw:
         return json.loads(raw.decode("utf-8"))
     return None
