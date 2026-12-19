@@ -1578,3 +1578,37 @@ def test_completed_support_close_never_uses_a_close_before_entry():
     assert logs.completed_support_close(row, trade, now) is None
     del trade["buyTimestamp"]  # Legacy rows without entry times use a conservative next-date boundary.
     assert logs.completed_support_close(row, trade, now) is None
+
+
+@pytest.fixture
+def supabase_open(monkeypatch):
+    from unittest.mock import MagicMock
+
+    monkeypatch.setenv("SUPABASE_URL", "https://example.invalid")
+    monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "test")
+    monkeypatch.setattr(logs.time, "sleep", lambda _: None)
+    opener = MagicMock()
+    monkeypatch.setattr(logs.urllib.request, "urlopen", opener)
+    return opener
+
+
+def test_profile_read_recovers_after_timeout(supabase_open):
+    response = supabase_open.return_value.__enter__.return_value
+    response.read.side_effect = [TimeoutError(), b'[{"id": 7}]']
+    assert logs.supabase_request("/rest/v1/profiles") == [{"id": 7}]
+    assert supabase_open.call_count == 2
+
+
+@pytest.mark.parametrize("method, attempts", [("GET", 3), ("POST", 1), ("PATCH", 1), ("DELETE", 1)])
+def test_supabase_timeout_limit(supabase_open, method, attempts):
+    supabase_open.side_effect = TimeoutError()
+    with pytest.raises(TimeoutError):
+        logs.supabase_request("/rest/v1/test", method=method)
+    assert supabase_open.call_count == attempts
+
+
+def test_supabase_auth_error_is_not_retried(supabase_open):
+    supabase_open.side_effect = logs.HTTPError("https://example.invalid", 401, "Unauthorized", {}, None)
+    with pytest.raises(logs.HTTPError):
+        logs.supabase_request("/rest/v1/profiles")
+    assert supabase_open.call_count == 1

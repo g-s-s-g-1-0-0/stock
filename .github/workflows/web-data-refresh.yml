@@ -72,7 +72,17 @@ jobs:
       - name: Sync branch with latest remote
         run: |
           BRANCH="${GITHUB_REF_NAME:-main}"
-          git fetch origin "$BRANCH"
+          for attempt in 1 2 3; do
+            if timeout -k 5s 45s git fetch origin "$BRANCH"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Branch fetch failed after 3 attempts"
+              exit 1
+            fi
+            echo "::warning::Branch fetch failed on attempt $attempt, retrying"
+            sleep $((attempt * 5))
+          done
           git checkout -B "$BRANCH" "origin/$BRANCH"
 
       - name: Load latest published data
