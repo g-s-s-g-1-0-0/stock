@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib
 import json
 import os
+import re
 import unittest
 from unittest import mock
 from datetime import date, datetime
@@ -27,12 +28,15 @@ class WebRefreshWorkflowTest(unittest.TestCase):
         self.assertIn("curl_cffi==0.13.0", workflow)
         self.assertLess(workflow.index("- name: Install BLS live HTTP client"), workflow.index("- name: Refresh web caches"))
 
-    def test_main_writing_workflows_share_one_concurrency_group(self) -> None:
+    def test_observation_workflows_share_a_separate_concurrency_group(self) -> None:
         refresh_workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
         gap_go_workflow = GAP_GO_WORKFLOW_PATH.read_text(encoding="utf-8")
 
         self.assertIn("group: main-writers", refresh_workflow)
-        self.assertIn("group: main-writers", gap_go_workflow)
+        swing = WORKFLOW_PATH.with_name("swing-data-first-observation.yml").read_text(encoding="utf-8")
+        for workflow in (gap_go_workflow, swing):
+            self.assertIn("group: gap-go-observations", workflow)
+            self.assertIn("cancel-in-progress: false", workflow)
 
     def test_workflow_does_not_override_the_supported_market_trend_model_with_a_secret(self) -> None:
         workflow = WORKFLOW_PATH.read_text(encoding="utf-8")
@@ -1615,8 +1619,8 @@ class WebRefreshNotificationsTest(unittest.TestCase):
         self.assertIn("매수", sent_messages[0][2])
         self.assertIn("이유:", sent_messages[0][2])
         self.assertIn("현재 매수 의견 종목:", sent_messages[0][2])
-        self.assertIn("발송 시각 (한국):", sent_messages[0][2])
-        self.assertIn("발송 시각 (미 동부):", sent_messages[0][2])
+        self.assertRegex(sent_messages[0][2], r"한국 \d{4}\. \d{2}\. \d{2}, \d{2}:\d{2}:\d{2}")
+        self.assertRegex(sent_messages[0][2], r"미 동부 \d+/\d+/\d{4}, \d+:\d{2}:\d{2} [AP]M")
 
     def test_opinion_notification_combines_trade_exit_changes(self) -> None:
         sent_messages: list[tuple[str, str, str]] = []
@@ -1679,11 +1683,11 @@ class WebRefreshNotificationsTest(unittest.TestCase):
         self.assertEqual("투자의견 변경 알림 (ACLS, 039030)", sent_messages[0][1])
         self.assertIn("Axcelis Technologies", sent_messages[0][2])
         self.assertIn("이오테크닉스", sent_messages[0][2])
-        self.assertEqual(1, sent_messages[0][2].count("2. <strong>이오테크닉스"))
+        self.assertEqual(1, re.sub(r"<[^>]+>", "", sent_messages[0][2]).count("2. 이오테크닉스 (039030)"))
         self.assertIn("매수", sent_messages[0][2])
         self.assertIn("매도", sent_messages[0][2])
         self.assertIn("목표 수익 구간 + MACD 히스토그램 둔화전환 매도", sent_messages[0][2])
-        self.assertIn("현재 매도 의견 종목:</strong> 이오테크닉스 (039030)", sent_messages[0][2])
+        self.assertIn("현재 매도 의견 종목: 이오테크닉스 (039030)", re.sub(r"<[^>]+>", "", sent_messages[0][2]))
 
     def test_opinion_notification_branches_by_investment_type(self) -> None:
         sent_messages: list[tuple[str, str, str]] = []
@@ -1811,7 +1815,7 @@ class WebRefreshNotificationsTest(unittest.TestCase):
         self.assertIn("매도", sent_messages[0][2])
         self.assertIn("회복장 종료 전량매도 +11.23%", sent_messages[0][2])
         self.assertIn("이유:", sent_messages[0][2])
-        self.assertIn("현재 매도 의견 종목:</strong> MP Materials (MP)", sent_messages[0][2])
+        self.assertIn("현재 매도 의견 종목: MP Materials (MP)", re.sub(r"<[^>]+>", "", sent_messages[0][2]))
         self.assertNotIn("매도 사유", sent_messages[0][2])
 
 
