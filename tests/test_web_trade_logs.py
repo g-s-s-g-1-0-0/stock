@@ -49,7 +49,7 @@ def test_load_watchlist_tickers_includes_all_investment_types(monkeypatch):
         },
     }])
 
-    assert logs.load_watchlist_tickers([]) == ["AAPL", "MSFT", "NVDA"]
+    assert logs.load_watchlist_tickers([]) == ["MSFT", "AAPL", "NVDA"]
 
 
 def test_buy_signals_append_profile_specific_trades(monkeypatch, tmp_path):
@@ -228,6 +228,10 @@ def test_strategy_3_ignores_recovery_end_and_peak_without_sideways(monkeypatch, 
 
 
 def patch_log_paths(monkeypatch, tmp_path):
+    from calculator import pipeline
+
+    monkeypatch.setattr(pipeline, "CACHE_DIR", tmp_path)
+    monkeypatch.setenv("DEFER_CLOSED_MARKET_SIGNALS", "false")
     cache_path = tmp_path / "data" / "cache" / "trade-logs.json"
     public_path = tmp_path / "web" / "public" / "api" / "trade-logs.json"
     monkeypatch.setattr(logs, "TRADE_LOG_CACHE_PATH", cache_path)
@@ -236,12 +240,14 @@ def patch_log_paths(monkeypatch, tmp_path):
 
 
 def test_nasdaq_peak_liquidates_only_non_exempt_strategy_slots(monkeypatch, tmp_path):
+    # Stay inside strategy 3's holding period so only the peak rule is tested.
+    monkeypatch.setattr(logs, "kst_trade_date", lambda: "2026.05.06")
     cache_path, public_path = patch_log_paths(monkeypatch, tmp_path)
     payload = {
         "rows": [
             {
                 "ticker": "NVDA",
-                "strategy": "1. 시장 공포 저점 진입",
+                "strategy": "3. 정상장 볼린저 워시아웃",
                 "buyDate": "2026.05.01",
                 "buyPrice": "$100.00",
                 "sellDate": "보유 중",
@@ -312,11 +318,11 @@ def test_exit_updates_stock_and_technical_opinion_to_sell(monkeypatch, tmp_path)
     assert changed is True
     assert updated["rows"][0]["status"] == "익절"
     assert stocks[0]["opinion"] == "매도"
-    assert stocks[0]["opinionReason"] == "나스닥 고점 청산/강제매도"
+    assert stocks[0]["opinionReason"] == "1. 시장 공포 저점 진입 · 나스닥 고점 청산/강제매도"
     assert stocks[0]["strategies"] == []
     assert technical["WULF"]["opinion"] == "매도"
-    assert technical["WULF"]["opinionReason"] == "나스닥 고점 청산/강제매도"
-    assert technical["WULF"]["exitReason"] == "나스닥 고점 청산/강제매도"
+    assert technical["WULF"]["opinionReason"] == "1. 시장 공포 저점 진입 · 나스닥 고점 청산/강제매도"
+    assert technical["WULF"]["exitReason"] == "1. 시장 공포 저점 진입 · 나스닥 고점 청산/강제매도"
     assert technical["WULF"]["entrySignalCodes"] == ""
 
 
@@ -393,21 +399,21 @@ def test_closed_market_defers_peak_liquidation_and_restores_previous_opinion(mon
     assert stocks[0]["strategies"] == ["2. 상승 추세 이평선 눌림목"]
     assert technical["TE"]["opinion"] == "매수"
     assert technical["TE"]["opinionReason"] == "보유 유지"
-    assert technical["TE"]["entrySignalCodes"] == "H"
+    assert technical["TE"]["entrySignalCodes"] == previous_technical["TE"]["entrySignalCodes"]
     assert "exitReason" not in technical["TE"]
 
 
-def test_live_h_strategy_target_exit_runs_when_daily_price_date_is_unchanged(monkeypatch, tmp_path):
+def test_live_strategy_7_target_exit_runs_when_daily_price_date_is_unchanged(monkeypatch, tmp_path):
     cache_path, public_path = patch_log_paths(monkeypatch, tmp_path)
     public_path.parent.mkdir(parents=True)
     public_path.write_text(logs.json.dumps({
         "rows": [
             {
-                "slotId": "TE_2_20260624_1",
+                "slotId": "TE_7_20260624_1",
                 "ticker": "TE",
                 "name": "TE Connectivity",
                 "market": "US",
-                "strategy": "2. 상승 추세 이평선 눌림목",
+                "strategy": "7. 이평선 눌림 반등",
                 "buyDate": "2026.06.24",
                 "buyPrice": "$100.00",
                 "currentPrice": "$105.00",
@@ -440,12 +446,12 @@ def test_live_h_strategy_target_exit_runs_when_daily_price_date_is_unchanged(mon
     assert row["status"] == "익절"
     assert row["sellPrice"] == "$113.00"
     assert row["returnPct"] == 13.0
-    assert row["exitReason"] == "목표 수익 달성 즉시 매도 +13.00% [20일선 지지·재돌파 기준 +12%]"
+    assert row["exitReason"] == "익절 기준 도달 +13.00% [이평선 눌림 반등 기준 +10% 또는 회복장 종료 청산]"
     assert stocks[0]["opinion"] == "매도"
     assert technical["TE"]["opinion"] == "매도"
 
 
-def test_live_h_strategy_stop_is_ignored_until_fresh_daily_close(monkeypatch, tmp_path):
+def test_strategy_2_holds_above_circuit_stop(monkeypatch, tmp_path):
     cache_path, public_path = patch_log_paths(monkeypatch, tmp_path)
     public_path.parent.mkdir(parents=True)
     public_path.write_text(logs.json.dumps({
@@ -489,7 +495,7 @@ def test_live_h_strategy_stop_is_ignored_until_fresh_daily_close(monkeypatch, tm
     assert row["sellPrice"] == "-"
 
 
-def test_fresh_daily_h_strategy_exits_on_ma20_support_failure(monkeypatch, tmp_path):
+def test_strategy_2_exits_at_daily_circuit_stop(monkeypatch, tmp_path):
     cache_path, public_path = patch_log_paths(monkeypatch, tmp_path)
     public_path.parent.mkdir(parents=True)
     public_path.write_text(logs.json.dumps({
@@ -518,7 +524,7 @@ def test_fresh_daily_h_strategy_exits_on_ma20_support_failure(monkeypatch, tmp_p
             "opinionReason": "-",
             "entrySignalCodes": "",
             "현재가": "$100.00",
-            "C - Close": "$94.90",
+            "C - Close": "$70.00",
             "20일 이동평균선": "$100.00",
             "dailyPriceDate": "2026-07-01",
         }
@@ -531,11 +537,11 @@ def test_fresh_daily_h_strategy_exits_on_ma20_support_failure(monkeypatch, tmp_p
     row = updated["rows"][0]
     assert changed is True
     assert row["status"] == "손절"
-    assert row["sellPrice"] == "$94.90"
-    assert row["exitReason"] == "20일선 지지 실패 손절 -5.10% [20일선 대비 -5%]"
+    assert row["sellPrice"] == "$70.00"
+    assert row["exitReason"] == "손절 기준 도달 -30.00% [상승 추세 이평선 눌림목 기준 -30%]"
 
 
-def test_extended_target_touch_arms_ef_exit_without_selling(monkeypatch, tmp_path):
+def test_strategy_2_gain_does_not_arm_a_fixed_target(monkeypatch, tmp_path):
     cache_path, public_path = patch_log_paths(monkeypatch, tmp_path)
     public_path.parent.mkdir(parents=True)
     public_path.write_text(logs.json.dumps({
@@ -575,13 +581,15 @@ def test_extended_target_touch_arms_ef_exit_without_selling(monkeypatch, tmp_pat
 
     updated = logs.load_json(cache_path, {})
     row = updated["rows"][0]
-    assert changed is False
+    assert changed is True
+    assert stocks[0]["opinionReason"] == technical["BE"]["opinionReason"]
+    assert "상승 추세 이평선 눌림목" in stocks[0]["opinionReason"]
     assert row["status"] == "보유 중"
     assert row["sellDate"] == "보유 중"
     assert row["sellPrice"] == "-"
     assert row["returnPct"] == 0
     assert "exitReason" not in row
-    assert row["upperExitArmedDate"] == logs.kst_trade_date()
+    assert "upperExitArmedDate" not in row
     assert stocks[0]["opinion"] == "관망"
     assert technical["BE"]["opinion"] == "관망"
 
@@ -593,7 +601,7 @@ def test_stale_daily_indicator_exit_is_ignored_when_extended_target_not_touched(
         "rows": [
             {
                 "ticker": "BE",
-                "strategy": "2. 상승 추세 이평선 눌림목",
+                "strategy": "4. 장기선 아래 반등 초입",
                 "buyDate": "2026.06.06",
                 "buyPrice": "$265.11",
                 "currentPrice": "$280.00",
@@ -623,7 +631,8 @@ def test_stale_daily_indicator_exit_is_ignored_when_extended_target_not_touched(
     changed = logs.update_trade_logs(stocks, {}, technical, {"peakTriggered": False}, previous_technical)
 
     updated = logs.load_json(cache_path, {})
-    assert changed is False
+    assert changed is True
+    assert "장기선 아래 반등 초입" in stocks[0]["opinionReason"]
     assert updated["rows"][0]["status"] == "보유 중"
     assert updated["meta"]["closedTrades"] == 0
 
@@ -635,7 +644,7 @@ def test_fresh_daily_indicator_exit_uses_daily_close_price(monkeypatch, tmp_path
         "rows": [
             {
                 "ticker": "BE",
-                "strategy": "2. 상승 추세 이평선 눌림목",
+                "strategy": "4. 장기선 아래 반등 초입",
                 "buyDate": "2026.06.06",
                 "buyPrice": "$265.11",
                 "currentPrice": "$300.00",
@@ -670,7 +679,7 @@ def test_fresh_daily_indicator_exit_uses_daily_close_price(monkeypatch, tmp_path
     assert row["status"] == "익절"
     assert row["sellPrice"] == "$329.00"
     assert row["returnPct"] == 24.1
-    assert row["exitReason"] == "목표 수익 구간 + MACD 히스토그램 둔화전환 매도 +24.10% [200일선 상방 & 스퀴즈 저점 기준 +20%]"
+    assert row["exitReason"] == "익절 기준 도달 +24.10% [장기선 아래 반등 초입 기준 +15% 또는 회복장 종료 청산]"
 
 
 def test_recent_closed_trade_preserves_sell_opinion_during_reentry_cooldown(monkeypatch, tmp_path):
@@ -705,9 +714,9 @@ def test_recent_closed_trade_preserves_sell_opinion_during_reentry_cooldown(monk
     assert changed is True
     assert updated["meta"]["appendedOpenTrades"] == 0
     assert stocks[0]["opinion"] == "매도"
-    assert stocks[0]["opinionReason"] == "목표 수익 달성 즉시 매도 +13.13% [급락 후 회복장 20일선 눌림 기준 +12%]"
+    assert stocks[0]["opinionReason"] == "2. 상승 추세 이평선 눌림목 · 목표 수익 달성 즉시 매도 +13.13% [급락 후 회복장 20일선 눌림 기준 +12%]"
     assert technical["WULF"]["opinion"] == "매도"
-    assert technical["WULF"]["opinionReason"] == "목표 수익 달성 즉시 매도 +13.13% [급락 후 회복장 20일선 눌림 기준 +12%]"
+    assert technical["WULF"]["opinionReason"] == "2. 상승 추세 이평선 눌림목 · 목표 수익 달성 즉시 매도 +13.13% [급락 후 회복장 20일선 눌림 기준 +12%]"
 
 
 def test_sell_opinion_turns_watch_after_hold_even_when_price_recovers(monkeypatch, tmp_path):
@@ -746,11 +755,12 @@ def test_sell_opinion_turns_watch_after_hold_even_when_price_recovers(monkeypatc
     stocks = [{"ticker": "CRDO", "name": "Credo Technology Group Holding", "market": "US", "currentPrice": "$240.00", "opinion": "매도", "opinionReason": "목표 수익 구간 + MACD 히스토그램 둔화전환 매도", "strategies": []}]
     technical = {"CRDO": {"opinion": "매도", "opinionReason": "목표 수익 구간 + MACD 히스토그램 둔화전환 매도", "exitReason": "목표 수익 구간 + MACD 히스토그램 둔화전환 매도", "entrySignalCodes": "", "현재가": "$240.00"}}
 
-    changed = logs.update_trade_logs(stocks, {}, technical, {"peakTriggered": False})
+    changed = logs.update_trade_logs(stocks, {}, technical, {"peakTriggered": False, "premiumPercent": 9, "buyBlockMax": 7})
 
     assert changed is True
     assert stocks[0]["opinion"] == "관망"
-    assert "opinionReason" not in stocks[0]
+    assert "QQQ 과열(+9.0% > 차단선 +7%)" in stocks[0]["opinionReason"]
+    assert technical["CRDO"]["opinionReason"] == stocks[0]["opinionReason"]
     assert technical["CRDO"]["opinion"] == "관망"
     assert "exitReason" not in technical["CRDO"]
 
@@ -785,7 +795,7 @@ def test_nasdaq_peak_uses_existing_trade_price_when_stock_cache_omits_ticker(mon
     assert row["status"] == "익절"
 
 
-def test_profitable_exit_before_strategy_target_is_failure_profit(monkeypatch, tmp_path):
+def test_strategy_1_profitable_peak_exit_is_success(monkeypatch, tmp_path):
     cache_path, public_path = patch_log_paths(monkeypatch, tmp_path)
     payload = {
         "rows": [
@@ -811,7 +821,7 @@ def test_profitable_exit_before_strategy_target_is_failure_profit(monkeypatch, t
     updated = logs.load_json(cache_path, {})
     row = updated["rows"][0]
     assert row["returnPct"] == 15.0
-    assert row["status"] == "실패 익절"
+    assert row["status"] == "익절"
 
 
 def test_strategy4_market_exit_stays_success_below_fifteen_percent():
@@ -822,10 +832,10 @@ def test_strategy4_market_exit_stays_success_below_fifteen_percent():
     assert logs.trade_status_for_exit(trade, -3.0) == "손절"
 
 
-def test_h_strategy_twelve_percent_target_is_success_profit():
+def test_strategy_2_has_no_fixed_target():
     trade = {"strategy": "2. 상승 추세 이평선 눌림목"}
 
-    assert logs.target_return_pct(trade["strategy"]) == 12.0
+    assert logs.target_return_pct(trade["strategy"]) == 0.0
     assert logs.trade_status_for_exit(trade, 15.46) == "익절"
 
 
@@ -1228,7 +1238,7 @@ def test_same_day_sell_does_not_reopen_same_strategy(monkeypatch, tmp_path):
         "rows": [
             {
                 "ticker": "MP",
-                "strategy": "1. 시장 공포 저점 진입",
+                "strategy": "4. 장기선 아래 반등 초입",
                 "buyDate": "2026.05.01",
                 "buyPrice": "$100.00",
                 "currentPrice": "$130.00",
@@ -1244,7 +1254,7 @@ def test_same_day_sell_does_not_reopen_same_strategy(monkeypatch, tmp_path):
     logs.update_trade_logs(
         [{"ticker": "MP", "name": "MP Materials", "market": "US", "currentPrice": "$130.00", "opinion": "매수"}],
         {},
-        {"MP": {"entrySignalCodes": "1", "현재가": "$130.00"}},
+        {"MP": {"entrySignalCodes": "4", "현재가": "$130.00"}},
         {"peakTriggered": False},
     )
 

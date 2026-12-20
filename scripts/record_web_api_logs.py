@@ -1446,6 +1446,7 @@ def update_trade_logs(
         "recovery_ended": recovery_ended,
         "regime_label": regime_label,
         "market_premium": market_premium,
+        "qqq_market_state": qqq_market_state,
         "now": now,
         "today": today,
         "today_date": today_date,
@@ -1542,6 +1543,7 @@ def run_trade_engine(
     signal_tickers: set[str] | None = None,
     regime_label: str | None = None,
     market_premium: float | None = None,
+    qqq_market_state: dict[str, Any] | None = None,
     account_settings: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """매수 진입/청산 엔진. 운영자 공용 로그와 개인 로그에 같은 규칙을 적용한다.
