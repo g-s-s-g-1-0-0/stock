@@ -193,3 +193,21 @@ To reopen: set the JSON flag to false and deploy, and if migration 018 was appli
 The KIND corporation download only lists companies, so it cannot provide ETF/ETN search coverage. `calculator.build_stock_universe.load_kr_stocks` now merges equities with the separate Naver Finance `etfItemList.nhn` and `etnItemList.nhn` listings. Product rows retain `etfFlag` and `instrumentType` for classification and cache fallback. New six-character KRX codes beginning with a digit may include letters and must use Korean quote/history providers.
 
 The search-universe refresh automatically updates listed product names/codes. A product endpoint failure keeps that type's previously published rows; without any cached rows it fails the refresh rather than publishing an incomplete universe. This fallback may retain stale products during an outage; it does not certify that a broker currently permits purchases. Adding search coverage does not add all products to the technical refresh universe or any user's watchlist. The normal watchlist-driven refresh still applies.
+
+## Regression tests
+
+Maintainers run the same checks as the Regression tests workflow on main pushes and pull requests.
+Use Python 3.12 in a virtual environment and Node 24 in a clean checkout.
+
+```sh
+python -m pip install -r tests/requirements.txt
+(cd web && npm ci --ignore-scripts --no-audit --no-fund)
+python -m pytest -q -ra
+python tests/verify_sheet_parity.py
+(cd web && node --test tests/*.test.mjs)
+```
+
+The parity tests use real daily bars when both market caches and all five stock caches are available.
+Otherwise they compare the live and backtest implementations on the same seeded synthetic paths in memory.
+These checks verify formula agreement. The sheet samples are local rule examples.
+Keep the workflow while it catches regressions in these checks. Review on 2027-03-20 and retire it if a replacement covers all three checks.

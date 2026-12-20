@@ -14,9 +14,9 @@ def test_qqq_trust_is_etf_not_financial() -> None:
 
     result = classify_stock(row)
     assert looks_like_etf(row)
-    assert result["industry"] == "ETF, 테마·지수형 상장상품"
+    assert result["industry"] == "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음"
     assert "금융" not in result["industry"]
-    assert stock_industry(row) == "ETF, 테마·지수형 상장상품"
+    assert stock_industry(row) == "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음"
     assert is_etf_stock(row, {"industry": row["industry"]})
     assert fair_price_unavailable_reason(row, {"epsTtm": "-"}) == "etf"
 
@@ -46,7 +46,7 @@ def test_curated_soxl_keeps_semiconductor_leverage_etf() -> None:
             "market": "US",
         }
     )
-    assert result["industry"] == "반도체 레버리지 ETF"
+    assert result["industry"] == "NYSE 반도체 지수 3배 레버리지 ETF(일일 3배)"
 
 
 def test_iwm_index_fund_without_etf_suffix() -> None:

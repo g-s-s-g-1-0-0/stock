@@ -21,10 +21,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from calculator import sheet_sources as live
 from calculator.rules import IndicatorRow, evaluate_buy_condition
-from quant import data, legacy_indicators, legacy_market, legacy_strategies
+from quant import legacy_indicators, legacy_market, legacy_strategies
 
-CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".sp500_cache")
-TICKERS = ("AAPL", "JPM", "XOM", "KO", "NVDA")
+from tests.parity_bars import TICKERS, histories
+
 FETCH_BARS = 320
 """`calc_technical_row` fetches this many daily bars."""
 
@@ -34,19 +34,8 @@ SAMPLE_STRIDE = 200
 
 @pytest.fixture(scope="module")
 def state() -> pd.DataFrame:
-    qqq = data.load_market("QQQ")
-    vix = data.load_market("_VIX")
-    if qqq is None or vix is None:
-        pytest.skip("QQQ or _VIX bars are missing from .bt_cache")
-    return legacy_market.build_state(qqq, vix["Close"])
-
-
-def _load(ticker: str) -> pd.DataFrame:
-    path = os.path.join(CACHE, f"{ticker}.pkl")
-    if not os.path.exists(path):
-        pytest.skip(f"{ticker} not in .sp500_cache; run quant.collect_sp500 first")
-    frame = pd.read_pickle(path)
-    return frame[frame["Close"] > 0]
+    bars = histories()
+    return legacy_market.build_state(bars["QQQ"], bars["_VIX"]["Close"])
 
 
 @pytest.fixture(scope="module")
@@ -54,7 +43,8 @@ def cases(state: pd.DataFrame) -> dict[str, tuple[pd.DataFrame, pd.DataFrame, pd
     """Per ticker: raw bars, the live-indicator panel, and vectorized signals."""
     out = {}
     for ticker in TICKERS:
-        bars = _load(ticker)
+        bars = histories()[ticker]
+        bars = bars[bars["Close"] > 0]
         bars = bars[bars.index.isin(state.index)]
         panel = legacy_indicators.add_legacy(bars.copy())
         signals = legacy_strategies.entry_conditions(panel, state)

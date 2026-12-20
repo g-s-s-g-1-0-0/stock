@@ -43,6 +43,7 @@ def test_authoritative_deferred_guidance_is_used_in_email_and_is_not_an_exit(tmp
 
 
 def test_valid_reentry_is_recorded_as_deferred_when_same_ticker_slot_is_blocked(monkeypatch):
+    monkeypatch.setattr(logs, 'save_strategy_season_state', lambda state: None)
     monkeypatch.setattr(logs, 'should_defer_market_signal', lambda *args: False)
     monkeypatch.setattr(logs, 'evaluate_exit_condition', lambda *args, **kwargs: {'shouldExit':False,'reason':None})
     now = datetime(2026,10,16,14,tzinfo=timezone.utc)
@@ -154,6 +155,8 @@ def test_personal_deferred_exit_is_exported_even_without_watchlist(monkeypatch):
 
 
 def test_deferred_exit_email_sent_once_for_operator_and_personal_account(monkeypatch, tmp_path):
+    monkeypatch.setattr(notifications, 'SWING_MAINTENANCE', False)
+    monkeypatch.setattr(notifications, 'supabase_request', lambda path: [])
     monkeypatch.setattr(notifications, 'runtime_reset_state', lambda: {})
     monkeypatch.setattr(notifications, 'NOTIFICATION_STATE', tmp_path / 'state.json')
     monkeypatch.setattr(notifications, 'consume_personal_exit_events', lambda: None)

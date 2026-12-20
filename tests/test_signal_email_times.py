@@ -12,6 +12,8 @@ class SignalEmailTimesTest(TestCase):
         recipient = notifications.Recipient("test-owner", "test@example.com", True, {"opinionChangeEmail": True}, investment_type="swing")
         change = {"ticker": "NBIS", "from": "관망", "to": "매수"}
         replacements = {
+            "SWING_MAINTENANCE": False,
+            "supabase_request": lambda path: [],
             "runtime_reset_state": lambda: {},
             "trade_exit_changes": lambda *args: [],
             "trade_rows": lambda *args: [],

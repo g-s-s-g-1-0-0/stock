@@ -11,7 +11,7 @@ def test_soxs_industry_identifies_inverse_leverage() -> None:
         }
     )
 
-    assert result["industry"] == "반도체 인버스 레버리지 ETF"
+    assert result["industry"] == "반도체 지수 3배 인버스 레버리지 ETF(일일 3배)"
 
 
 def test_generic_short_etf_industry_identifies_inverse() -> None:
@@ -73,7 +73,7 @@ def test_inverse_leveraged_etn_keeps_product_type() -> None:
         }
     )
 
-    assert result["industry"] == "인버스 레버리지 ETN"
+    assert result["industry"] == "3배 인버스 레버리지 ETN"
 
 
 def test_negative_multiple_short_etn_identifies_inverse() -> None:
@@ -85,7 +85,7 @@ def test_negative_multiple_short_etn_identifies_inverse() -> None:
         }
     )
 
-    assert result["industry"] == "인버스 레버리지 ETN"
+    assert result["industry"] == "반도체 지수 3배 인버스 레버리지 ETN"
 
 
 def test_ultrapro_short_without_etf_suffix_identifies_inverse() -> None:
@@ -109,7 +109,7 @@ def test_negative_multiple_short_bond_etn_is_directional_inverse() -> None:
         }
     )
 
-    assert result["industry"] == "인버스 레버리지 ETN"
+    assert result["industry"] == "채권·국채 3배 인버스 레버리지 ETN"
 
 
 def test_proshares_short_bond_product_is_directional_inverse() -> None:
@@ -141,4 +141,19 @@ def test_stock_search_refresh_reclassifies_stale_inverse_industry(monkeypatch) -
 
     payload = pipeline.build_stock_search_cache()
 
-    assert payload["rows"][0]["industry"] == "반도체 인버스 레버리지 ETF"
+    assert payload["rows"][0]["industry"] == "반도체 지수 3배 인버스 레버리지 ETF(일일 3배)"
+
+
+def test_short_term_does_not_hide_explicit_inverse_direction():
+    row = {"name": "Example Inverse Short-Term Bond ETN", "market": "US"}
+    assert classify_stock(row)["industry"] == "채권·국채 인버스 ETN"
+
+
+def test_non_inverse_etn_keeps_product_and_multiple():
+    row = {"name": "Example 2x Semiconductor ETN", "market": "US"}
+    assert classify_stock(row)["industry"] == "반도체 지수 2배 레버리지 ETN"
+
+
+def test_negative_multiple_without_short_keyword_is_inverse():
+    row = {"name": "Example -2x Semiconductor ETN", "market": "US"}
+    assert classify_stock(row)["industry"] == "반도체 지수 2배 인버스 레버리지 ETN"

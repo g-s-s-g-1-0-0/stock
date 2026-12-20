@@ -130,7 +130,7 @@ class IndustryReviewTest(unittest.TestCase):
         reviewed_row = {
             **finviz_row,
             "industry": "데이터센터 전력, 백업발전기, 산업재",
-            "industryReviewedAt": "2026-09-14T15:00:00+00:00",
+            "industryReviewedAt": datetime.now(timezone.utc).isoformat(),
         }
         self.assertEqual("산업재, 장비·제조, 자동화", classify_stock(finviz_row)["industry"])
         self.assertEqual("데이터센터 전력, 백업발전기, 산업재", stock_industry(reviewed_row))
