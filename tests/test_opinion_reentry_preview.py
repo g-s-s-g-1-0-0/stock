@@ -21,11 +21,14 @@ def test_post_sell_watch_reason_is_short_even_with_market_details():
     assert mail.concise_opinion_reason('매도', '관망', {}, {'opinionReason': 'QQQ 과열(+11% > 차단선 +9%)'}, {}) == '48시간 대기 종료 · 매수 조건 미충족'
 
 
-def test_historical_13_preview_has_no_false_entry_or_actual_sell():
+def test_historical_preview_distinguishes_deferred_exit_from_funded_sale():
     changes, body = build_preview()
-    assert len(changes) == 12
-    assert all(c['to'] == '관망' for c in changes)
-    assert not any(c['ticker'] == 'QLD' for c in changes)
+    assert len(changes) == 13
+    assert sum(c['from'] == '매도' and c['to'] == '관망' for c in changes) == 12
+    exits = [c for c in changes if c['to'] == '매도']
+    assert [c['ticker'] for c in exits] == ['QLD']
+    assert '매수 보류' in exits[0]['allocationNote']
+    assert exits[0]['allocationNote'] in body
     assert '매수 후보 종료' not in body
     assert '신규 진입' not in body and '수익률' not in body
 
