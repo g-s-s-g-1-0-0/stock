@@ -1,6 +1,6 @@
 [
   {
-    "name": "A group golden cross sample",
+    "name": "Golden cross above MA200 does not trigger strategy 4",
     "input": {
       "ticker": "NVDA",
       "currentPrice": 110,
@@ -14,12 +14,31 @@
       "ixicFilterActive": false
     },
     "expected": {
-      "strategyType": "A",
+      "strategyType": null,
+      "triggered": false
+    }
+  },
+  {
+    "name": "Strategy 4 golden cross below MA200",
+    "input": {
+      "ticker": "NVDA",
+      "currentPrice": 90,
+      "ma200": 100,
+      "macdHistD1": -0.1,
+      "macdHist": 0.2,
+      "pctB": 85,
+      "rsi": 72,
+      "vix": 20,
+      "ixicDist": 0,
+      "ixicFilterActive": false
+    },
+    "expected": {
+      "strategyType": "4",
       "triggered": true
     }
   },
   {
-    "name": "B group panic sample",
+    "name": "Strategy 1 panic entry below the market threshold",
     "input": {
       "ticker": "AAPL",
       "currentPrice": 90,
@@ -28,13 +47,13 @@
       "cci": -100,
       "lrSlope": 1,
       "lrTrendline": 88,
-      "candleLow": 92,
+      "candleLow": 89,
       "vix": 31,
-      "ixicDist": 5,
+      "ixicDist": -4,
       "ixicFilterActive": false
     },
     "expected": {
-      "strategyType": "B",
+      "strategyType": "1",
       "triggered": true
     }
   }

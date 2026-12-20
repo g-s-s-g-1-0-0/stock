@@ -30,10 +30,10 @@ def test_signal_rows_use_market_breadth_and_plain_credit_name(monkeypatch):
     rows = dict(market_signals.market_signal_rows(signals))
 
     assert signals["status"] == "주의"
-    assert rows["미국 주식 20일선 상회 비율"] == "61% (2,838개 중) · 정상"
+    assert rows["미국 주식 20일선 상회 비율"] == "61% (1,743/2,838) · 정상"
     assert signals["breadth"]["count"] == 2838
     assert rows["미국 10년물 금리 20일 변화"] == "4.30% · 20거래일 +0.30%p · 주의"
-    assert rows["미국 저신용 회사 추가금리 20일 변화"] == "2.40%p · 20거래일 +0.40%p · 정상"
+    assert rows["미국 저신용 회사채 금리 차이"] == "2.40%p · 20거래일 +0.40%p · 정상"
 
 
 def test_breadth_warning_sets_the_combined_signal(monkeypatch):
@@ -62,4 +62,4 @@ def test_failed_series_stays_undecided(monkeypatch):
 
     assert rows["고점 신호 종합"] == "판단 불가"
     assert rows["미국 10년물 금리 20일 변화"] == "데이터 수집 실패 · 판단 불가"
-    assert rows["미국 저신용 회사 추가금리 20일 변화"] == "데이터 수집 실패 · 판단 불가"
+    assert rows["미국 저신용 회사채 금리 차이"] == "데이터 수집 실패 · 판단 불가"

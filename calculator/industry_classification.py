@@ -292,11 +292,12 @@ def _rule_based(row: dict[str, Any]) -> tuple[str, str] | None:
 
 def _is_inverse_etf(row: dict[str, Any]) -> bool:
     name = _clean(row.get("name")).lower()
-    explicit_inverse = bool(re.search(r"\b(bear|inverse|ultrashort)\b", name)) or any(
+    explicit_inverse = bool(re.search(r"\b(bear|inverse|ultrashort)\b|(?:^|\s)-[1-4]x\b", name)) or any(
         token in name for token in ("인버스", "곱버스", "숏")
     )
     exchange_traded_product = (
-        "etf" in name
+        _etf_flag(row)
+        or "etf" in name
         or "etn" in name
         or "ultrapro short" in name
         or any(issuer in name for issuer in INVERSE_ETF_ISSUERS)
@@ -304,6 +305,8 @@ def _is_inverse_etf(row: dict[str, Any]) -> bool:
     leveraged_short = bool(
         re.search(r"(?:-[123]x?|double|ultrapro)\s+short\b", name)
     )
+    if re.search(r"\bshort[- ]+(?:term|duration|maturity)\b", name) and not explicit_inverse and not leveraged_short:
+        return False
     issuer_directional_short = bool(
         re.search(r"^proshares\s+(?:ultra(?:pro)?\s+)?short\b", name)
     )
@@ -380,11 +383,14 @@ def _etf_classification(row: dict[str, Any]) -> tuple[str, str]:
     name = _clean(row.get("name"))
     source = " ".join(_clean(row.get(key)) for key in ("name", "rawIndustry", "products"))
     lower = source.lower()
-    multiplier = re.search(r"(?:^|\s)([234])x\b", lower)
-    leverage = f"{multiplier.group(1)}배 레버리지 " if multiplier else ""
-    inverse = bool(re.search(r"\b(inverse|short|bear|ultrashort)\b|인버스|곱버스|숏", lower))
+    product = "ETN" if re.search(r"\betns?\b", lower) else "ETF"
+    multiplier = re.search(r"(?:^|\s)[+-]?([234])x\b", lower)
+    inverse = _is_inverse_etf(row)
+    leverage = f"{multiplier.group(1)}배 " if multiplier else ""
     if inverse:
-        leverage = f"{leverage}인버스 " if leverage else "인버스 "
+        leverage += "인버스 "
+    if multiplier or (inverse and re.search(r"\bultra|\bleveraged\b|레버리지|곱버스", lower)):
+        leverage += "레버리지 "
 
     underlying_rules = (
         (("qqq", "nasdaq 100", "nasdaq-100"), "나스닥100 지수"),
@@ -402,7 +408,9 @@ def _etf_classification(row: dict[str, Any]) -> tuple[str, str]:
         (label for tokens, label in underlying_rules if any(token in lower for token in tokens)),
         "테마·지수",
     )
-    if underlying == "테마·지수" and name:
+    if underlying == "테마·지수" and inverse:
+        underlying = ""
+    elif underlying == "테마·지수" and name:
         stripped = re.sub(
             r"\b(?:daily|bull|bear|ultra|proshares|direxion|shares|trust|fund|etf|etn|leveraged|inverse)\b",
             "",
@@ -412,7 +420,7 @@ def _etf_classification(row: dict[str, Any]) -> tuple[str, str]:
         stripped = re.sub(r"\s+", " ", stripped).strip(" -")
         if stripped:
             underlying = stripped[:40]
-    return GENERIC_ETF_CATEGORY, f"{underlying} {leverage}ETF".replace("  ", " ").strip()
+    return GENERIC_ETF_CATEGORY, f"{underlying} {leverage}{product}".replace("  ", " ").strip()
 
 
 def classify_stock(row: dict[str, Any]) -> dict[str, str]:

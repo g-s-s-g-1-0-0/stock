@@ -20,8 +20,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from calculator import sheet_sources as live
 from calculator.market_regime import build_qqq_market_state, qqq_recent_ma200_min_distance
-from quant import data
 from quant import legacy_market
+from tests.parity_bars import histories
 
 DAILY_FETCH_BARS = 320
 """`calc_technical_row` fetches this many daily bars."""
@@ -37,10 +37,7 @@ SAMPLE_STRIDE = 250
 
 @pytest.fixture(scope="module")
 def qqq() -> pd.DataFrame:
-    frame = data.load_market("QQQ")
-    if frame is None:
-        pytest.skip("QQQ daily bars are missing from .bt_cache")
-    return frame
+    return histories()["QQQ"]
 
 
 @pytest.fixture(scope="module")

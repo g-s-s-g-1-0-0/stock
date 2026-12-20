@@ -18,16 +18,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from calculator import sheet_sources as live
 from quant import legacy_indicators as vec
 
-CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".sp500_cache")
-TICKERS = ("AAPL", "JPM", "XOM", "KO", "NVDA")
+from tests.parity_bars import TICKERS, histories
+
 BARS = 320
 
 
 def _panel(ticker: str) -> pd.DataFrame:
-    path = os.path.join(CACHE, f"{ticker}.pkl")
-    if not os.path.exists(path):
-        pytest.skip(f"{ticker} not in .sp500_cache; run quant.collect_sp500 first")
-    return pd.read_pickle(path).tail(BARS)
+    return histories()[ticker].tail(BARS)
 
 
 def _rows(panel: pd.DataFrame) -> list[dict[str, float]]:
