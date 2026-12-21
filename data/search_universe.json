@@ -13,7 +13,9 @@
     ],
     "count": 17112,
     "industryReviewedAt": "2026-12-21T02:53:00+00:00",
-    "industryReviewedTickers": 14
+    "industryReviewedTickers": 14,
+    "industryEnrichedAt": "2026-12-21T02:55:55+00:00",
+    "industryEnrichedTickers": 6
   },
   "rows": [
     {
@@ -31240,8 +31242,7 @@
       "products": "TIGER 미국나스닥100",
       "updatedAt": "2026-12-21T02:52:43+00:00",
       "etfFlag": true,
-      "instrumentType": "ETF",
-      "industryReviewedAt": "2026-12-21T02:53:00+00:00"
+      "instrumentType": "ETF"
     },
     {
       "ticker": "133750",
@@ -47912,8 +47913,7 @@
       "products": "TIGER 미국S&P500",
       "updatedAt": "2026-12-21T02:52:43+00:00",
       "etfFlag": true,
-      "instrumentType": "ETF",
-      "industryReviewedAt": "2026-12-21T02:53:00+00:00"
+      "instrumentType": "ETF"
     },
     {
       "ticker": "361390",
@@ -52024,8 +52024,7 @@
       "products": "TIGER 미국나스닥100레버리지(합성)",
       "updatedAt": "2026-12-21T02:52:43+00:00",
       "etfFlag": true,
-      "instrumentType": "ETF",
-      "industryReviewedAt": "2026-12-21T02:53:00+00:00"
+      "instrumentType": "ETF"
     },
     {
       "ticker": "418670",
@@ -52997,8 +52996,7 @@
       "products": "TIGER 미국나스닥100채권혼합50",
       "updatedAt": "2026-12-21T02:52:43+00:00",
       "etfFlag": true,
-      "instrumentType": "ETF",
-      "industryReviewedAt": "2026-12-21T02:53:00+00:00"
+      "instrumentType": "ETF"
     },
     {
       "ticker": "435530",
@@ -229911,8 +229909,7 @@
       "rawIndustry": "-",
       "products": "-",
       "updatedAt": "2026-12-21T02:52:43+00:00",
-      "etfFlag": true,
-      "industryReviewedAt": "2026-12-21T02:53:00+00:00"
+      "etfFlag": true
     },
     {
       "ticker": "SOXX",
@@ -253020,8 +253017,7 @@
       "rawIndustry": "-",
       "products": "-",
       "updatedAt": "2026-12-21T02:52:43+00:00",
-      "etfFlag": true,
-      "industryReviewedAt": "2026-12-21T02:53:00+00:00"
+      "etfFlag": true
     },
     {
       "ticker": "VOOB",
