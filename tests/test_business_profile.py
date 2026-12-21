@@ -79,3 +79,62 @@ def test_refresh_propagates_evidence_before_valuation_and_technical(tmp_path, mo
         monkeypatch.setattr(refresh.sys, "argv", ["refresh_web_caches.py", task])
         refresh.main()
     assert seen == ["valuation", "stocks", "technical", "stocks"]
+
+
+def test_product_lines_distinguish_tools_ip_and_multi_business():
+    tools = business_match("Semiconductor Equipment & Materials",
+                           "Wafer fabrication tools to produce semiconductors")
+    assert tools["industry"] == "반도체 제조장비·부품"
+    assert business_match("Semiconductors", "Licenses systems IP")["industry"] == "반도체 설계 IP"
+    robot = business_match("Semiconductor Equipment & Materials",
+                           "Automated test systems and robotics products")
+    assert robot["themes"] == ["AI 반도체", "로봇·자동화"]
+    assert business_match("Consumer Electronics", "Smartphones and personal computers")["themes"] == []
+    assert business_match("반도체와반도체장비", "DRAM, NAND Flash를 공급")["themes"] == ["AI 반도체"]
+    assert business_match("Auto Manufacturers", "Eco vehicles including Electric models")["themes"] == ["전기차·배터리"]
+    assert fund_match("나스닥100채권혼합 지수는 주식 및 국채를 포함", "혼합 ETF")["riskGroup"] == "주식·채권 혼합"
+
+
+def test_mining_and_compute_require_revenue_review_even_when_one_source_only_mentions_mining():
+    primary = FINVIZ.replace("Semiconductor Equipment &amp; Materials", "Capital Markets").replace(
+        "manufacture of semiconductor equipment", "operation of bitcoin mining facilities")
+    secondary = OTHER.replace("Banks", "Capital Markets").replace(
+        "commercial banking services and deposits", "bitcoin mining and high-performance computing")
+    profile = resolve(ROW, now=NOW, fetch=lambda url, **kw: primary if "finviz" in url else secondary)
+    assert profile["status"] == "pending"
+    assert "매출" in profile["reason"]
+
+
+def test_additional_supported_theme_survives_source_order():
+    primary = FINVIZ.replace("Semiconductor Equipment &amp; Materials", "Aerospace &amp; Defense").replace(
+        "manufacture of semiconductor equipment", "manufacture of spacecraft")
+    secondary = OTHER.replace("Banks", "Aerospace &amp; Defense").replace(
+        "commercial banking services and deposits", "rocket launch systems for space and defense")
+    profile = resolve(ROW, now=NOW, fetch=lambda url, **kw: primary if "finviz" in url else secondary)
+    assert profile["themes"] == ["우주항공", "방산·드론"]
+    assert "stockanalysis" in profile["source"]
+
+
+def test_daily_equity_fund_needs_two_matching_objectives_and_underlying_evidence():
+    row = dict(ROW, ticker="FUND", instrumentType="ETF")
+    pages = {
+        "https://finviz.com/quote.ashx?t=FUND&p=d": (
+            '<title>FUND - Example</title><div class="quote_profile-bio">'
+            'Example ETF seeks two times (200%) daily change in common stock of ZTEST.</div>'),
+        "https://stockanalysis.com/etf/fund/": (
+            '<title>FUND ETF Example</title><p>Fund aims to provide 2x leveraged exposure to the daily '
+            'price movement of Example (ZTEST) stock.</p>'),
+        "https://finviz.com/quote.ashx?t=ZTEST&p=d": FINVIZ,
+        "https://stockanalysis.com/stocks/ztest/company/": OTHER.replace("Banks", "Semiconductors").replace(
+            "commercial banking services and deposits", "integrated circuits and microprocessors"),
+    }
+    def classify():
+        return resolve(row, now=NOW, fetch=lambda url, **kw: pages[url])
+
+    assert classify()["themes"] == ["AI 반도체"]
+    assert classify()["identity"][2] == "FUND"
+    secondary = "https://stockanalysis.com/etf/fund/"
+    original = pages[secondary]
+    for change in [original.replace("ZTEST", "ZZ"), original.replace("2x", "inverse 2x"), ""]:
+        pages[secondary] = change
+        assert classify()["status"] == "pending"

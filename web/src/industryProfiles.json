@@ -45,7 +45,7 @@
   "PLTR": {"category": "성장주", "industry": "AI·빅데이터·방산, AIP, 정부계약, AI 플랫폼", "riskGroup": "소프트웨어·클라우드", "themes": ["방산·드론"]},
   "QLD": {"category": "스윙주", "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)", "riskGroup": "나스닥100", "themes": []},
   "QQQ": {"category": "스윙주", "industry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음", "riskGroup": "나스닥100", "themes": []},
-  "RKLB": {"category": "성장주", "industry": "우주 산업, 발사체, 위성·우주 시스템", "riskGroup": "방산·우주", "themes": ["우주항공"]},
+  "RKLB": {"category": "성장주", "industry": "우주 산업, 발사체, 위성·우주 시스템, 미사일 방어 위성", "riskGroup": "방산·우주", "themes": ["우주항공", "방산·드론"]},
   "SNDK": {"category": "가치주", "industry": "반도체, 플래시 스토리지, NAND, SSD", "riskGroup": "반도체·AI 인프라", "themes": ["AI 반도체"]},
   "SOXL": {"category": "스윙주", "industry": "NYSE 반도체 지수 3배 레버리지 ETF(일일 3배)", "riskGroup": "반도체·AI 인프라", "themes": ["AI 반도체"]},
   "SOXS": {"category": "스윙주", "industry": "반도체 지수 3배 인버스 레버리지 ETF(일일 3배)", "riskGroup": "반도체·AI 인프라", "themes": []},
@@ -58,5 +58,5 @@
   "VOO": {"category": "스윙주", "industry": "S&P500 지수 ETF", "riskGroup": "S&P500", "themes": []},
   "VRT": {"category": "성장주", "industry": "AI 인프라, 데이터센터 전력·냉각, 액침냉각, UPS", "riskGroup": "반도체·AI 인프라", "themes": ["AI 인프라", "전력 인프라"]},
   "VST": {"category": "성장주", "industry": "전력 발전·소매, 원전·가스, 데이터센터 전력 공급", "riskGroup": "전력·에너지", "themes": ["전력 인프라"]},
-  "WULF": {"category": "성장주", "industry": "AI 컴퓨팅·비트코인 채굴, 저탄소 데이터센터, HPC", "riskGroup": "금융·가상자산", "themes": ["AI 인프라", "암호화폐·핀테크"]}
+  "WULF": {"category": "성장주", "industry": "HPC 데이터센터 임대, 비트코인 채굴", "riskGroup": "반도체·AI 인프라", "themes": ["AI 인프라", "암호화폐·핀테크"]}
 }

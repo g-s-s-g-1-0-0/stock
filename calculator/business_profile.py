@@ -16,7 +16,7 @@ from urllib.parse import quote
 from .sheet_sources import fetch_text
 
 PENDING = "사업 내용 확인 필요"
-VERSION = 1
+VERSION = 2
 CHIP = "반도체·AI 인프라"
 POWER = "전력·에너지"
 TECH = "소프트웨어·클라우드"
@@ -30,12 +30,27 @@ EV = "자동차·배터리"
 # business description. Never scan company names, prior guesses or news ranks.
 # More specific product lines precede their broader industry.
 RULES = (
+    (r"복합기업|conglomerate", r"반도체용 (?:PKG )?CCL|copper.clad laminates for semiconductor", "지주회사·반도체 기판 소재", CHIP, ["AI 반도체"]),
+    (r"반도체|semiconductor|computerhardware", r"NAND flash|DRAM", "메모리·저장장치", CHIP, ["AI 반도체"]),
+    (r"consumerelectronics", r"smartphones.{0,45}personal computers", "스마트폰·개인용 전자기기", "소비재", []),
+    (r"semiconductor", r"systems IP|CPU intellectual property", "반도체 설계 IP", CHIP, ["AI 반도체"]),
+    (r"semiconductor", r"semiconductor manufacturing services.{0,150}packaging", "반도체 패키징·제조 서비스", CHIP, ["AI 반도체"]),
+    (r"semiconductor", r"active electrical cables.{0,80}SerDes|high.speed connectivity solutions for optical and electrical Ethernet", "데이터센터 인터커넥트 반도체·케이블", CHIP, ["AI 반도체", "AI 인프라", "광통신·네트워크"]),
+    (r"semiconductor", r"AI infrastructure.{0,65}connectivity solutions|connectivity solutions.{0,60}AI infrastructure", "AI 인프라 연결 반도체", CHIP, ["AI 반도체", "AI 인프라"]),
+    (r"semiconductorequipment", r"wafer fabrication tools|burn-in|test systems|semiconductor processing equipment|materials engineering solutions.{0,70}equipment", "반도체 제조장비·부품", CHIP, ["AI 반도체"]),
+    (r"communicationequipment|electroniccomponents|scientifictechnicalinstruments", r"transceivers.{0,250}datacenter|optical and photonic products.{0,600}cloud|data centers?.{0,100}optical fibers", "데이터센터 광통신 부품", CHIP, ["광통신·네트워크", "AI 인프라"]),
+    (r"computerhardware", r"hyperscale and cloud solution|hard disk drives.{0,300}data centers", "데이터센터 스토리지", CHIP, ["AI 인프라"]),
+    (r"electrical", r"critical digital infrastructure.{0,60}data centers.{0,500}(?:power management|thermal management)", "데이터센터 전력·열관리", CHIP, ["AI 인프라", "전력 인프라"]),
+    (r"software|internetcontent", r"AI hyperscaler|GPU clusters|AI.centric cloud|artificial intelligence [(]AI[)] infrastructure at scale", "AI 컴퓨팅·데이터센터", CHIP, ["AI 인프라"]),
+    (r"software", r"platforms for defense offerings|software platforms for defense|government segment.{0,250}defense", "국방·정보 분석 소프트웨어", TECH, ["방산·드론"]),
+    (r"software", r"ride services|ridesharing|ride.hailing", "모빌리티 플랫폼", TECH, []),
+    (r"aerospace", r"rocket launch.{0,60}defense", "발사체·방산 우주 시스템", DEFENSE, ["우주항공", "방산·드론"]),
     (r"전자장비|electroniccomponents", r"반도체.{0,4}기판|semiconductor substrates|package substrates|semiconductor pkg boards", "반도체 기판·전자부품", CHIP, ["AI 반도체"]),
     (r"computerhardware|전자장비|컴퓨터", r"quantum computers?|quantum computing hardware|양자컴퓨터|양자컴퓨팅", "양자컴퓨팅", "양자컴퓨팅", ["양자컴퓨팅"]),
     (r"cosmetic|화장품|개인용품", r"화장품|스킨케어|뷰티 디바이스", "화장품·뷰티", "소비재", ["글로벌 K-뷰티"]),
     (r"mining|metals|비철금속", r"rare earth|lithium mining|희토류|리튬 광산", "희토류·광물", "원자재", ["원자재·희토류"]),
-    (r"semiconductor|반도체", r"반도체.{0,10}(장비|기판)|증착 장비|semiconductor equipment|wafer fabrication equipment|process control|deposition systems|atomic layer deposition|ALD systems", "반도체 제조장비·부품", CHIP, ["AI 반도체"]),
-    (r"semiconductor|반도체", r"semiconductors?|integrated circuits?|microprocessors?|foundry|반도체|메모리|파운드리", "반도체 설계·제조", CHIP, ["AI 반도체"]),
+    (r"semiconductor|반도체", r"반도체.{0,10}(장비|기판)|증착 장비|반도체 레이저마커|laser processing equipment|semiconductor equipment|wafer fabrication equipment|process control|deposition systems|atomic layer deposition|ALD systems", "반도체 제조장비·부품", CHIP, ["AI 반도체"]),
+    (r"semiconductor|반도체", r"semiconductors?|integrated circuits?|microprocessors?|graphics processors|graphics processing unit|foundry|반도체|메모리|파운드리", "반도체 설계·제조", CHIP, ["AI 반도체"]),
     (r"electroniccomponents|communicationequipment|전자장비", r"optical (transceivers?|fiber)|fiber optic|광통신|광트랜시버", "광통신 부품", CHIP, ["광통신·네트워크"]),
     (r"computerhardware|컴퓨터", r"servers|data center storage|서버|데이터센터", "서버·스토리지", CHIP, ["AI 인프라"]),
     (r"communicationequipment|computerhardware|통신장비", r"networking (products|solutions)|ethernet switch|data center switching|네트워크 장비", "네트워크 장비", CHIP, ["광통신·네트워크"]),
@@ -47,7 +62,7 @@ RULES = (
     (r"electrical|specialtyindustrialmachinery|utilities|전기장비|전기유틸리티|기계", r"발전설비|전력기기|변압기|전력공급|power management|electric power|power generation|electricity|electric utility|generators", "발전·전력 인프라", POWER, ["전력 인프라"]),
     (r"solar|에너지|전기장비", r"photovoltaic|solar modules|태양광 모듈", "태양광 발전 소재·장비", POWER, ["전력 인프라"]),
     (r"oilgas|석유와가스", r"petrochemical|crude oil|natural gas|정유|석유", "석유·가스", POWER, []),
-    (r"automanu|자동차", r"electric(?:, and hybrid)? vehicles?|전동화 차량|전기차", "자동차·전기차", EV, ["전기차·배터리"]),
+    (r"automanu|자동차", r"eco vehicles.{0,180}Electric\b|electric(?:, and hybrid)? vehicles?|전동화 차량|전기차", "자동차·전기차", EV, ["전기차·배터리"]),
     (r"automanu|자동차", r"automobiles?|완성차|automotive", "자동차", EV, []),
     (r"electrical|battery|전기제품|화학", r"이차전지|2차전지|배터리|양극(재|소재)|lithium.ion|battery cells|manufactures and sells batteries|cathode materials used in batteries", "이차전지·소재", EV, ["전기차·배터리"]),
     (r"우주항공|국방|railroads", r"무기체계.{0,120}철도차량|railway vehicles.{0,50}defense", "방산·철도차량", DEFENSE, ["방산·드론"]),
@@ -58,7 +73,7 @@ RULES = (
     (r"drugmanufacturer|biotech|제약|생물공학", r"pharma|therapeutic|의약품|바이오시밀러|CDMO", "제약·바이오", HEALTH, [HEALTH]),
     (r"healthcareplans|건강관리업체", r"health care coverage|insurance|건강보험", "건강보험 서비스", HEALTH, []),
     (r"medicaldevice|건강관리장비", r"medical devices?|의료기기|의료장비", "의료기기", HEALTH, [HEALTH]),
-    (r"capitalmarkets|financialdata|it서비스", r"bitcoin|cryptocurrenc|비트코인|가상자산", "디지털 자산", FINANCE, ["암호화폐·핀테크"]),
+    (r"capitalmarkets|financialdata|informationtechnologyservices|it서비스", r"bitcoin|crypto assets|cryptocurrenc|비트코인|가상자산", "디지털 자산", FINANCE, ["암호화폐·핀테크"]),
     (r"creditservices|financialdata|전자결제", r"digital payments?|payments technology|payment (processing|solutions)|transaction processing|전자결제", "전자결제", FINANCE, ["암호화폐·핀테크"]),
     (r"banks|은행|증권|capitalmarkets", r"banking|financial services|deposits|은행|증권|금융투자", "은행·증권", FINANCE, []),
     (r"insurance|보험", r"insurance (products|services|policies)|보험사|손해보험|보험상품", "보험", FINANCE, []),
@@ -86,6 +101,8 @@ def business_match(industry, description):
     # leave it unconfirmed instead of inferring a theme from that sector.
     for field, product, label, group, themes in RULES:
         if re.search(field, sector) and re.search(product, description, re.I):
+            if label == "반도체 제조장비·부품" and re.search(r"robotics (products|segment)|collaborative robots", description, re.I):
+                themes = [*themes, "로봇·자동화"]
             if group == DEFENSE and "우주항공" not in themes and re.search(r"우주발사체|위성시스템|satellites\b|space launch", description, re.I):
                 themes = [*themes, "우주항공"]
             return dict(industry=label, riskGroup=group, themes=themes)
@@ -97,6 +114,9 @@ def fund_match(description, name):
     objective = description[:850]
     if not re.search(r"지수|기초자산|index|benchmark|daily (?:performance|returns)", objective, re.I):
         return None
+    if re.search(r"(나스닥\s*100|S&P\s*500)채권혼합 지수", objective) and "국채" in objective and not re.search(
+            r"인버스|커버드콜|레버리지|음의", name + objective):
+        return dict(industry="주식·국채 혼합 ETF", riskGroup="주식·채권 혼합", themes=[])
     choices = [
         (r"semicon|반도체", "반도체", CHIP, ["AI 반도체"]),
         (r"나스닥\s*100|nasdaq[- ]?100", "나스닥100", "나스닥100", []),
@@ -183,7 +203,18 @@ def sources(row):
             yield "stockanalysis", f"https://stockanalysis.com/stocks/{code.lower()}/company/"
 
 
-def resolve(row, previous=None, *, now=None, fetch=fetch_text):
+def long_equity_target(description):
+    """Require an explicit positive daily multiple and an identified common stock."""
+    if re.search(r"inverse|short|bear\b|covered call|single.day loss|negative|[-−]2x", description, re.I):
+        return None
+    if not re.search(r"\bdaily\b", description, re.I) or not re.search(
+            r"\b2x leveraged exposure|two times \(200%\)", description, re.I):
+        return None
+    match = re.search(r"common stock of ([A-Z]{1,5})[., ]|\(([A-Z]{1,5})\) stock\b", description)
+    return (match[1] or match[2]) if match else None
+
+
+def resolve(row, previous=None, *, now=None, fetch=fetch_text, _equity_only=False):
     ticker = row["ticker"]
     started = now or datetime.now(timezone.utc)
     identity = [VERSION, row["market"], ticker, row["name"], row.get("instrumentType"), bool(row.get("etfFlag"))]
@@ -194,6 +225,8 @@ def resolve(row, previous=None, *, now=None, fetch=fetch_text):
     if old.get("retryAt", "") > stamp and old.get("expiresAt", "") > stamp:
         return old
     candidates = []
+    mixed_compute = False
+    targets = {}
     reason = "자료 조회 불가"
     for provider, url in sources(row):
         try:
@@ -208,6 +241,16 @@ def resolve(row, previous=None, *, now=None, fetch=fetch_text):
             reason = "상품 유형 불일치"
             candidates.clear()
             break
+        if field == "ETF":
+            if _equity_only:
+                break
+            if row["market"] == "US" and (target := long_equity_target(description)):
+                targets[url] = target
+                continue
+        if field != "ETF" and re.search(r"bitcoin mining", description, re.I) and re.search(
+                r"high.performance comput|AI cloud services", description, re.I):
+            # Mining vs compute revenue cannot be inferred from the order of words.
+            mixed_compute = True
         result = fund_match(description, row["name"]) if field == "ETF" else business_match(field, description)
         reason = "사업 근거 부족"
         if result:
@@ -218,7 +261,23 @@ def resolve(row, previous=None, *, now=None, fetch=fetch_text):
             break
 
     checked = now or datetime.now(timezone.utc)
-    if candidates:
+    if targets:
+        # Both fund mandates must name the same security. Resolve the underlying
+        # independently, with no curated profile and no nested fund traversal.
+        reason = "단일종목 ETF 기초자산 확인 필요"
+        if (len(targets) == 2 and len(set(targets.values())) == 1 and ticker not in targets.values()
+                and not re.search(r"inverse|short|bear\b|covered call|[-−]2x", row["name"], re.I)):
+            symbol = next(iter(targets.values()))
+            equity = resolve(dict(ticker=symbol, name=symbol, market="US"),
+                             now=now, fetch=fetch, _equity_only=True)
+            if equity.get("crossSource"):
+                primary, secondary = targets
+                return dict(equity, identity=identity, industry=f"{symbol} 단일종목 2배 레버리지 ETF",
+                            source=primary, crossSource=secondary,
+                            underlyingSources=[equity["source"], equity["crossSource"]])
+    elif mixed_compute:
+        reason = "채굴·컴퓨팅 부문별 매출 확인 필요"
+    elif candidates:
         first = candidates[0]
         second = candidates[1] if len(candidates) > 1 else None
         # One description may give more detail on a second business line.
@@ -231,6 +290,8 @@ def resolve(row, previous=None, *, now=None, fetch=fetch_text):
             or (bool(first["themes"]) != bool(second["themes"]))
         )
         if not conflict:
+            if second and len(second["themes"]) > len(first["themes"]):
+                first, second = second, first
             return dict(**first, identity=identity, status="verified", checkedAt=checked.isoformat(),
                         crossSource=second["source"] if second else None,
                         retryAt=(checked + timedelta(days=7 if second else 1)).isoformat(),
