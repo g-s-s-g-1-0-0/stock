@@ -368,9 +368,10 @@ def qqq_return_pct(period: int = 20) -> float:
     return _QQQ_RETURN_CACHE[period]
 
 
-def calc_lr(rows: list[dict[str, float]], period: int = 120) -> dict[str, float]:
-    lows = [row["low"] for row in rows[-155:]]
-    y = lows[-period:]
+def calc_lr(rows: list[dict[str, float]], period: int = 120) -> dict[str, float | None]:
+    if len(rows) < period:
+        return {"lrTrendline": None, "lrSlope": None}
+    y = [row["low"] for row in rows[-period:]]
     x_mean = (period - 1) / 2
     y_mean = sum(y) / period
     den = sum((x - x_mean) ** 2 for x in range(period))
@@ -382,6 +383,9 @@ def calc_lr(rows: list[dict[str, float]], period: int = 120) -> dict[str, float]
 
 def calc_technical_row(ticker: str) -> dict[str, Any]:
     rows = fetch_ohlcv(ticker)
+    # Slow EMA (26), signal warm-up (8) and two previous histograms.
+    if len(rows) < 36:
+        raise ValueError(f"{ticker}: insufficient daily candles for MACD history ({len(rows)}/36)")
     closes = [row["close"] for row in rows]
     rsi_values = calc_rsi(closes)
     cci_values = calc_cci(rows, period=14)
@@ -417,13 +421,13 @@ def calc_technical_row(ticker: str) -> dict[str, Any]:
         "ma20": ma20,
         "ma20D1": ma20_d1,
         "ma20Prev5": ma20_prev5,
-        "ma50": sum(closes[-50:]) / 50,
+        "ma50": sum(closes[-50:]) / 50 if len(closes) >= 50 else None,
         "trendSignal": build_trend_signal(rows),
         "tradingDates": [row.get("date") for row in rows],
-        "ma60": sum(closes[-60:]) / 60,
-        "ma120": sum(closes[-120:]) / 120,
-        "ma144": sum(closes[-144:]) / 144,
-        "ma200": sum(closes[-200:]) / 200,
+        "ma60": sum(closes[-60:]) / 60 if len(closes) >= 60 else None,
+        "ma120": sum(closes[-120:]) / 120 if len(closes) >= 120 else None,
+        "ma144": sum(closes[-144:]) / 144 if len(closes) >= 144 else None,
+        "ma200": sum(closes[-200:]) / 200 if len(closes) >= 200 else None,
         "closeD1": prev["close"],
         "lowerTail": min(open_, close) - low,
         "upperTail": high - max(open_, close),

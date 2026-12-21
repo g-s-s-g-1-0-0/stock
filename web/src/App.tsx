@@ -154,6 +154,8 @@ type TradeLog = {
   trendSignalClose?: number
   breakoutLevel?: number
   entrySessionDate?: string
+  s3HighRegimeDate?: string
+  s3HighRegimeDays?: number
   heldTradingSessions?: number
   allocationStatus?: string
   allocationReason?: string
@@ -1121,6 +1123,8 @@ function normalizeTradeLog(value: unknown): TradeLog | null {
     supportStopPrice: typeof candidate.supportStopPrice === 'number' && Number.isFinite(candidate.supportStopPrice) ? candidate.supportStopPrice : undefined,
     trendSignalClose: typeof candidate.trendSignalClose === 'number' && Number.isFinite(candidate.trendSignalClose) ? candidate.trendSignalClose : undefined,
     breakoutLevel: typeof candidate.breakoutLevel === 'number' && Number.isFinite(candidate.breakoutLevel) ? candidate.breakoutLevel : undefined,
+    s3HighRegimeDate: typeof candidate.s3HighRegimeDate === 'string' ? candidate.s3HighRegimeDate : undefined,
+    s3HighRegimeDays: typeof candidate.s3HighRegimeDays === 'number' ? candidate.s3HighRegimeDays : undefined,
     heldTradingSessions: typeof candidate.heldTradingSessions === 'number' && Number.isFinite(candidate.heldTradingSessions) ? candidate.heldTradingSessions : undefined,
     supportLevel: typeof candidate.supportLevel === 'string' ? candidate.supportLevel : undefined,
     trendSignalDate: typeof candidate.trendSignalDate === 'string' ? candidate.trendSignalDate : undefined,
@@ -4465,27 +4469,6 @@ const valueMetricColumns: Array<{ label: string; value: (metric: ValuationMetric
   { label: '실적발표일 (한국 시간 기준)', value: (metric) => refreshEarningsDateLabel(metric.earningsDate), tooltip: metricTooltip('한국 시간 기준 실적 발표일입니다. 실적 전후에는 가격이 크게 움직일 수 있어 주의합니다.', '당일(D-0) 주의(빨강·변동성 큼), D-1~D-3 임박(주황), 그 외 없음.') },
 ]
 
-const technicalMarketSnapshot: string[][] = [
-  ['시장 주요 이벤트', '당분간 없음'],
-  ['장 상태', '횡보장 고점'],
-  ['VIX (변동성지수) 당일·전날', '16.99 / 16.89'],
-  ['미국 10년물 금리', '4.378'],
-  ['미국 30년물 금리', '4.612'],
-  ['달러 인덱스', '98.21'],
-  ['QQQ 주봉 RSI (14)', '64.16'],
-  ['QQQ 일봉 RSI (14, 당일)', '82.79'],
-  ['QQQ 일봉 RSI (14, 전날)', '82.78'],
-  ['QQQ MACD Histogram (D/D-1/D-2)', '+12.34 / +13.21 / +14.02'],
-  ['QQQ 60거래일 최저 이격도', '-5.20%'],
-  ['QQQ 매수 차단 기준', '>+14.00%'],
-  ['나스닥 (QQQ, 당일)', '674.18'],
-  ['나스닥 (QQQ, 20일 이동평균선)', '638.20'],
-  ['나스닥 (QQQ, 60일 이동평균선)', '611.53'],
-  ['나스닥 (QQQ, 144일 이동평균선)', '614.24'],
-  ['나스닥 (QQQ, 200일 이동평균선)', '604.08'],
-  ['나스닥 (QQQ, 200일선 이격도)', '+11.60%'],
-]
-
 const technicalSummaryTooltips: Record<string, string> = {
   '시장 주요 이벤트': metricTooltip('금리, 물가, 고용처럼 시장 전체 변동성을 키울 수 있는 일정입니다.', '긍정: 예정 없음 · 일반: 일정은 있으나 당일 아님 · 부정: 당일 이벤트.'),
   '장 상태': 'QQQ 현재가의 200일선 이격도와 최근 60거래일 이력으로 구분합니다.\n\n회복장: 최근 60거래일 최저 이격도 ≤ -5%, 현재 이격도 ≥ 0%\n하락장: 현재 이격도 < -3%\n정상장: -3% 이상 ~ +9% 이하 (회복장 제외)\n횡보장 고점: 현재 이격도 > +9% (회복장 제외)\n\n신규·추가 매수 차단선은 회복장 +14% 초과, 그 외 국면 +9% 초과입니다.',
@@ -4520,7 +4503,7 @@ function isMeaningfulMarketSnapshot(snapshot: string[][]) {
 }
 
 function mergeMarketSnapshot(snapshot: string[][]): string[][] {
-  if (!isMeaningfulMarketSnapshot(snapshot)) return technicalMarketSnapshot
+  if (!isMeaningfulMarketSnapshot(snapshot)) return []
 
   const incomingValues = new Map<string, string>(
     snapshot.map(([label, value]) => [label, label === '시장 주요 이벤트' && value === '캐시 기준' ? '당분간 없음' : value]),
@@ -4528,9 +4511,8 @@ function mergeMarketSnapshot(snapshot: string[][]): string[][] {
   const normalizedRows = snapshot
     .filter(([label]) => label !== '기술분석 갱신 주기')
     .map(([label, value]) => [label, incomingValues.get(label) ?? value])
-  const eventRow = normalizedRows.find(([label]) => label === '시장 주요 이벤트') ?? technicalMarketSnapshot[0]
+  const eventRow = normalizedRows.find(([label]) => label === '시장 주요 이벤트') ?? ['시장 주요 이벤트', '확인 불가']
   const regimeRow = normalizedRows.find(([label]) => label === '장 상태')
-    ?? technicalMarketSnapshot.find(([label]) => label === '장 상태')
     ?? ['장 상태', '판단 불가']
   const restRows = normalizedRows.filter(([label]) => label !== '시장 주요 이벤트' && label !== '장 상태')
   const vixRows = restRows.filter(([label]) => label.startsWith('VIX'))
@@ -5097,15 +5079,15 @@ function TechnicalAnalysisPage({
   const blankRowCount = Math.max(MAX_WATCHLIST_ITEMS - visibleStocks.length, 0)
   const isEmpty = stocks.length === 0
   const sheetWheelRef = useEdgeScrollWheelRef()
-  const regimeMarketLabel = marketSnapshot.find(([label]) => label === '장 상태')?.[1] ?? '횡보장 고점'
-  const vixSnapshot = marketSnapshot.find(([label]) => label === 'VIX (변동성지수) 당일·전날')?.[1] ?? '16.99 / 16.89'
+  const regimeMarketLabel = marketSnapshot.find(([label]) => label === '장 상태')?.[1] ?? '-'
+  const vixSnapshot = marketSnapshot.find(([label]) => label === 'VIX (변동성지수) 당일·전날')?.[1] ?? '-'
   const fearGreedSnapshot = marketSnapshot.find(([label]) => label === 'CNN 공포·탐욕지수 당일·전날')?.[1]
-  const tnxSnapshot = marketSnapshot.find(([label]) => label === '미국 10년물 금리')?.[1] ?? '4.378'
-  const dollarSnapshot = marketSnapshot.find(([label]) => label === '달러 인덱스')?.[1] ?? '98.21'
-  const qqqDailyRsi = marketSnapshot.find(([label]) => label === 'QQQ 일봉 RSI (14, 당일)')?.[1] ?? '82.79'
-  const qqqDailyRsiPrev = marketSnapshot.find(([label]) => label === 'QQQ 일봉 RSI (14, 전날)')?.[1] ?? '82.78'
-  const qqqPrice = marketSnapshot.find(([label]) => label === '나스닥 (QQQ, 당일)')?.[1] ?? '674.18'
-  const qqqMa200 = marketSnapshot.find(([label]) => label === '나스닥 (QQQ, 200일 이동평균선)')?.[1] ?? '604.08'
+  const tnxSnapshot = marketSnapshot.find(([label]) => label === '미국 10년물 금리')?.[1] ?? '-'
+  const dollarSnapshot = marketSnapshot.find(([label]) => label === '달러 인덱스')?.[1] ?? '-'
+  const qqqDailyRsi = marketSnapshot.find(([label]) => label === 'QQQ 일봉 RSI (14, 당일)')?.[1] ?? '-'
+  const qqqDailyRsiPrev = marketSnapshot.find(([label]) => label === 'QQQ 일봉 RSI (14, 전날)')?.[1] ?? '-'
+  const qqqPrice = marketSnapshot.find(([label]) => label === '나스닥 (QQQ, 당일)')?.[1] ?? '-'
+  const qqqMa200 = marketSnapshot.find(([label]) => label === '나스닥 (QQQ, 200일 이동평균선)')?.[1] ?? '-'
   const qqqPriceValue = parsePriceValue(qqqPrice)
   const qqqMa200Value = parsePriceValue(qqqMa200)
   const qqqMa200Distance = qqqPriceValue !== null && qqqMa200Value !== null && qqqMa200Value > 0
@@ -5121,7 +5103,7 @@ function TechnicalAnalysisPage({
         <div>
           <h2>기술 분석</h2>
           <p>Home 관심 종목 기준으로 RSI, CCI, MACD, DMI, 캔들, 거래량, 볼린저밴드, 이동평균 데이터 등의 기술 지표들을 활용해 매매 타이밍을 판단합니다.</p>
-          <p className="page-update-note">각 지표는 2시간마다 업데이트되며, 삼성증권 앱과 동일한 계산 방식을 적용하기 때문에 다른 증권사 사용 시 본인이 바라보는 지표와 일부 다를 수 있습니다.</p>
+          <p className="page-update-note">지표와 매매 신호는 2시간마다 갱신합니다. 장중에는 진행 중인 일봉을 사용합니다. 현재가는 별도로 갱신되므로 신호 계산 당시 가격과 다를 수 있습니다.</p>
         </div>
         <span className="section-heading-meta">총 {visibleStocks.length}개 <b>|</b> {updateLabel}</span>
       </div>
@@ -5238,7 +5220,10 @@ function TechnicalAnalysisPage({
                     <AnalysisStockName stock={stock} onTooltipClose={onTooltipClose} onTooltipOpen={onTooltipOpen} />
                   </td>
                   <td className="ticker-cell">{stock.ticker}</td>
-                  <td><span className={`status-badge ${statusClass(displayedOpinion)}`}>{displayedOpinion}</span></td>
+                  <td>
+                    <span className={`status-badge ${statusClass(displayedOpinion)}`}>{displayedOpinion}</span>
+                    {apiRow?.dataStatus === 'stale' && <small style={{ display: 'block' }}>갱신 실패 · 이전 신호</small>}
+                  </td>
                   <td className="trend-chart-cell">
                     <TrendChartPreview
                       stock={stock}
@@ -5281,7 +5266,7 @@ function TechnicalAnalysisPage({
                             onTooltipOpen={onTooltipOpen}
                             strategy={strategy}
                           />
-                        )) : displayValue}
+                        )) : apiKey === '현재가' && displayValue !== '-' ? <CurrentQuote stock={stock} /> : displayValue}
                       </td>
                     )
                   })}
@@ -7464,9 +7449,7 @@ function App() {
     if (data.technical?.rows) {
       setApiTechnicalRows(withCanonicalTickerKeys(data.technical.rows))
     }
-    if (data.technical?.marketSnapshot && isMeaningfulMarketSnapshot(data.technical.marketSnapshot)) {
-      setApiMarketSnapshot(mergeMarketSnapshot(data.technical.marketSnapshot))
-    }
+    setApiMarketSnapshot(mergeMarketSnapshot(data.technical?.marketSnapshot ?? []))
     if (data.marketEvents?.groups && data.marketEvents.groups.length > 0) {
       setApiMarketEventGroups(data.marketEvents.groups)
     }
@@ -7834,7 +7817,7 @@ function App() {
         currentPrice: technicalValue(technical, ['현재가']) || displayCurrentPriceText(stock),
         rsi: technicalValue(technical, ['RSI']),
         pctB: technicalValue(technical, ['%B']),
-        ma200: technicalValue(technical, ['MA200', '200일선']),
+        ma200: technicalValue(technical, ['200일 이동평균선', 'MA200', '200일선']),
         updatedAt: stock.updatedAt || '-',
       }
     })

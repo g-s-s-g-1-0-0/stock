@@ -1622,3 +1622,51 @@ def test_supabase_auth_error_is_not_retried(supabase_open):
     with pytest.raises(logs.HTTPError):
         logs.supabase_request("/rest/v1/profiles")
     assert supabase_open.call_count == 1
+
+
+def test_recovery_confirmation_uses_consecutive_qqq_sessions_across_refreshes(monkeypatch, tmp_path):
+    from calculator import pipeline
+
+    monkeypatch.setattr(pipeline, "CACHE_DIR", tmp_path)
+    season = {"open": True, "sawRecovery": True, "nonRecoveryStreak": 1}
+    friday = dict(dailyPriceDate="2026-12-18", previousDailyPriceDate="2026-12-17",
+                  isRecoveryMarket=False, premiumPercent=-1)
+    assert not logs.confirm_recovery_end(season, friday)
+    pipeline.save_strategy_season_state(season)
+    season = pipeline.load_strategy_season_state()
+    assert not logs.confirm_recovery_end(season, {})
+    assert not logs.confirm_recovery_end(season, friday)
+    assert season["nonRecoveryStreak"] == 1
+    monday = dict(friday, dailyPriceDate="2026-12-21", previousDailyPriceDate="2026-12-18")
+    assert logs.confirm_recovery_end(season, monday)
+    assert season["nonRecoveryStreak"] == 2
+    assert not logs.confirm_recovery_end(season, dict(monday, isRecoveryMarket=True))
+    assert season["nonRecoveryStreak"] == 0
+
+
+def test_missing_qqq_session_breaks_both_confirmation_streaks():
+    season = {"open": True, "sawRecovery": True, "nonRecoveryStreak": 1, "nonRecoverySession": "2026-12-17"}
+    monday = dict(dailyPriceDate="2026-12-21", previousDailyPriceDate="2026-12-18",
+                  isRecoveryMarket=False, premiumPercent=-1)
+    assert not logs.confirm_recovery_end(season, monday)
+    trade = {}
+    assert not logs.confirm_strategy_3_market_exit(trade, 11, 3, "2026-12-17", "2026-12-16")
+    assert not logs.confirm_strategy_3_market_exit(trade, 11, 4, "2026-12-21", "2026-12-18")
+    assert not logs.confirm_strategy_3_market_exit(trade, 11, 4, "2026-12-21", "2026-12-18")
+    assert logs.confirm_strategy_3_market_exit(trade, 11, 5, "2026-12-22", "2026-12-21")
+
+
+def test_final_decision_matches_the_published_opinion():
+    row = {"opinion": "매도", "entryStrategy": "-", "decisionLog": "XYZ 최종 판단: 매수\n진입 전략: 7\n조건 기록"}
+    assert logs.sync_decision_logs({"XYZ": row})
+    assert row["decisionLog"] == "XYZ 최종 판단: 매도\n진입 전략: -\n조건 기록"
+    assert not logs.sync_decision_logs({"XYZ": row})
+
+
+def test_snapshot_after_trade_overrides(monkeypatch):
+    calls = []
+    monkeypatch.setattr(sys, "argv", ["record_web_api_logs.py", "--trade-logs-only", "technical"])
+    monkeypatch.setattr(logs, "update_trade_logs_for_tasks", lambda tasks: calls.append("trades") or True)
+    monkeypatch.setattr(logs, "record_daily_signal_snapshots", lambda: calls.append("snapshot"))
+    logs.main()
+    assert calls == ["trades", "snapshot"]

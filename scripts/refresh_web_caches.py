@@ -19,7 +19,6 @@ from calculator import build_stock_universe
 from calculator.industry_review import preserve_reviewed_industries, review_universe_industries
 from calculator.pipeline import build_stock_search_cache, read_search_universe, run, write_cache
 from calculator.ticker_aliases import canonical_ticker
-from scripts.record_signal_snapshots import record_daily_signal_snapshots
 
 VALID_TASKS = {"stock-universe", "valuation", "technical", "stocks", "market-trends", "market-events"}
 TRADE_LOG_PATHS = [
@@ -348,7 +347,6 @@ def main() -> None:
         run("valuation", universe=universe)
     if "technical" in tasks:
         run("technical", universe=universe)
-        record_daily_signal_snapshots()
     if "stocks" in tasks:
         run("stocks", universe=universe)
     if "market-trends" in tasks:

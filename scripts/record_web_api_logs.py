@@ -38,6 +38,7 @@ from calculator.rules import (
     strategy_display_name,
 )
 
+from scripts.record_signal_snapshots import record_daily_signal_snapshots
 
 API_DIR = ROOT_DIR / "web" / "public" / "api"
 PREVIOUS_STOCKS_PATH = Path(
@@ -506,13 +507,20 @@ def strategy_3_support_stop(row: dict[str, Any], entry_price: float) -> tuple[st
     return name, round(support - buffer, 2)
 
 
-def confirm_strategy_3_market_exit(trade: dict[str, Any], qqq_premium: float | None, held_days: int, today: str) -> bool:
+def confirm_strategy_3_market_exit(
+    trade: dict[str, Any], qqq_premium: float | None, held_days: int, today: str,
+    previous_session: str | None = None,
+) -> bool:
+    if not today:
+        return False
     if held_days < 3 or qqq_premium is None or qqq_premium < 10.5:
         if qqq_premium is not None and qqq_premium < 10.5:
             trade.pop("s3HighRegimeDays", None)
             trade.pop("s3HighRegimeDate", None)
         return False
     if trade.get("s3HighRegimeDate") != today:
+        if previous_session and trade.get("s3HighRegimeDate") != previous_session:
+            trade["s3HighRegimeDays"] = 0
         trade["s3HighRegimeDate"] = today
         trade["s3HighRegimeDays"] = int(trade.get("s3HighRegimeDays") or 0) + 1
     return int(trade.get("s3HighRegimeDays") or 0) >= 2
@@ -1371,6 +1379,44 @@ def repair_unqualified_buy_opinions(stocks, technical, trades, today_date) -> bo
     return changed
 
 
+def confirm_recovery_end(season: dict[str, Any], market: dict[str, Any]) -> bool:
+    """Count consecutive QQQ trading dates, not refreshes or Korean calendar dates."""
+    session = parse_trade_date(market.get("dailyPriceDate"))
+    if not session or market.get("premiumPercent") is None or "isRecoveryMarket" not in market:
+        return False
+    last = parse_trade_date(season.get("nonRecoverySession"))
+    if last and session < last:
+        return False
+    if market["isRecoveryMarket"] or not season.get("sawRecovery"):
+        if market["isRecoveryMarket"] and season.get("open"):
+            season["sawRecovery"] = True
+        season.update(nonRecoveryStreak=0, nonRecoverySession=None)
+        return False
+    if session != last:
+        previous = parse_trade_date(market.get("previousDailyPriceDate"))
+        streak = int(season.get("nonRecoveryStreak") or 0) if last and last == previous else 0
+        season.update(nonRecoverySession=session.isoformat(), nonRecoveryStreak=streak + 1)
+    return bool(season.get("open")) and season["nonRecoveryStreak"] >= STRATEGY_RULES["RECOVERY_EXIT_CONFIRM_DAYS"]
+
+
+def sync_decision_logs(technical: dict[str, Any]) -> bool:
+    """Keep the displayed verdict consistent after holding and market-hour overrides."""
+    changed = False
+    for ticker, row in technical.items():
+        if not isinstance(row, dict) or not row.get("decisionLog"):
+            continue
+        lines = row["decisionLog"].splitlines()
+        if len(lines) < 2 or not lines[0].startswith(f"{ticker} 최종 판단:"):
+            continue
+        lines[0] = f"{ticker} 최종 판단: {row['opinion']}"
+        lines[1] = f"진입 전략: {row.get('entryStrategy') or '-'}"
+        updated = "\n".join(lines)
+        if updated != row["decisionLog"]:
+            row["decisionLog"] = updated
+            changed = True
+    return changed
+
+
 def update_trade_logs(
     stocks: list[dict[str, Any]],
     previous_stocks: dict[str, dict[str, Any]],
@@ -1393,24 +1439,10 @@ def update_trade_logs(
     today = kst_trade_date()
     today_date = parse_trade_date(today) or datetime.now(timezone.utc).astimezone(KST).date()
     nasdaq_peak_alert = bool((qqq_market_state or {}).get("peakTriggered"))
-    is_recovery_market = bool((qqq_market_state or {}).get("isRecoveryMarket"))
     regime_label = str((qqq_market_state or {}).get("regimeLabel") or "") or None
     market_premium = parse_price((qqq_market_state or {}).get("premiumPercent"))
     season = load_strategy_season_state()
-    confirm_days = int(STRATEGY_RULES.get("RECOVERY_EXIT_CONFIRM_DAYS", 2))
-    if is_recovery_market:
-        if season.get("open"):
-            season["sawRecovery"] = True
-        season["nonRecoveryStreak"] = 0
-    elif season.get("sawRecovery"):
-        season["nonRecoveryStreak"] = int(season.get("nonRecoveryStreak") or 0) + 1
-    else:
-        season["nonRecoveryStreak"] = 0
-    recovery_ended = (
-        bool(season.get("open"))
-        and bool(season.get("sawRecovery"))
-        and int(season.get("nonRecoveryStreak") or 0) >= confirm_days
-    )
+    recovery_ended = confirm_recovery_end(season, qqq_market_state or {})
     seed_after_reset = runtime_reset_requested()
     now = datetime.now(timezone.utc)
     signal_state_changed = False
@@ -1483,6 +1515,7 @@ def update_trade_logs(
     signal_state_changed = sync_account_allocation_guidance(stocks, technical, result["trades"]) or signal_state_changed
     signal_state_changed = repair_unqualified_buy_opinions(stocks, technical, result['trades'], today_date) or signal_state_changed
 
+    signal_state_changed = sync_decision_logs(technical) or signal_state_changed
     refreshed_at = publish_iso()
     payload = {
         "meta": {
@@ -1556,6 +1589,9 @@ def run_trade_engine(
     entry_tickers = {ticker for values in entry_tickers_by_type.values() for ticker in values}
     signal_tickers = signal_tickers or set()
     deferred_tickers = set(deferred_tickers)
+    # A failed candle refresh preserves the last display, never a new trade.
+    deferred_tickers.update(k for k, row in technical.items()
+                            if isinstance(row, dict) and row.get("dataStatus") == "stale")
     appended = 0
     closed = 0
     corrected_closed_statuses = 0
@@ -1612,7 +1648,7 @@ def run_trade_engine(
         if is_strategy_free_trade(trade):
             continue
         market = normalize_market(stock.get("market") or trade.get("market"), ticker)
-        if should_defer_market_signal(market, now):
+        if ticker in deferred_tickers or should_defer_market_signal(market, now):
             deferred_tickers.add(ticker)
             continue
         sell_price = stock.get("currentPrice") or trade.get("currentPrice") or "-"
@@ -1627,6 +1663,8 @@ def run_trade_engine(
         entry_codes = set(entry_signal_codes(row)) if isinstance(row, dict) else set()
         exit_price = sell_price
         held_trading_days = trading_days_since(trade.get("buyDate"), today_date)
+        if strategy == "3" and row.get("tradingDates"):
+            held_trading_days = trend_held_sessions(trade, row)
         if strategy == "4" and live_ind is not None and live_ind.current_price <= live_ind.entry_price * (1 - STRATEGY_RULES["CIRCUIT_PCT_4"]):
             exit_result = evaluate_exit_condition(live_ind, strategy_type=strategy)
         elif strategy in {"5", "6"}:
@@ -1648,7 +1686,11 @@ def run_trade_engine(
               and support_close[1] <= parse_price(trade.get("supportStopPrice"))):
             exit_result = {"shouldExit": True, "reason": f"진입 지지선 이탈 청산 ({trade.get('supportLevel') or '지지선'} {float(trade['supportStopPrice']):.2f}; {support_close[0]} 종가 확인)"}
             trade["supportExitConfirmation"] = {"session": support_close[0], "close": support_close[1]}
-        elif strategy == "3" and confirm_strategy_3_market_exit(trade, market_premium, held_trading_days, today):
+        elif strategy == "3" and confirm_strategy_3_market_exit(
+            trade, market_premium, held_trading_days,
+            (qqq_market_state or {}).get("dailyPriceDate", ""),
+            (qqq_market_state or {}).get("previousDailyPriceDate"),
+        ):
             exit_result = {
                 "shouldExit": True,
                 "reason": f"횡보장 고점 확인 청산 (QQQ 이격도 {market_premium:+.2f}%, 수익률 {return_pct(trade.get('buyPrice'), sell_price):+.2f}%; 고정 익절 아님)",
@@ -1932,6 +1974,7 @@ def run_trade_engine(
                 if allocation_decision is not None:
                     new_trade.update(allocation_decision)
                 if code == "3":
+                    new_trade["entrySessionDate"] = row.get("dailyPriceDate")
                     support_stop = strategy_3_support_stop(row, current_price or 0)
                     if support_stop is not None:
                         new_trade["supportLevel"] = support_stop[0]
@@ -2435,7 +2478,9 @@ def main() -> None:
     trade_logs_only, skip_trade_log_update, task_args = parse_runtime_args(sys.argv[1:])
     enabled_tasks = parse_log_tasks(task_args)
     if trade_logs_only:
-        update_trade_logs_for_tasks(enabled_tasks)
+        # Record the final public opinion, including market hours and trade overrides.
+        if update_trade_logs_for_tasks(enabled_tasks):
+            record_daily_signal_snapshots()
         return
 
     if not supabase_url() or not service_key():
