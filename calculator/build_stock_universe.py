@@ -4,12 +4,16 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
+import os
 import re
 import urllib.request
-from datetime import datetime, timezone
-from io import StringIO
+import zipfile
+import zlib
+from datetime import datetime, timedelta, timezone
 from html import unescape
+from io import BytesIO, StringIO
 from pathlib import Path
 from typing import Any
 
@@ -158,43 +162,87 @@ def load_us_stocks() -> list[dict[str, str]]:
     return sorted(rows.values(), key=lambda item: item["ticker"])
 
 
-def load_kr_equities() -> list[dict[str, str]]:
-    try:
-        listings = load_kr_stocks_from_kind()
-    except OSError as error:
-        failure = str(error)
-    else:
-        if listings:
-            return refresh_kr_display_names(listings)
-        failure = "empty KIND response"
+# KIS stock master fixed-width byte offsets (CP949). KONEX has no preferred flag.
+KIS_MARKETS = {"kospi": ("유가", 219, 102), "kosdaq": ("코스닥", 214, 97), "konex": ("코넥스", None, None)}
 
-    if OUTPUT_PATH.exists():
-        previous = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
-        cached = [
-            row for row in previous.get("rows", [])
-            if isinstance(row, dict) and row.get("market") == "KR"
-            and row.get("ticker") and row.get("name")
-            and not row.get("etfFlag") and row.get("instrumentType") not in ("ETF", "ETN")
-        ]
-        if cached:
-            print(f"::warning::KIND unavailable ({failure}). Retaining {len(cached)} cached KR equities.")
-            return cached
 
-    try:
-        from pykrx import stock
-    except ImportError as exc:
-        raise RuntimeError(f"KIND unavailable ({failure}), no cached KR equities or pykrx") from exc
+def load_kr_stocks_from_kis() -> list[dict[str, str]]:
+    rows = []
+    for market, (exchange, preferred, price) in KIS_MARKETS.items():
+        filename = f"{market}_code.mst"
+        data = fetch_bytes(f"https://new.real.download.dws.co.kr/common/master/{filename}.zip")
+        with zipfile.ZipFile(BytesIO(data)) as archive:
+            info = archive.getinfo(filename)
+            kst = timezone(timedelta(hours=9))
+            age = datetime.now(kst) - datetime(*info.date_time, tzinfo=kst)
+            if age > timedelta(days=7) or age < -timedelta(days=1):
+                raise ValueError(f"Unexpected {market} master date {info.date_time}")
+            lines = archive.read(info).splitlines()
+        for line in lines:
+            if len(line) <= (preferred or 63):
+                raise ValueError(f"Truncated {market} master row")
+            group = line[61:63]
+            if group not in (b"ST", b"FS", b"DR", b"RT", b"IF", b"MF"):
+                continue
+            if group == b"ST" and preferred and line[preferred:preferred + 1] != b"0":
+                continue
+            # KIS can retain suspended merger remnants with no reference price.
+            if price and line[price:price + 9] == b"000000000" and line[price + 19:price + 20] == b"Y":
+                continue
+            rows.append({"ticker": line[:9].decode("ascii").strip(),
+                         "name": line[21:61].decode("cp949").strip(),
+                         "market": "KR", "exchange": exchange})
+    return rows
 
-    rows: dict[str, dict[str, str]] = {}
-    today = datetime.now().strftime("%Y%m%d")
-    for market in ("KOSPI", "KOSDAQ", "KONEX"):
-        for ticker in stock.get_market_ticker_list(today, market=market):
-            name = stock.get_market_ticker_name(ticker)
-            if name:
-                rows[ticker] = {"ticker": ticker, "name": name, "market": "KR"}
-    if not rows:
-        raise RuntimeError("No KR equities available from KIND, cache or pykrx")
-    return sorted(rows.values(), key=lambda item: item["ticker"])
+
+def validate_kr_equities(rows: list[dict[str, str]]) -> None:
+    # Reject HTML error pages, missing markets and truncated downloads.
+    counts = {"유가": 0, "코스닥": 0, "코넥스": 0}
+    seen = set()
+    for row in rows:
+        code = row["ticker"]
+        if not re.fullmatch(r"[0-9][0-9A-Z]{5}", code) or not row["name"] or code in seen:
+            raise ValueError(f"Invalid or duplicate KR code {code!r}")
+        seen.add(code)
+        counts[row["exchange"]] += 1
+    if counts["유가"] < 700 or counts["코스닥"] < 1500 or counts["코넥스"] < 70:
+        raise ValueError(f"Incomplete KR listings {counts}")
+
+
+def load_kr_equities(status: dict[str, Any]) -> list[dict[str, str]]:
+    previous = json.loads(OUTPUT_PATH.read_text(encoding="utf-8")) if OUTPUT_PATH.exists() else {}
+    cached = {
+        row["ticker"]: row for row in previous.get("rows", [])
+        if isinstance(row, dict) and row.get("market") == "KR"
+        and row.get("ticker") and row.get("name")
+        and not row.get("etfFlag") and row.get("instrumentType") not in ("ETF", "ETN")
+    }
+    meta = previous.get("meta", {})
+    for source, loader in (("KIND", load_kr_stocks_from_kind), ("KIS", load_kr_stocks_from_kis)):
+        try:
+            rows = loader()
+            validate_kr_equities(rows)
+            if len(cached.keys() - {r["ticker"] for r in rows}) > len(cached) * 0.05:
+                raise ValueError("Over 5% of previous KR listings missing")
+        except (OSError, ValueError, KeyError, zipfile.BadZipFile, zlib.error, EOFError) as error:
+            print(f"::warning::{source} KR listings unavailable: {error}")
+            continue
+        if source == "KIS":
+            for row in rows:
+                old = cached.get(row["ticker"], {})
+                for field in ("rawIndustry", "products"):
+                    if field in old:
+                        row[field] = old[field]
+        status.update(source=source, lastSuccessAt=now_iso(), count=len(rows))
+        print(f"KR equities: {status}")
+        return refresh_kr_display_names(rows) if source == "KIND" else rows
+
+    if not cached:
+        raise RuntimeError("KR_EQUITIES_STALE: no cached KR equities and both sources failed")
+    last = meta.get("krEquities", {}).get("lastSuccessAt", meta.get("updatedAt"))
+    status.update(source="cache", lastSuccessAt=last, count=len(cached))
+    print(f"::error::KR_EQUITIES_STALE: KIND and KIS failed. Last successful collection: {last}")
+    return list(cached.values())
 
 
 def parse_kr_exchange_products(payload: dict[str, Any], kind: str) -> list[dict[str, Any]]:
@@ -247,8 +295,8 @@ def load_kr_exchange_products() -> list[dict[str, Any]]:
     return rows
 
 
-def load_kr_stocks() -> list[dict[str, Any]]:
-    rows = {row["ticker"]: row for row in load_kr_equities()}
+def load_kr_stocks(status: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = {row["ticker"]: row for row in load_kr_equities(status)}
     rows.update({row["ticker"]: row for row in load_kr_exchange_products()})
     return sorted(rows.values(), key=lambda row: row["ticker"])
 
@@ -415,12 +463,27 @@ def enrich_industries(payload: dict[str, Any], tickers: list[str]) -> tuple[dict
     }, changed
 
 
+def listing_digest(rows: list[dict[str, Any]]) -> str:
+    codes = sorted((r["market"], r["ticker"], r.get("instrumentType", "")) for r in rows)
+    return hashlib.sha256(json.dumps(codes).encode()).hexdigest()
+
+
 def build() -> dict[str, Any]:
     updated_at = now_iso()
-    rows = [stock_shell(row, updated_at) for row in [*load_kr_stocks(), *load_us_stocks()]]
+    status = {}
+    kr = load_kr_stocks(status)
+    rows = [stock_shell(row, updated_at) for row in [*kr, *load_us_stocks()]]
+    expected = os.environ.get("EXPECTED_LISTING_DIGEST")
+    if expected and (status["source"] == "cache" or listing_digest(rows) != expected):
+        raise RuntimeError("KR_EQUITIES_STALE: listings differ from the verified snapshot")
+    if status["source"] == "cache":
+        for row in rows:
+            if row["market"] == "KR" and not row.get("etfFlag"):
+                row["updatedAt"] = status["lastSuccessAt"]
     return {
         "meta": {
             "kind": "search-universe",
+            "krEquities": status,
             "updatedAt": updated_at,
             "markets": ["KR", "US"],
             "count": len(rows),

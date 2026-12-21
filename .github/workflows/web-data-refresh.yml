@@ -34,6 +34,10 @@ on:
         description: "UTC ISO time to wait until before notifications, commit, and deploy"
         required: false
         default: ""
+      expected_listing_digest:
+        description: "Optional verified listing digest. Reject a different set of securities."
+        required: false
+        type: string
       refresh_tickers:
         description: "Comma-separated tickers to force into this refresh"
         required: false
@@ -215,12 +219,35 @@ jobs:
         run: python scripts/reconcile_portfolio_state.py
 
       - name: Refresh web caches
+        env:
+          EXPECTED_LISTING_DIGEST: ${{ inputs.expected_listing_digest }}
         if: ${{ env.SKIP_REFRESH != 'true' && !contains(env.REFRESH_TASKS, 'portfolio') }}
         run: |
           if [[ " $REFRESH_TASKS " == *" valuation "* ]]; then
             python -m unittest tests.test_fair_price tests.test_pipeline_valuation_cache
           fi
           python scripts/refresh_web_caches.py $REFRESH_TASKS
+
+      - name: Check Korean equity refresh
+        id: kr-equities
+        if: ${{ (env.SKIP_REFRESH != 'true' && contains(env.REFRESH_TASKS, 'stock-universe')) || github.event.schedule == '0 15 * * *' }}
+        continue-on-error: true
+        run: |
+          python - <<'PYTHON'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          with open("data/search_universe.json") as f:
+              meta = json.load(f)["meta"]
+          status = meta.get("krEquities", {"source": "legacy", "count": "미확인", "lastSuccessAt": meta.get("updatedAt")})
+          last = status["lastSuccessAt"]
+          overdue = not last or datetime.now(timezone.utc) - datetime.fromisoformat(last) > timedelta(days=8)
+          message = f"국내 상장사 {status['count']}개 · {status['source']} · 마지막 수집 성공 {status['lastSuccessAt']}"
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(message, file=summary)
+          if overdue or ("stock-universe" in os.environ["REFRESH_TASKS"] and status["source"] == "cache"):
+              print(f"::error::KR_EQUITIES_STALE {message}")
+              raise SystemExit(1)
+          PYTHON
 
       - name: Update trade logs
         if: ${{ env.SKIP_REFRESH != 'true' && contains(env.REFRESH_TASKS, 'technical') }}
@@ -309,7 +336,7 @@ jobs:
         run: python scripts/web_refresh_notifications.py weekly-trend
 
       - name: Send stock universe update email
-        if: ${{ env.SKIP_REFRESH != 'true' && env.SEND_NOTIFICATIONS == 'true' && contains(env.REFRESH_TASKS, 'stock-universe') }}
+        if: ${{ env.SKIP_REFRESH != 'true' && env.SEND_NOTIFICATIONS == 'true' && contains(env.REFRESH_TASKS, 'stock-universe') && steps.kr-equities.outcome == 'success' }}
         run: python scripts/web_refresh_notifications.py stock-universe-report --previous "$RUNNER_TEMP/search-universe.before-refresh.json"
 
       - name: Notify admins for market event review
@@ -359,7 +386,10 @@ jobs:
           python scripts/verify_web_auth_config.py
 
       - name: Fail refresh when health checks fail
-        if: ${{ steps.market-trend-health.outcome == 'failure' || steps.verify-auth-config.outcome == 'failure' }}
+        if: ${{ steps.kr-equities.outcome == 'failure' || steps.market-trend-health.outcome == 'failure' || steps.verify-auth-config.outcome == 'failure' }}
         run: |
-          echo "::error::Refresh health check failed. See the market trend or production auth step above."
+          if [[ "${{ steps.kr-equities.outcome }}" == "failure" ]]; then
+            echo "::error::KR_EQUITIES_STALE 국내 상장사 목록 갱신 실패"
+          fi
+          echo "::error::Refresh health check failed. See the equity, market trend or production auth check above."
           exit 1

@@ -32,8 +32,8 @@ def test_product_fetch_handles_korean_encoding_and_merges_equities(monkeypatch):
         code='530107' if kind=='etn' else '418660'
         return json.dumps(listing(kind,{'itemcode':code,'itemname':'한국 '+kind}),ensure_ascii=False).encode('euc-kr')
     monkeypatch.setattr(universe,'fetch_bytes',fetch)
-    monkeypatch.setattr(universe,'load_kr_equities',lambda:[{'ticker':'005930','name':'삼성전자','market':'KR'}])
-    assert {r['ticker'] for r in universe.load_kr_stocks()}=={'005930','418660','530107'}
+    monkeypatch.setattr(universe,'load_kr_equities',lambda status:[{'ticker':'005930','name':'삼성전자','market':'KR'}])
+    assert {r['ticker'] for r in universe.load_kr_stocks({})}=={'005930','418660','530107'}
 
 
 def test_source_outage_preserves_previously_published_products(monkeypatch,tmp_path):
@@ -84,7 +84,9 @@ def test_kind_outage_keeps_only_equities_and_refreshes_products(monkeypatch, tmp
         return json.dumps(listing(kind, {"itemcode": code, "itemname": kind})).encode()
 
     monkeypatch.setattr(universe, "fetch_bytes", fetch)
-    rows = universe.load_kr_stocks()
+    status = {}
+    rows = universe.load_kr_stocks(status)
+    assert status["source"] == "cache"
     assert rows[0] == equity
     assert [row["ticker"] for row in rows] == ["005930", "360750", "530108"]
 
@@ -92,5 +94,74 @@ def test_kind_outage_keeps_only_equities_and_refreshes_products(monkeypatch, tmp
 def test_kind_outage_without_equities_cannot_publish_partial_universe(monkeypatch, tmp_path):
     monkeypatch.setattr(universe, "OUTPUT_PATH", tmp_path / "missing.json")
     monkeypatch.setattr(universe, "fetch_bytes", mock.Mock(side_effect=TimeoutError()))
-    with mock.patch.dict("sys.modules", {"pykrx": None}), pytest.raises(RuntimeError, match="no cached KR equities"):
-        universe.load_kr_equities()
+    with pytest.raises(RuntimeError, match="no cached KR equities"):
+        universe.load_kr_equities({})
+
+
+def test_kind_403_uses_three_kis_markets_without_preferred_or_funds(monkeypatch, tmp_path):
+    from io import BytesIO
+    from urllib.error import HTTPError
+    from zipfile import ZipFile
+
+    path = tmp_path / "universe.json"
+    path.write_text(json.dumps({"rows": [
+        {"ticker": "000000", "market": "KR", "name": "old", "products": "반도체"}
+    ]}))
+    monkeypatch.setattr(universe, "OUTPUT_PATH", path)
+
+    def fetch(url):
+        if url == universe.KRX_KIND_URL:
+            raise HTTPError(url, 403, "Forbidden", {}, None)
+        filename = url.split("/")[-1][:-4]
+        market = filename.split("_")[0]
+        start, count, offset = {"kospi": (0, 800, 219), "kosdaq": (1000, 1800, 214),
+                                "konex": (3000, 100, None)}[market]
+
+        def record(code, group=b"ST", preferred=b"0"):
+            line = bytearray(f"{code:06d}".encode().ljust(21) + "한글".encode("cp949").ljust(40) + group)
+            line.extend(b" " * 180)
+            if offset:
+                line[offset] = preferred[0]
+            return line
+
+        lines = [record(i) for i in range(start, start + count)]
+        lines.append(record(4000, b"EF"))
+        if offset:
+            lines.append(record(4001, preferred=b"1"))
+            suspended = record(4002)
+            price = 102 if market == "kospi" else 97
+            suspended[price:price + 9] = b"000000000"
+            suspended[price + 19] = ord("Y")
+            lines.append(suspended)
+        stream = BytesIO()
+        with ZipFile(stream, "w") as archive:
+            archive.writestr(filename, b"\r\n".join(lines))
+        return stream.getvalue()
+
+    monkeypatch.setattr(universe, "fetch_bytes", fetch)
+    status = {}
+    rows = universe.load_kr_equities(status)
+    assert status["source"] == "KIS" and status["count"] == 2700
+    assert status["lastSuccessAt"]
+    assert rows[0]["name"] == "한글" and rows[0]["products"] == "반도체"
+    with pytest.raises(ValueError, match="Incomplete"):
+        universe.validate_kr_equities(rows[:-100])
+
+
+def test_stale_equities_keep_actual_date_and_block_verified_publish(monkeypatch, tmp_path):
+    path = tmp_path / "list.json"
+    old = "2026-11-06T00:00:00+09:00"
+    path.write_text(json.dumps({
+        "meta": {"updatedAt": "2026-12-20", "krEquities": {"lastSuccessAt": old}},
+        "rows": [{"market": "KR", "ticker": "005930", "name": "삼성전자"}],
+    }))
+    monkeypatch.setattr(universe, "OUTPUT_PATH", path)
+    monkeypatch.setattr(universe, "fetch_bytes", mock.Mock(side_effect=TimeoutError()))
+    monkeypatch.setattr(universe, "load_us_stocks", lambda: [])
+    monkeypatch.setattr(universe, "load_kr_exchange_products", lambda: [])
+    payload = universe.build()
+    assert payload["meta"]["krEquities"] == {"source": "cache", "lastSuccessAt": old, "count": 1}
+    assert payload["rows"][0]["updatedAt"] == old
+    monkeypatch.setenv("EXPECTED_LISTING_DIGEST", universe.listing_digest(payload["rows"]))
+    with pytest.raises(RuntimeError, match="KR_EQUITIES_STALE"):
+        universe.build()

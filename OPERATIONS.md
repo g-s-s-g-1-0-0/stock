@@ -211,3 +211,11 @@ The parity tests use real daily bars when both market caches and all five stock 
 Otherwise they compare the live and backtest implementations on the same seeded synthetic paths in memory.
 These checks verify formula agreement. The sheet samples are local rule examples.
 Keep the workflow while it catches regressions in these checks. Review on 2027-03-20 and retire it if a replacement covers all three checks.
+
+### Korean equity listing freshness
+
+The weekly search refresh uses KIND, then Korea Investment & Securities CP949 masters for KOSPI, KOSDAQ and KONEX. KIS may use short display names. The loader rejects incomplete markets, duplicate codes, masters older than seven days and disappearance of more than 5% of existing KR equities. Check the market floors (700/1500/70) and KIS byte positions if formats or market sizes change. ETF and ETN listings remain separate.
+
+Read data/search_universe.json → meta.krEquities for source, count and lastSuccessAt. When both feeds fail, existing equities retain the last successful timestamp. GitHub flags KR_EQUITIES_STALE and the existing opted-in admin failure channel alerts on the first failure. The daily scheduled valuation workflow also checks for gaps longer than eight days. For a verified manual stock-universe run, expected_listing_digest accepts the output of calculator.build_stock_universe.listing_digest on the reviewed rows and blocks a different market/code/instrument set.
+
+Live writers must run the overlay in the same checkout before publication. A failed fetch stops publication. A concurrent change to the universe is preserved for unrelated jobs and rejected for conflicting edits.
