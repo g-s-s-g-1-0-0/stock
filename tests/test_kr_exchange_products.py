@@ -58,3 +58,39 @@ def test_new_alphanumeric_krx_codes_use_korean_price_provider():
     with mock.patch('calculator.sheet_sources.fetch_kr_ohlcv',return_value=[{'close':100}]) as kr:
         assert fetch_ohlcv('0043B0',count=20)==[{'close':100}]
         kr.assert_called_once_with('0043B0',count=20)
+
+
+@pytest.mark.parametrize("blocked", [True, False])
+def test_kind_outage_keeps_only_equities_and_refreshes_products(monkeypatch, tmp_path, blocked):
+    from urllib.error import HTTPError
+
+    path = tmp_path / "universe.json"
+    equity = {"ticker": "005930", "name": "삼성전자", "market": "KR", "rawIndustry": "전자"}
+    path.write_text(json.dumps({"rows": [
+        equity,
+        {"ticker": "AAPL", "name": "Apple", "market": "US"},
+        {"ticker": "418660", "name": "old", "market": "KR", "etfFlag": True},
+        {"ticker": "530107", "name": "old", "market": "KR", "instrumentType": "ETN"},
+    ]}))
+    monkeypatch.setattr(universe, "OUTPUT_PATH", path)
+
+    def fetch(url):
+        if url == universe.KRX_KIND_URL:
+            if blocked:
+                raise HTTPError(url, 403, "Forbidden", {}, None)
+            return b""
+        kind = "etn" if "/etnItemList" in url else "etf"
+        code = "530108" if kind == "etn" else "360750"
+        return json.dumps(listing(kind, {"itemcode": code, "itemname": kind})).encode()
+
+    monkeypatch.setattr(universe, "fetch_bytes", fetch)
+    rows = universe.load_kr_stocks()
+    assert rows[0] == equity
+    assert [row["ticker"] for row in rows] == ["005930", "360750", "530108"]
+
+
+def test_kind_outage_without_equities_cannot_publish_partial_universe(monkeypatch, tmp_path):
+    monkeypatch.setattr(universe, "OUTPUT_PATH", tmp_path / "missing.json")
+    monkeypatch.setattr(universe, "fetch_bytes", mock.Mock(side_effect=TimeoutError()))
+    with mock.patch.dict("sys.modules", {"pykrx": None}), pytest.raises(RuntimeError, match="no cached KR equities"):
+        universe.load_kr_equities()

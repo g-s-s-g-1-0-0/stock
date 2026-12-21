@@ -159,14 +159,31 @@ def load_us_stocks() -> list[dict[str, str]]:
 
 
 def load_kr_equities() -> list[dict[str, str]]:
-    rows = load_kr_stocks_from_kind()
-    if rows:
-        return refresh_kr_display_names(rows)
+    try:
+        listings = load_kr_stocks_from_kind()
+    except OSError as error:
+        failure = str(error)
+    else:
+        if listings:
+            return refresh_kr_display_names(listings)
+        failure = "empty KIND response"
+
+    if OUTPUT_PATH.exists():
+        previous = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+        cached = [
+            row for row in previous.get("rows", [])
+            if isinstance(row, dict) and row.get("market") == "KR"
+            and row.get("ticker") and row.get("name")
+            and not row.get("etfFlag") and row.get("instrumentType") not in ("ETF", "ETN")
+        ]
+        if cached:
+            print(f"::warning::KIND unavailable ({failure}). Retaining {len(cached)} cached KR equities.")
+            return cached
 
     try:
         from pykrx import stock
     except ImportError as exc:
-        raise RuntimeError("pykrx is required to build the KR search universe") from exc
+        raise RuntimeError(f"KIND unavailable ({failure}), no cached KR equities or pykrx") from exc
 
     rows: dict[str, dict[str, str]] = {}
     today = datetime.now().strftime("%Y%m%d")
@@ -175,6 +192,8 @@ def load_kr_equities() -> list[dict[str, str]]:
             name = stock.get_market_ticker_name(ticker)
             if name:
                 rows[ticker] = {"ticker": ticker, "name": name, "market": "KR"}
+    if not rows:
+        raise RuntimeError("No KR equities available from KIND, cache or pykrx")
     return sorted(rows.values(), key=lambda item: item["ticker"])
 
 
