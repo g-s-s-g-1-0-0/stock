@@ -134,3 +134,36 @@ test('head lookup retries a body connection failure after successful headers', a
   assert.equal(res.body.sourceRevision,sha)
   assert.equal(heads,2)
 })
+
+test('update displayed prices on the same revision without changing candles or caching failed quotes', async () => {
+  const sha = '7'.repeat(40)
+  const prices = [
+    { ticker: '005930', market: 'KR', currentPrice: '₩100' },
+    { ticker: 'AAPL', market: 'US', currentPrice: '$10.00' },
+  ]
+  let offline = false
+  mock.method(globalThis, 'fetch', async url => {
+    if (url.includes('/commits/')) return Response.json({ sha })
+    if (url.endsWith('/stocks.json')) return Response.json({ rows: prices })
+    if (url.endsWith('/technical.json')) return Response.json({ rows: { AAPL: { 'C - Close': '$10.00' } } })
+    if (!url.includes('naver.com')) return Response.json({ rows: [] })
+    if (offline) throw Error('offline')
+    const kr = url.includes('domestic')
+    return Response.json({ datas: [{
+      itemCode: '005930', symbolCode: 'AAPL', reutersCode: 'AAPL.O',
+      stockExchangeType: { nationType: kr ? 'KOR' : 'USA' }, currencyType: { code: 'USD' },
+      localTradedAt: '2025-12-18T16:00:00-05:00', closePrice: kr ? '1,234' : '13.55',
+      overMarketPriceInfo: { tradingSessionType: 'OVERNIGHT', overPrice: '14.22', localTradedAt: '2025-12-18T23:00:00-05:00' },
+    }] })
+  })
+  const res = response()
+  await handler({ method: 'GET' }, res)
+  assert.deepEqual(res.body.stocks.rows.map(r => r.currentPrice), ['₩1,234', '$14.22'])
+  assert.equal(res.body.stocks.rows[1].quoteSession, '야간')
+  assert.equal(res.body.technical.rows.AAPL.현재가, '$14.22')
+  assert.equal(res.body.technical.rows.AAPL['C - Close'], '$10.00')
+  offline = true
+  await handler({ method: 'GET' }, res)
+  assert.deepEqual(res.body.stocks.rows, prices)
+  assert.equal(res.body.technical.rows.AAPL.현재가, undefined)
+})

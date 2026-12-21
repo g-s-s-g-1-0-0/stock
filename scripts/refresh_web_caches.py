@@ -199,7 +199,7 @@ def universe_for_tickers(tickers: list[str]) -> list[dict[str, str]]:
             continue
         universe.append({
             key: row[key]
-            for key in ("ticker", "name", "market", "category", "industry", "rawIndustry", "products", "industryReviewedAt")
+            for key in ("ticker", "name", "market", "category", "industry", "rawIndustry", "products", "industryReviewedAt", "etfFlag", "instrumentType")
             if key in row
         })
 

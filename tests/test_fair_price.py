@@ -31,6 +31,13 @@ class FairPriceTest(unittest.TestCase):
 
         self.assertEqual("$68.00 ~ $92.00", price_range)
 
+    def test_finviz_multiple_matches_percentage_and_stale_prices_are_withheld(self):
+        metric = {"epsTtm": "$10", "epsNextYear": "$10", "debtToEquity": "1.80"}
+        price = self.pipeline.fair_price_range(self.stock, metric)
+        self.assertEqual("$80.75 ~ $109.25", price)
+        self.assertEqual(price, self.pipeline.fair_price_range(self.stock, dict(metric, debtToEquity="180%")))
+        self.assertEqual("-", self.pipeline.fair_price_range(self.stock, dict(metric, dataStatus="stale")))
+
     def test_requires_a_growth_input_and_keeps_loss_making_unavailable(self) -> None:
         self.assertEqual("-", self.pipeline.fair_price_range(self.stock, {"epsTtm": "$10.00"}))
         self.assertEqual(

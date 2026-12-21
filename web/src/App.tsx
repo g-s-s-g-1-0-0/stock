@@ -93,6 +93,8 @@ type Stock = {
   market: Market
   fairPrice: string
   currentPrice: string
+  quoteAt?: string
+  quoteSession?: string
   valuation: Valuation
   opinion: Opinion
   strategies: string[]
@@ -770,7 +772,8 @@ function runtimeMetaChanged(current: RuntimeMeta | undefined, previous: RuntimeM
 
 function appDataMetaChanged(data: GssgAppData, previousMetas: AppDataMetas) {
   return (
-    runtimeMetaChanged(data.stocks?.meta, previousMetas.stocks)
+    data.stocks?.meta?.quoteRevision !== previousMetas.stocks?.quoteRevision
+    || runtimeMetaChanged(data.stocks?.meta, previousMetas.stocks)
     || runtimeMetaChanged(data.valuation?.meta, previousMetas.valuation)
     || runtimeMetaChanged(data.technical?.meta, previousMetas.technical)
     || runtimeMetaChanged(data.marketEvents?.meta, previousMetas.marketEvents)
@@ -2742,6 +2745,18 @@ function displayCurrentPriceText(stock: Stock) {
   return stock.currentPrice
 }
 
+function CurrentQuote({ stock }: { stock: Stock }) {
+  const date = new Date(stock.quoteAt ?? stock.updatedAt)
+  const stamp = Number.isFinite(date.getTime())
+    ? date.toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }).slice(5, 16)
+    : ''
+  return <>{displayCurrentPriceText(stock)}
+    <small style={{ display: 'block', fontSize: 10, fontWeight: 400 }} title="한국 시간 기준">
+      {stock.quoteSession ?? '저장값'} {stamp}
+    </small>
+  </>
+}
+
 function displayStockOpinion(stock: Stock): Opinion {
   return stock.opinion
 }
@@ -4444,7 +4459,7 @@ const valueMetricColumns: Array<{ label: string; value: (metric: ValuationMetric
   { label: 'Gross Margin', value: (metric) => metric.grossMargin, tooltip: metricTooltip('매출총이익률(매출에서 원가를 뺀 몫 ÷ 매출)입니다. 제품 자체가 얼마나 남는 장사인지를 보여주며, 높을수록 가격 결정력이 있고 떨어지면 원가 부담이나 경쟁 심화를 의심합니다.', '긍정: 50%↑ 원가 경쟁력 · 일반: 25%↑ · 부정: 미만 마진 약함.') },
   { label: 'Oper. Margin', value: (metric) => metric.operatingMargin, tooltip: metricTooltip('영업이익률(본업 이익 ÷ 매출)입니다. 원가에 인건비·마케팅비까지 뺀 뒤 본업에서 얼마나 남기는지 보며, 높고 안정적일수록 좋고 마이너스면 본업 적자입니다.', '긍정: 20%↑ 본업 수익 · 일반: 8%↑ · 부정: 미만·적자.') },
   { label: 'EPS (TTM)', value: (metric) => metric.epsTtm, tooltip: metricTooltip('최근 12개월 동안 주식 1주당 번 순이익입니다. PER 계산의 기준이 되며, 플러스면 흑자, 마이너스면 적자입니다.', '긍정: 플러스 흑자 · 일반: 0 · 부정: 마이너스 적자.') },
-  { label: 'EPS Next Y', value: (metric) => metric.epsNextYear, tooltip: metricTooltip('애널리스트들이 예상한 다음 해 1주당 순이익입니다. EPS(TTM)보다 높으면 이익이 늘 것으로 기대받는 중이고, 전망이 자주 낮아지면 보수적으로 봅니다.', '긍정: 플러스 흑자 전망 · 일반: 0 · 부정: 적자 전망.') },
+  { label: '예상 EPS', value: (metric) => metric.epsNextYear, tooltip: metricTooltip('미국은 다음 회계연도, 국내는 최근 확정 연도 다음 결산기의 예상 주당순이익입니다. EPS(TTM)보다 높으면 이익이 늘 것으로 기대받는 중이고, 전망이 자주 낮아지면 보수적으로 봅니다.', '긍정: 플러스 흑자 전망 · 일반: 0 · 부정: 적자 전망.') },
   { label: 'EPS Q/Q (%)', value: (metric) => metric.epsQoq, tooltip: metricTooltip('최근 분기 1주당 순이익 증가율입니다(미국: 1년 전 같은 분기 대비, 한국: 직전 분기 대비). 이익 성장이 빨라지는지 둔화되는지 가장 먼저 보여줍니다.', '긍정: +20%↑ 이익 가속 · 일반: 0%↑ · 부정: 이익 둔화.') },
   { label: 'Rule of 40%', value: (metric) => metric.ruleOf40, tooltip: metricTooltip('매출 성장률(Y/Y TTM)과 영업이익률을 더한 값입니다. 빨리 크면서 돈도 버는지 한 번에 보는 지표로, 40% 이상이면 성장과 수익의 균형이 좋다고 봅니다.', '긍정: 40%↑ 성장·수익 균형 · 일반: 20%↑ · 부정: 미만 균형 약함.') },
   { label: '실적발표일 (한국 시간 기준)', value: (metric) => refreshEarningsDateLabel(metric.earningsDate), tooltip: metricTooltip('한국 시간 기준 실적 발표일입니다. 실적 전후에는 가격이 크게 움직일 수 있어 주의합니다.', '당일(D-0) 주의(빨강·변동성 큼), D-1~D-3 임박(주황), 그 외 없음.') },
@@ -5018,7 +5033,7 @@ function ValueAnalysisPage({
                     onTooltipOpen={onTooltipOpen}
                   />
                   <td className={`number-cell ${valuationClassName}`.trim()}>{isFairPriceUnavailable(stock) ? <span className="unavailable-value-label">{displayFairPriceText(stock)}</span> : displayFairPriceText(stock)}</td>
-                  <td className={`number-cell ${valuationClassName}`.trim()}>{displayCurrentPriceText(stock)}</td>
+                  <td className={`number-cell ${valuationClassName}`.trim()}><CurrentQuote stock={stock} /></td>
                   <td><span className={`status-badge ${valuationBadgeClass(displayValuation)}`}>{displayValuation}</span></td>
                   {valueMetricColumns.map((column) => {
                     const value = formatValuationCurrency(stock, column.label, metric ? column.value(metric) : '-')
@@ -11537,7 +11552,7 @@ function App() {
                         <td className="number-cell">
                           {isPendingValue(stock.currentPrice) ? (
                             <span className="pending-update-label">{currentPricePendingLabel}</span>
-                          ) : displayCurrentPriceText(stock)}
+                          ) : <CurrentQuote stock={stock} />}
                         </td>
                         <td><span className={`status-badge ${valuationBadgeClass(displayValuation)}`}>{displayValuation}</span></td>
                         <td><span className={`status-badge ${statusClass(displayOpinion)}`}>{displayOpinion}</span></td>

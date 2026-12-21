@@ -777,6 +777,8 @@ def is_etf_stock(stock: dict[str, Any], metric: dict[str, str] | None = None) ->
 def fair_price_unavailable_reason(stock: dict[str, Any], metric: dict[str, str]) -> str | None:
     if is_etf_stock(stock, metric):
         return "etf"
+    if metric.get("dataStatus") in ("unavailable", "stale"):
+        return "insufficient_financials"
     eps = parse_amount(metric.get("epsTtm"))
     if eps is not None and eps <= 0:
         return "loss_making"
@@ -791,16 +793,18 @@ def fair_price_range(stock: dict[str, Any], metric: dict[str, str]) -> str:
     unavailable_reason = fair_price_unavailable_reason(stock, metric)
     if unavailable_reason == "loss_making":
         return FAIR_PRICE_UNAVAILABLE_LABEL
-    if unavailable_reason == "etf":
-        return "-"
-    if eps is None:
+    if unavailable_reason or eps is None:
         return "-"
 
     forward_eps = parse_amount(metric.get("epsNextYear"))
     revenue_growth = parse_percent(metric.get("salesYoyTtm"))
     roe = parse_percent(metric.get("roe"))
     operating_margin = parse_percent(metric.get("operatingMargin"))
-    debt_to_equity = parse_percent(metric.get("debtToEquity"))
+    debt_raw = metric.get("debtToEquity")
+    debt_to_equity = parse_percent(debt_raw)
+    # Finviz Debt/Eq is a multiple. Naver and percentage-formatted caches use percent.
+    if stock["market"] == "US" and debt_to_equity is not None and "%" not in debt_raw:
+        debt_to_equity *= 100
 
     # 매출 성장만으로 PER을 급격히 높이면 순이익 전환·재무위험을 놓치기 쉽다.
     # 컨센서스 EPS는 보수적으로 반영하고, 성장·수익성·재무위험을 함께 조정한다.
@@ -1473,13 +1477,21 @@ def build_valuation_cache(universe: list[dict[str, str]] | None = None) -> dict[
     rows: dict[str, dict[str, str]] = {}
     errors: list[dict[str, str]] = []
     successful_rows = 0
-    refreshed_at = valuation_publish_iso()
+    refreshed_at = publish_iso()
+    inputs = {"epsTtm", "epsNextYear", "salesYoyTtm", "roe", "operatingMargin", "debtToEquity"}
     for stock in source_universe:
+        if is_etf_stock(stock):
+            rows[stock["ticker"]] = {**dict.fromkeys(columns, "-"), "industry": stock_industry(stock),
+                                     "ruleOf40": "-", "checkedAt": now_iso(), "dataStatus": "not_applicable"}
+            successful_rows += 1
+            continue
         try:
             values = fetch_valuation(stock["ticker"])
             metric = dict(zip(columns, values))
             has_fresh_financials = any(metric.get(key) not in (None, "", "-") for key in columns[:19])
-            metric = preserve_existing_values(metric, existing_rows.get(stock["ticker"], {}))
+            previous = existing_rows.get(stock["ticker"], {})
+            # Never fill a missing model input from another reporting period.
+            metric = preserve_existing_values(metric, {k: val for k, val in previous.items() if k not in inputs})
             metric["industry"] = stock_industry(stock, metric)
             metric["ruleOf40"] = rule_of_40(metric)
             metric["earningsDate"] = refresh_earnings_date_label(metric.get("earningsDate") or "-")
@@ -1493,6 +1505,7 @@ def build_valuation_cache(universe: list[dict[str, str]] | None = None) -> dict[
         except Exception as exc:  # noqa: BLE001
             if stock["ticker"] in existing_rows:
                 preserved = dict(existing_rows[stock["ticker"]])
+                preserved["dataStatus"] = "stale"
                 preserved["earningsDate"] = refresh_earnings_date_label(preserved.get("earningsDate") or "-")
                 rows[stock["ticker"]] = preserved
             errors.append({"ticker": stock["ticker"], "error": str(exc)})

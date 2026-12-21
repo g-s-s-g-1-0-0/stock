@@ -665,14 +665,13 @@ def fetch_korean_valuation(code: str) -> list[str]:
         raise RuntimeError("네이버 재무 API 데이터 없음")
 
     nums = lambda values: [v for v in values if isinstance(v, (int, float))]
-    qt_sales = nums(qt_rows.get("매출액", []))
+    qt_sales = qt_rows.get("매출액", [])
     ann_sales = nums(ann_rows.get("매출액", []))
-    qt_oper = nums(qt_rows.get("영업이익", []))
-    qt_eps = nums(qt_rows.get("EPS", []))
-    ann_eps = nums(ann_rows.get("EPS", []))
-    qt_roe = nums(qt_rows.get("ROE", []))
+    qt_oper = qt_rows.get("영업이익", [])
+    qt_eps = qt_rows.get("EPS", [])
+    qt_roe = qt_rows.get("ROE", [])[-1:]
     ann_roe = nums(ann_rows.get("ROE", []))
-    qt_debt = nums(qt_rows.get("부채비율", []))
+    qt_debt = nums(qt_rows.get("부채비율", [])[-1:])
     qt_quick = nums(qt_rows.get("당좌비율", []))
     annual_info = annual.get("financeInfo") or {}
     consensus_period = next(
@@ -691,25 +690,27 @@ def fetch_korean_valuation(code: str) -> list[str]:
     market_cap = format_billion_won(mc_billion)
     close = _korean_api_number(basic.get("closePrice"))
     shares = f"{round(mc_billion * 100_000_000 / close):,}" if mc_billion > 0 and close else "-"
-    sales_ttm_billion = sum(qt_sales[-4:]) if len(qt_sales) >= 4 else (ann_sales[-1] if ann_sales else 0)
+    sales_ttm_billion = sum(qt_sales[-4:]) if len(nums(qt_sales[-4:])) == 4 else 0
     sales_ttm = format_billion_won(sales_ttm_billion) if sales_ttm_billion else "-"
-    sales_qq = pct_no_plus(qt_sales[-1], qt_sales[-2]) if len(qt_sales) >= 2 and qt_sales[-2] else "-"
-    sales_yy = pct_no_plus(qt_sales[-1], qt_sales[-5]) if len(qt_sales) >= 5 and qt_sales[-5] else "-"
+    sales_qq = pct_no_plus(qt_sales[-1], qt_sales[-2]) if len(qt_sales) >= 2 and qt_sales[-1] is not None and qt_sales[-2] else "-"
+    sales_yy = pct_no_plus(qt_sales[-1], qt_sales[-5]) if len(qt_sales) >= 5 and qt_sales[-1] is not None and qt_sales[-5] else "-"
     sales_past = pct_no_plus(ann_sales[-1], ann_sales[-2]) + " / -" if len(ann_sales) >= 2 and ann_sales[-2] else "-"
     current_ratio = f"{qt_quick[-1]:.2f}%" if qt_quick else "-"
     de = f"{qt_debt[-1]:.2f}%" if qt_debt else "-"
     ps = f"{mc_billion / sales_ttm_billion:.2f}" if mc_billion > 0 and sales_ttm_billion > 0 else "-"
-    roe = f"{(qt_roe[-1] if qt_roe else ann_roe[-1]):.2f}%" if (qt_roe or ann_roe) else "-"
-    eps_ttm_value = sum(qt_eps[-4:]) if len(qt_eps) >= 4 else (ann_eps[-1] if ann_eps else None)
+    latest_roe = (qt_roe or ann_roe or [None])[-1]
+    roe = f"{latest_roe:.2f}%" if latest_roe is not None else "-"
+    # A missing quarter must not pull the fifth-oldest result into trailing EPS.
+    eps_ttm_value = sum(qt_eps[-4:]) if len(nums(qt_eps[-4:])) == 4 else None
     eps_ttm = f"₩{round(eps_ttm_value):,}" if eps_ttm_value is not None else "-"
     eps_next = f"₩{round(eps_next_raw):,}" if eps_next_raw is not None else "-"
-    eps_qq = pct_no_plus(qt_eps[-1], qt_eps[-2]) if len(qt_eps) >= 2 and qt_eps[-2] else "-"
+    eps_qq = pct_no_plus(qt_eps[-1], qt_eps[-2]) if len(qt_eps) >= 2 and qt_eps[-1] is not None and qt_eps[-2] else "-"
     peg = "-"
-    if per != "-" and len(qt_eps) >= 5 and qt_eps[-5]:
+    if per != "-" and len(qt_eps) >= 5 and qt_eps[-1] is not None and qt_eps[-5]:
         eps_yoy = (qt_eps[-1] - qt_eps[-5]) / abs(qt_eps[-5]) * 100
         if eps_yoy > 0:
             peg = f"{float(per) / eps_yoy:.2f}"
-    oper_margin = f"{(sum(qt_oper[-4:]) / sales_ttm_billion * 100):.2f}%" if len(qt_oper) >= 4 and sales_ttm_billion > 0 else "-"
+    oper_margin = f"{(sum(qt_oper[-4:]) / sales_ttm_billion * 100):.2f}%" if len(nums(qt_oper[-4:])) == 4 and sales_ttm_billion > 0 else "-"
     try:
         earnings_date = fetch_korean_earnings_date(code)
     except Exception:
