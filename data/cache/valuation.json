@@ -81,7 +81,7 @@
       "epsNextYear": "-",
       "epsQoq": "-",
       "earningsDate": "-",
-      "industry": "TIGER 미국나스닥100레버리지(합성) ETF",
+      "industry": "나스닥100 지수 2배 레버리지 ETF(합성)",
       "ruleOf40": "-",
       "checkedAt": "2026-12-21T05:48:09+00:00",
       "dataStatus": "not_applicable"
@@ -133,7 +133,7 @@
       "epsNextYear": "-",
       "epsQoq": "-",
       "earningsDate": "-",
-      "industry": "채권·국채 ETF",
+      "industry": "나스닥100·국내 채권 혼합 ETF",
       "ruleOf40": "-",
       "checkedAt": "2026-12-21T05:48:09+00:00",
       "dataStatus": "not_applicable"
@@ -159,7 +159,7 @@
       "epsNextYear": "-",
       "epsQoq": "-",
       "earningsDate": "-",
-      "industry": "TIGER 미국나스닥100 ETF",
+      "industry": "나스닥100 지수 ETF",
       "ruleOf40": "-",
       "checkedAt": "2026-12-21T05:48:09+00:00",
       "dataStatus": "not_applicable"
@@ -185,7 +185,7 @@
       "epsNextYear": "₩33,129",
       "epsQoq": "-77.92%",
       "earningsDate": "2026-04-29 (D+236)",
-      "industry": "AI 인프라, 전자소재 CCL, 데이터센터 전력, 피지컬 AI·로보틱스, 연료전지",
+      "industry": "지주회사, 전자소재 CCL, 로봇·에너지 계열사",
       "ruleOf40": "29.39%",
       "checkedAt": "2026-12-21T05:48:33+00:00",
       "dataStatus": "available"
@@ -237,7 +237,7 @@
       "epsNextYear": "₩32,853",
       "epsQoq": "-32.17%",
       "earningsDate": "2026-04-23 (D+242)",
-      "industry": "자동차, 피지컬 AI, 자율주행·SDV, 로보틱스, 전기차",
+      "industry": "자동차, 전기차, 하이브리드, 자율주행·SDV",
       "ruleOf40": "1.75%",
       "checkedAt": "2026-12-21T05:48:41+00:00",
       "dataStatus": "available"
@@ -289,7 +289,7 @@
       "epsNextYear": "₩26,845",
       "epsQoq": "-43.87%",
       "earningsDate": "-",
-      "industry": "AI 반도체 기판, FC-BGA, 카메라 모듈, 자동차 전장, RF-SiP",
+      "industry": "카메라 모듈, 반도체 패키지 기판·FC-BGA, 자동차 전장",
       "ruleOf40": "22.42%",
       "checkedAt": "2026-12-21T05:49:27+00:00",
       "dataStatus": "available"
@@ -523,7 +523,7 @@
       "epsNextYear": "$ 5.37",
       "epsQoq": "896.13%",
       "earningsDate": "2026-10-23 (D+59)",
-      "industry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
+      "industry": "연료전지, 분산 발전, 데이터센터 전력 공급",
       "ruleOf40": "125.39%",
       "checkedAt": "2026-12-21T05:50:59+00:00",
       "dataStatus": "available"
@@ -575,7 +575,7 @@
       "epsNextYear": "$ 9.81",
       "epsQoq": "82.52%",
       "earningsDate": "2026-12-02 (D+19)",
-      "industry": "데이터센터, AI 인프라, 고속 인터커넥트",
+      "industry": "반도체, 데이터센터 네트워크, 고속 인터커넥트·AEC",
       "ruleOf40": "165.13%",
       "checkedAt": "2026-12-21T05:51:00+00:00",
       "dataStatus": "available"
@@ -809,7 +809,7 @@
       "epsNextYear": "$ -0.02",
       "epsQoq": "-254.20%",
       "earningsDate": "2026-11-10 (D+41)",
-      "industry": "우주 산업, 소형 발사체, 위성 배포",
+      "industry": "우주 산업, 발사체, 위성·우주 시스템",
       "ruleOf40": "31.39%",
       "checkedAt": "2026-12-21T05:51:01+00:00",
       "dataStatus": "available"
@@ -1017,7 +1017,7 @@
       "epsNextYear": "₩12,208",
       "epsQoq": "-105.62%",
       "earningsDate": "-",
-      "industry": "AI 방산, 유도무기, 레이더, 무인체계·드론, 우주·위성",
+      "industry": "방산, 유도무기, 레이더, 무인체계·드론, 위성",
       "ruleOf40": "10.17%",
       "checkedAt": "2026-12-21T05:51:26+00:00",
       "dataStatus": "available"
@@ -1069,7 +1069,7 @@
       "epsNextYear": "$ -1.53",
       "epsQoq": "-473.11%",
       "earningsDate": "2026-11-11 (D+40)",
-      "industry": "CoreWeave Class A",
+      "industry": "AI 인프라, GPU 클라우드, 데이터센터",
       "ruleOf40": "128.80%",
       "checkedAt": "2026-12-21T05:51:26+00:00",
       "dataStatus": "available"
@@ -1121,7 +1121,7 @@
       "epsNextYear": "$ 24.86",
       "epsQoq": "43.28%",
       "earningsDate": "2026-11-13 (D+38)",
-      "industry": "원자재, 광산·금속 소재, 배터리 공급망",
+      "industry": "반도체 제조장비, 증착·식각, 계측·검사, 디스플레이 장비",
       "ruleOf40": "54.37%",
       "checkedAt": "2026-12-21T05:51:26+00:00",
       "dataStatus": "available"
@@ -1173,7 +1173,7 @@
       "epsNextYear": "$ 9.77",
       "epsQoq": "84.63%",
       "earningsDate": "2026-11-06 (D+45)",
-      "industry": "전력 발전, 원전·가스, AI 데이터센터 전력수요, AI 인프라",
+      "industry": "전력 발전·소매, 원전·가스, 데이터센터 전력 공급",
       "ruleOf40": "38.64%",
       "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
@@ -1199,7 +1199,7 @@
       "epsNextYear": "$ 14.12",
       "epsQoq": "63.88%",
       "earningsDate": "2026-10-28 (D+54)",
-      "industry": "Generac Holdlings",
+      "industry": "전력 인프라, 비상 발전기, 에너지 저장",
       "ruleOf40": "19.43%",
       "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
@@ -1277,7 +1277,7 @@
       "epsNextYear": "$ 3.06",
       "epsQoq": "-45.87%",
       "earningsDate": "2026-11-05 (D+46)",
-      "industry": "Arm Holdings",
+      "industry": "반도체 설계 IP, CPU 아키텍처, 라이선스·로열티",
       "ruleOf40": "40.82%",
       "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
@@ -1329,7 +1329,7 @@
       "epsNextYear": "$ 2.40",
       "epsQoq": "354.39%",
       "earningsDate": "2026-10-29 (D+53)",
-      "industry": "Cohu",
+      "industry": "반도체 후공정, 테스트·검사 장비, 핸들러",
       "ruleOf40": "32.01%",
       "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
@@ -1381,7 +1381,7 @@
       "epsNextYear": "$ 4.35",
       "epsQoq": "-91.98%",
       "earningsDate": "2026-11-04 (D+47)",
-      "industry": "Uber Technologies",
+      "industry": "모빌리티 플랫폼, 차량 호출, 배달·물류",
       "ruleOf40": "27.97%",
       "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
@@ -1433,7 +1433,7 @@
       "epsNextYear": "$ 1.99",
       "epsQoq": "-42.94%",
       "earningsDate": "2026-10-22 (D+60)",
-      "industry": "전기차, 에너지, AI, FSD, 로보택시",
+      "industry": "전기차, 에너지 저장, 자율주행, 로보택시, 로봇 연구",
       "ruleOf40": "11.80%",
       "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
@@ -1485,7 +1485,7 @@
       "epsNextYear": "$ 2.35",
       "epsQoq": "67.36%",
       "earningsDate": "2026-10-30 (D+52)",
-      "industry": "가상화폐, 핀테크, 블록체인",
+      "industry": "암호화폐 거래소, 수탁·스테이킹, 스테이블코인",
       "ruleOf40": "-80.24%",
       "checkedAt": "2026-12-21T05:51:28+00:00",
       "dataStatus": "available"
@@ -1511,7 +1511,7 @@
       "epsNextYear": "$ 14.94",
       "epsQoq": "-26.18%",
       "earningsDate": "2026-10-29 (D+53)",
-      "industry": "AI, 광고, 클라우드, Waymo, TPU",
+      "industry": "디지털 광고, AI 클라우드, 검색, Waymo, TPU",
       "ruleOf40": "55.54%",
       "checkedAt": "2026-12-21T05:51:28+00:00",
       "dataStatus": "available"
@@ -1563,7 +1563,7 @@
       "epsNextYear": "$ 34.00",
       "epsQoq": "263.82%",
       "earningsDate": "2026-10-22 (D+60)",
-      "industry": "소셜미디어, 광고, AI",
+      "industry": "소셜미디어, 디지털 광고, AI",
       "ruleOf40": "60.39%",
       "checkedAt": "2026-12-21T05:51:28+00:00",
       "dataStatus": "available"

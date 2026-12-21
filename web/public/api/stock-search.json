@@ -103,7 +103,7 @@
       "name": "두산",
       "market": "KR",
       "category": "성장주",
-      "industry": "AI 인프라, 전자소재 CCL, 데이터센터 전력, 피지컬 AI·로보틱스, 연료전지"
+      "industry": "지주회사, 전자소재 CCL, 로봇·에너지 계열사"
     },
     {
       "ticker": "000180",
@@ -2259,7 +2259,7 @@
       "name": "현대자동차",
       "market": "KR",
       "category": "가치주",
-      "industry": "자동차, 피지컬 AI, 자율주행·SDV, 로보틱스, 전기차"
+      "industry": "자동차, 전기차, 하이브리드, 자율주행·SDV"
     },
     {
       "ticker": "0053F0",
@@ -3932,7 +3932,7 @@
       "name": "LG이노텍",
       "market": "KR",
       "category": "성장주",
-      "industry": "AI 반도체 기판, FC-BGA, 카메라 모듈, 자동차 전장, RF-SiP"
+      "industry": "카메라 모듈, 반도체 패키지 기판·FC-BGA, 자동차 전장"
     },
     {
       "ticker": "011080",
@@ -11345,7 +11345,7 @@
       "name": "LIG디펜스앤에어로스페이스",
       "market": "KR",
       "category": "성장주",
-      "industry": "AI 방산, 유도무기, 레이더, 무인체계·드론, 우주·위성"
+      "industry": "방산, 유도무기, 레이더, 무인체계·드론, 위성"
     },
     {
       "ticker": "079650",
@@ -14215,7 +14215,7 @@
       "name": "TIGER 미국나스닥100",
       "market": "KR",
       "category": "스윙주",
-      "industry": "TIGER 미국나스닥100 ETF"
+      "industry": "나스닥100 지수 ETF"
     },
     {
       "ticker": "133750",
@@ -23511,7 +23511,7 @@
       "name": "TIGER 미국나스닥100레버리지(합성)",
       "market": "KR",
       "category": "스윙주",
-      "industry": "TIGER 미국나스닥100레버리지(합성) ETF"
+      "industry": "나스닥100 지수 2배 레버리지 ETF(합성)"
     },
     {
       "ticker": "418670",
@@ -23931,7 +23931,7 @@
       "name": "TIGER 미국나스닥100채권혼합50",
       "market": "KR",
       "category": "스윙주",
-      "industry": "채권·국채 ETF"
+      "industry": "나스닥100·국내 채권 혼합 ETF"
     },
     {
       "ticker": "435530",
@@ -33934,7 +33934,7 @@
       "name": "Applied Materials",
       "market": "US",
       "category": "성장주",
-      "industry": "원자재, 광산·금속 소재, 배터리 공급망"
+      "industry": "반도체 제조장비, 증착·식각, 계측·검사, 디스플레이 장비"
     },
     {
       "ticker": "AMAU",
@@ -35775,7 +35775,7 @@
       "name": "Arm Holdings",
       "market": "US",
       "category": "성장주",
-      "industry": "Arm Holdings"
+      "industry": "반도체 설계 IP, CPU 아키텍처, 라이선스·로열티"
     },
     {
       "ticker": "ARMA",
@@ -38981,7 +38981,7 @@
       "name": "Bloom Energy Class A",
       "market": "US",
       "category": "성장주",
-      "industry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력"
+      "industry": "연료전지, 분산 발전, 데이터센터 전력 공급"
     },
     {
       "ticker": "BEAG",
@@ -47234,7 +47234,7 @@
       "name": "Cohu",
       "market": "US",
       "category": "성장주",
-      "industry": "Cohu"
+      "industry": "반도체 후공정, 테스트·검사 장비, 핸들러"
     },
     {
       "ticker": "COHX",
@@ -47262,7 +47262,7 @@
       "name": "Coinbase Global Class A",
       "market": "US",
       "category": "성장주",
-      "industry": "가상화폐, 핀테크, 블록체인"
+      "industry": "암호화폐 거래소, 수탁·스테이킹, 스테이블코인"
     },
     {
       "ticker": "COIW",
@@ -48256,7 +48256,7 @@
       "name": "Credo Technology Group Holding",
       "market": "US",
       "category": "성장주",
-      "industry": "데이터센터, AI 인프라, 고속 인터커넥트"
+      "industry": "반도체, 데이터센터 네트워크, 고속 인터커넥트·AEC"
     },
     {
       "ticker": "CRDT",
@@ -48599,7 +48599,7 @@
       "name": "CoreWeave Class A",
       "market": "US",
       "category": "성장주",
-      "industry": "CoreWeave Class A"
+      "industry": "AI 인프라, GPU 클라우드, 데이터센터"
     },
     {
       "ticker": "CRWX",
@@ -64405,7 +64405,7 @@
       "name": "Generac Holdlings",
       "market": "US",
       "category": "가치주",
-      "industry": "Generac Holdlings"
+      "industry": "전력 인프라, 비상 발전기, 에너지 저장"
     },
     {
       "ticker": "GNS",
@@ -64573,7 +64573,7 @@
       "name": "Alphabet Class A",
       "market": "US",
       "category": "혼합주",
-      "industry": "AI, 광고, 클라우드, Waymo, TPU"
+      "industry": "디지털 광고, AI 클라우드, 검색, Waymo, TPU"
     },
     {
       "ticker": "GOOGM",
@@ -80309,7 +80309,7 @@
       "name": "Meta Platforms Class A",
       "market": "US",
       "category": "성장주",
-      "industry": "소셜미디어, 광고, AI"
+      "industry": "소셜미디어, 디지털 광고, AI"
     },
     {
       "ticker": "METAM",
@@ -97550,7 +97550,7 @@
       "name": "Rocket Lab",
       "market": "US",
       "category": "성장주",
-      "industry": "우주 산업, 소형 발사체, 위성 배포"
+      "industry": "우주 산업, 발사체, 위성·우주 시스템"
     },
     {
       "ticker": "RKLX",
@@ -109856,7 +109856,7 @@
       "name": "Tesla",
       "market": "US",
       "category": "성장주",
-      "industry": "전기차, 에너지, AI, FSD, 로보택시"
+      "industry": "전기차, 에너지 저장, 자율주행, 로보택시, 로봇 연구"
     },
     {
       "ticker": "TSLG",
@@ -110864,7 +110864,7 @@
       "name": "Uber Technologies",
       "market": "US",
       "category": "성장주",
-      "industry": "Uber Technologies"
+      "industry": "모빌리티 플랫폼, 차량 호출, 배달·물류"
     },
     {
       "ticker": "UBIQ",
@@ -114476,7 +114476,7 @@
       "name": "Vistra",
       "market": "US",
       "category": "성장주",
-      "industry": "전력 발전, 원전·가스, AI 데이터센터 전력수요, AI 인프라"
+      "industry": "전력 발전·소매, 원전·가스, 데이터센터 전력 공급"
     },
     {
       "ticker": "VSTL",
