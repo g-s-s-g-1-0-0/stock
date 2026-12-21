@@ -247,3 +247,41 @@ def test_private_exit_needs_a_current_quote_and_uses_each_entry_price(monkeypatc
     assert rows[0]['sellPrice'] == '$60'
     assert rows[0]['returnPct'] == -40
     assert rows[1]['status'] == '보유 중'
+
+
+def test_large_allocation_input_preserves_multibyte_text():
+    text = '한글이 깨지면 안 됩니다' * 16000
+    row = holding(name=text)
+    assert reconcile_account_trades([row], [], {'amount': 0})[0]['name'] == text
+
+
+def test_derived_stock_refresh_preserves_account_guidance(monkeypatch):
+    from calculator import pipeline
+    decision = {'allocationStatus':'매수 보류', 'allocationReason':'현금 부족',
+                'recommendedAllocationPercent':0, 'openPositionCount':0}
+    monkeypatch.setattr(pipeline, 'read_search_universe', lambda: [])
+    monkeypatch.setattr(pipeline, 'read_cache', lambda name:
+        {'rows':{'QQQ': decision}} if name == 'technical' else {})
+    payload = pipeline.build_stocks_cache([{'ticker':'QQQ', 'name':'QQQ', 'market':'US'}])
+    assert decision.items() <= payload['rows'][0].items()
+
+
+def test_private_check_scopes_receipts_and_detects_orphans():
+    from scripts.verify_restored_portfolio import check_private, private_key
+    entry = dict(slotId='test', collectingEntry=True, collectingRecordedAt='2026-11-04T09:00:00Z',
+                 investmentAccountId='old', buyDate='2026.11.04')
+    state = {'collecting': {'sentKeys': [private_key('2026-11-04', 'fill', 'owner', 'test')]}}
+    report = check_private('owner', state, [entry], {})
+    assert report['orphaned'] == report['matched_receipts'] == 1
+    assert check_private('other', state, [entry], {})['matched_receipts'] == 0
+
+
+def test_independent_replay_rejects_wrong_amount():
+    import pytest
+    from scripts.verify_restored_portfolio import verify_cash
+    cfg = dict(initialCapital=1000000, frequency='monthly', dayOfMonth=1, amount=0,
+               allocationByInvestmentType={'swing':dict(slotCount=1, slotPercents=[10])})
+    position = holding(investmentAmount=100000)
+    assert verify_cash([position], cfg) == 1
+    with pytest.raises(ValueError, match='amount mismatch'):
+        verify_cash([{**position,'investmentAmount': 100001}], cfg)
