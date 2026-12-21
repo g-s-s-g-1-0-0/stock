@@ -61,6 +61,9 @@ def risk_group_for_stock(stock: dict[str, Any]) -> str:
     profile = INDUSTRY_PROFILES.get(_text(stock.get("ticker")).upper())
     if profile:
         return profile["riskGroup"]
+    evidence = stock.get("businessProfile")
+    if evidence:
+        return evidence["riskGroup"] if evidence.get("status") == "verified" else UNKNOWN_RISK_GROUP
     explicit = _text(stock.get("riskGroup"))
     if explicit and explicit != UNKNOWN_RISK_GROUP:
         return explicit

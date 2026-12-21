@@ -12,7 +12,7 @@ export function normalizeAccountSettings(settings?: unknown): unknown
 export function accountTradeKey(trade: unknown): string
 export function currentTradePrice(trade: { ticker: string; currentPrice?: string }, stocks?: { ticker: string; currentPrice?: string }[]): string
 
-export function swingRiskGroupOverride(ticker: string): string | null
+export function swingRiskGroupOverride(ticker: string, stock?: unknown): string | null
 
 export function signalAllocationBasis(trade: unknown, stocks: unknown[], trends: unknown[]): {
   ticker: string; signalTime: number; industry: string; availableAt: string | null; trendRank: number; rankText: string

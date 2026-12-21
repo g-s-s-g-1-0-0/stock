@@ -1596,7 +1596,7 @@ function stockSearchShell(stock: Stock): Stock {
     opinion: '관망',
     strategies: [],
     category: stock.category,
-    industry: stock.industry ?? '-',
+    industry: swingRiskGroupOverride(stock.ticker, stock) === '분류 확인 필요' ? '사업 내용 확인 필요' : stock.industry ?? '-',
     updatedAt: '-',
   }
 }
@@ -4034,6 +4034,7 @@ function swingRiskGroupForFields(ticker: string, name?: string, industryValue?: 
 }
 
 function swingRiskGroupForTrade(trade: TradeLog, stocksByTicker: Map<string, Stock>) {
+  if (trade.entryRiskGroup) return trade.entryRiskGroup
   const override = swingRiskGroupOverride(trade.ticker)
   if (override && ['보유 중', '매수 보류'].includes(trade.status)) return override
   if (trade.riskGroup && trade.riskGroup !== '분류 확인 필요') return trade.riskGroup
@@ -4065,8 +4066,8 @@ function manualSwingEntryBlockReason(
   if (new Set(swingTrades.map((trade) => trade.ticker)).size >= maxPositions) return `스윙 ${maxPositions}슬롯이 모두 사용 중입니다.`
   const stocksByTicker = new Map(stocks.map((stock) => [stock.ticker, stock]))
   stocksByTicker.set(candidate.ticker, candidate)
-  const candidateGroup = swingRiskGroupForFields(candidate.ticker, candidate.name, candidate.industry)
-  if (candidateGroup === '분류 확인 필요') return '대표 위험군 분류가 필요합니다.'
+  const candidateGroup = swingRiskGroupOverride(candidate.ticker, candidate)
+  if (!candidateGroup || candidateGroup === '분류 확인 필요') return '사업 내용 확인 후 스윙 진입이 가능합니다.'
   const candidatePercent = isLeveragedEtfFields(candidate.ticker, candidate.name, candidate.industry) ? 5 : 10
   const currentPercent = swingTrades.reduce((sum, trade) => (
     swingRiskGroupForTrade(trade, stocksByTicker) === candidateGroup
@@ -9274,7 +9275,7 @@ function App() {
       newTrade.entrySessionDate = newTrade.buyDate
     }
     if (displayedInvestmentType === 'swing') {
-      newTrade.riskGroup = swingRiskGroupForFields(resolvedTicker, resolved.name, resolved.industry)
+      newTrade.riskGroup = swingRiskGroupOverride(resolvedTicker, resolved) ?? '분류 확인 필요'
       newTrade.recommendedAllocationPercent = isLeveragedEtfFields(resolvedTicker, resolved.name, resolved.industry)
         ? 5
         : (displayedAllocationSettings.slotPercents[0] ?? 10)

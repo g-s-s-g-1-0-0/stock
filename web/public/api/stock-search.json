@@ -2,8 +2,8 @@
   "meta": {
     "kind": "stock-search",
     "schedule": "derived",
-    "updatedAt": "2026-12-21T08:56:54+00:00",
-    "lastSuccessfulRun": "2026-12-21T08:56:54+00:00",
+    "updatedAt": "2026-12-21T10:56:36+00:00",
+    "lastSuccessfulRun": "2026-12-21T10:56:36+00:00",
     "failedReason": null
   },
   "rows": [
@@ -97550,7 +97550,7 @@
       "name": "Rocket Lab",
       "market": "US",
       "category": "성장주",
-      "industry": "우주 산업, 발사체, 위성·우주 시스템"
+      "industry": "우주 산업, 발사체, 위성·우주 시스템, 미사일 방어 위성"
     },
     {
       "ticker": "RKLX",
@@ -116534,7 +116534,7 @@
       "name": "TeraWulf",
       "market": "US",
       "category": "성장주",
-      "industry": "AI 컴퓨팅·비트코인 채굴, 저탄소 데이터센터, HPC"
+      "industry": "HPC 데이터센터 임대, 비트코인 채굴"
     },
     {
       "ticker": "WULX",

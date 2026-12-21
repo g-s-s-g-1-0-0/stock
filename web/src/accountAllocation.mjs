@@ -15,62 +15,6 @@ const SWING_RISK_GROUP_RULES = [
   ['소비재', ['소비재', '식품', '유통', '화장품', '뷰티', '패션', '의류']],
   ['원자재', ['원자재', '광산', '희토류', '구리', '알루미늄', '금속']],
 ]
-const trendThemeRules = [
-  {
-    theme: 'AI 인프라',
-    keywords: ['AI 인프라', 'AI 서버', 'AI 팩토리', '데이터센터', 'GPU 클라우드', 'GPU 클러스터', 'HPC', '액침냉각', 'UPS'],
-  },
-  {
-    theme: 'AI 반도체',
-    keywords: ['AI GPU', 'AI칩', 'AI 칩', 'AI 반도체', 'AI 반도체 기판', 'CUDA', 'HBM', 'ASIC', 'GPU', '파운드리', '반도체', '첨단패키징', 'FC-BGA', '글라스 기판', 'CCL', '레이저 어닐링'],
-  },
-  {
-    theme: '우주항공',
-    keywords: ['우주', '위성', '발사체', '항공우주', '항공엔진', 'LEO', 'D2D', 'SpaceX', 'Rocket Lab', 'AST SpaceMobile', 'Planet Labs'],
-  },
-  {
-    theme: '방산·드론',
-    keywords: ['AI 방산', '방산', '국방', '드론', '무인기', '무인체계', '유도무기', '레이더', '자율무기'],
-  },
-  {
-    theme: '전력 인프라',
-    keywords: ['전력', '전력망', '전기장비', '가스터빈', '원전', 'SMR', '연료전지', '수소', '에너지 저장', '데이터센터 전력', 'AI 데이터센터'],
-  },
-  {
-    theme: '광통신·네트워크',
-    keywords: ['광통신', '광트랜시버', '트랜시버', '광케이블', '광송수신기', '광인터커넥트', '스위칭', '이더넷'],
-  },
-  {
-    theme: '로봇·자동화',
-    keywords: ['피지컬 AI', 'Physical AI', '로봇', '로보틱스', '협동로봇', '자동화', '휴머노이드', 'Optimus'],
-  },
-  {
-    theme: '양자컴퓨팅',
-    keywords: ['양자', '이온트랩', 'Quantum', '양자 네트워크'],
-  },
-  {
-    theme: '암호화폐·핀테크',
-    keywords: ['가상화폐', '비트코인', '이더리움', 'Solana', '스테이블코인', 'USDC', 'Coinbase', '블록체인'],
-  },
-  {
-    theme: '전기차·배터리',
-    keywords: ['전기차', '배터리', '2차전지', '리튬', '양극재', '자율주행', '로보택시'],
-  },
-  {
-    theme: '바이오·헬스케어',
-    keywords: ['바이오', '제약', '헬스케어', '의료', '재생의료', '바이오프린팅', 'Therapeutics'],
-  },
-  {
-    theme: '글로벌 K-뷰티',
-    keywords: ['K-뷰티', 'K뷰티', '글로벌 K-뷰티', '뷰티테크', '홈 뷰티', '화장품', '소셜커머스'],
-  },
-  {
-    theme: '원자재·희토류',
-    keywords: ['희토류', '리튬', '구리', '알루미늄', '광산', '금속', '자석'],
-  },
-]
-
-
 const SWING_RISK_GROUP_MAX_PERCENT = 20
 const price = (value) => Number(String(value || '').replace(/[^0-9.-]/g, '')) || 0
 export function currentTradePrice(trade, stocks = []) {
@@ -109,8 +53,14 @@ export function combineAccountPortfolios(summaries) {
   return total
 }
 const tradeKey = accountTradeKey
-const normalizeTrendText = (value) => String(value || '').toLowerCase().replace(/\s+/g, '').replace(/[·,|/()]/g, '')
-const normalizedKeywords = (values) => values.map(normalizeTrendText).filter((v) => v.length > 1 && v !== 'ai')
+function verifiedProfile(stock, cutoff) {
+  const profile = stock?.businessProfile
+  if (profile?.status !== 'verified' || profile.identity?.[2] !== stock.ticker
+      || !Array.isArray(profile.themes) || !profile.riskGroup
+      || !(Date.parse(profile.checkedAt) <= cutoff && cutoff < Date.parse(profile.expiresAt))) return null
+  return profile
+}
+
 // An undated signal can only rely on information available at the start of its Korean day.
 function eventTime(trade, side) {
   const stamp = Date.parse(trade[side + 'Timestamp'] ?? (side === 'buy' ? trade.entryQuoteAt : undefined))
@@ -125,11 +75,11 @@ function allocationBasis(trade, stocks, trends) {
   if (saved && saved.signalTime === cutoff && saved.ticker === trade.ticker
       && Number.isInteger(saved.trendRank) && saved.trendRank > 0
       && (saved.availableAt === null ? saved.trendRank === 99 : Date.parse(saved.availableAt) <= cutoff)) return saved
-  const profile = profileFor(trade.ticker)
-  const industry = profile?.industry ?? trade.entryIndustry ?? stocks.get(trade.ticker)?.industry ?? ''
-  const themes = profile?.themes ?? trendThemeRules
-    .filter((r) => normalizedKeywords(r.keywords).some((k) => normalizeTrendText(industry).includes(k)))
-    .map((r) => r.theme)
+  const stock = stocks.get(trade.ticker)
+  const curated = profileFor(trade.ticker)
+  const profile = curated ?? verifiedProfile(stock, cutoff)
+  const industry = profile?.industry ?? trade.entryIndustry ?? ''
+  const themes = profile?.themes ?? []
   const trend = trends.filter((r) => {
     const days = (parseTradeDate(trade.buyDate) - parseTradeDate(r.date)) / 86400000
     return days >= 0 && days < 7 && Date.parse(r.availableAt) <= cutoff
@@ -137,16 +87,23 @@ function allocationBasis(trade, stocks, trends) {
   // Descriptive keywords after the separator can name another, unrelated theme.
   const index = trend?.ranks?.slice(0, 10).findIndex((rank) =>
     themes.includes(rank.split('|', 1)[0].trim())) ?? -1
-  return { ticker: trade.ticker, signalTime: cutoff, industry, availableAt: trend?.ranks?.length ? trend.availableAt : null,
+  return { ticker: trade.ticker, signalTime: cutoff, industry,
+    ...(!curated && stock ? {
+      businessStatus: profile ? 'verified' : 'pending',
+      businessRiskGroup: profile?.riskGroup ?? '분류 확인 필요',
+      businessCheckedAt: profile?.checkedAt ?? null, businessSource: profile?.source ?? null,
+    } : {}),
+    availableAt: trend?.ranks?.length ? trend.availableAt : null,
     trendRank: index >= 0 ? index + 1 : 99, rankText: trend?.ranks?.[index] ?? '' }
 }
 export function signalAllocationBasis(trade, stocks, trends) {
   return allocationBasis(trade, new Map(stocks.map((stock) => [stock.ticker, stock])), trends)
 }
-export function swingRiskGroupOverride(ticker) {
-  return profileFor(ticker)?.riskGroup ?? null
+export function swingRiskGroupOverride(ticker, stock) {
+  return profileFor(ticker)?.riskGroup ?? (stock ? verifiedProfile(stock, Date.now())?.riskGroup ?? '분류 확인 필요' : null)
 }
 function swingRiskGroupForTrade(trade, stocks) {
+  if (trade.allocationBasis?.businessRiskGroup) return trade.allocationBasis.businessRiskGroup
   if (trade.entryRiskGroup && trade.entryRiskGroup !== '분류 확인 필요') return trade.entryRiskGroup
   const override = swingRiskGroupOverride(trade.ticker)
   if (override && ['보유 중', '매수 보류'].includes(trade.status)) return override
@@ -348,6 +305,7 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
       amountByTradeKey.set(key, amount)
       allocationPercents.set(key, recommendedPercent)
       allocationReasons.set(key, amount > 0 ? ''
+        : investmentType === 'swing' && trade.allocationBasis?.businessStatus === 'pending' ? '매수 신호 시점 사업 내용 확인 필요'
         : blockedByMegaTrend && !trade.allocationBasis?.availableAt ? '매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가'
         : blockedByMegaTrend ? '메가트렌드 Top 5 미충족'
         : duplicateSwingTicker ? '동일 종목은 한 포지션만 허용'
