@@ -2,7 +2,10 @@
 
 Retain only aggregate counts. Never persist private trades or personal identifiers.
 """
+import hashlib
+import json
 import os
+from pathlib import Path
 from collections import Counter
 from datetime import timedelta
 from math import floor
@@ -30,6 +33,29 @@ def check_private(owner, state, personal, settings):
                 has_prior_rows=any(t.get("buyDate") and t["buyDate"].replace(".", "-") < "2026-12-15" for t in personal))
 
 
+def historical_inputs(old, trends):
+    # Public snapshots from the first live-data commit containing each swing signal.
+    archive = json.loads(Path(__file__).with_name("verified_signal_inputs.json").read_text())
+    for row in trends:
+        if row["date"] in archive["weeks"]:
+            at, digest = archive["weeks"][row["date"]]
+            if hashlib.sha256(json.dumps(row["ranks"]).encode()).hexdigest() != digest:
+                raise ValueError("Ranking changed since verification")
+            row["availableAt"] = at
+    indexed = {r["slotId"]: dict(r) for r in old}
+    for slot, source in archive["signals"].items():
+        row = indexed[slot]
+        if row["buyPrice"] != source["price"] or row["investmentType"] != "swing":
+            raise ValueError("Historical price mismatch")
+        row["entryIndustry"] = source["industry"]
+        if source.get("riskGroup"):
+            row["entryRiskGroup"] = source["riskGroup"]
+        if "quoteAt" in source:
+            row["entryQuoteAt"] = source["quoteAt"]
+        row.pop("allocationBasis", None)
+    return list(indexed.values()), trends + archive["previous"]
+
+
 def verify_cash(rows, settings):
     """Independent replay of the operator's automatic swing amounts in whole won."""
     swing = [r for r in rows if logs.trade_investment_type(r) == "swing"]
@@ -38,43 +64,52 @@ def verify_cash(rows, settings):
     if not swing or not weights or any(logs.account_id(t) != "default" for t in swing):
         raise ValueError("Unexpected portfolio structure")
     cash = settings["initialCapital"]
-    dates = {logs.parse_trade_date(t["buyDate"]) for t in swing}
-    dates.update(logs.parse_trade_date(t["sellDate"]) for t in swing if not logs.is_tracked_trade(t))
-    day = min(dates)
     active = {}
     checks = 0
-    while day <= max(dates):
-        if day > min(dates):
+    events = []
+    for row in swing:
+        bought = logs.parse_trade_datetime(row.get("buyTimestamp") or row.get("entryQuoteAt") or row["buyDate"])
+        basis = row.get("allocationBasis", {})
+        at = basis.get("availableAt")
+        if at and logs.parse_trade_datetime(at) > bought:
+            raise ValueError("Future ranking")
+        if not row["investmentAmount"]:
+            continue
+        if policy.get("megaTrendOnly") and row.get("allocationRequestedAmount") is None:
+            if not at or basis["trendRank"] > 5:
+                raise ValueError("Funded without a qualifying ranking")
+        events.append((bought, 1, basis.get("trendRank", 99), row["ticker"], row))
+        if not logs.is_tracked_trade(row):
+            sold = logs.parse_trade_datetime(row["sellTimestamp"])
+            if sold < bought:
+                raise ValueError("Sale before entry")
+            events.append((sold, 2 if bought == sold else 0, 0, row["ticker"], row))
+    day = min(logs.parse_trade_date(t["buyDate"]) for t in swing)
+    for stamp, action, _, ticker, row in sorted(events, key=lambda e: e[:4]):
+        while day < stamp.astimezone(logs.KST).date():
+            day += timedelta(days=1)
             freq = settings["frequency"]
             due = (day.weekday()+1) % 7 == settings.get("dayOfWeek") if freq == "weekly" else (
                 day.day == settings["dayOfMonth"] and (freq != "yearly" or day.month == settings["monthOfYear"]))
             if due:
                 cash += settings["amount"]
-        exits = [r for r in swing if not logs.is_tracked_trade(r) and logs.parse_trade_date(r["sellDate"]) == day]
-        for row in exits:
-            if row["slotId"] in active:
-                cash += proceeds(active.pop(row["slotId"]))
-        base = cash + sum(t["investmentAmount"] for t in active.values())
-        buys = [r for r in swing if logs.parse_trade_date(r["buyDate"]) == day and r["investmentAmount"]]
-        for row in buys:
-            amount = row["investmentAmount"]
-            if amount < 0 or amount > cash or len(active) >= len(weights):
-                raise ValueError("Invalid cash or capacity")
-            if any(r["ticker"] == row["ticker"] for r in active.values()):
-                raise ValueError("Duplicate funded ticker")
-            if row.get("allocationRequestedAmount") is None:
-                expected = {min(cash, floor(base * pct / 100)) for pct in weights}
-                if any(w >= 5 for w in weights):
-                    expected.add(min(cash, floor(base * 5 / 100)))
-                if amount not in expected:
-                    raise ValueError("Swing amount mismatch")
-            active[row["slotId"]] = row
-            cash -= amount
-            checks += 1
-        for row in exits:
-            if row["slotId"] in active:
-                cash += proceeds(active.pop(row["slotId"]))
-        day += timedelta(days=1)
+        if action != 1:
+            cash += proceeds(active.pop(row["slotId"])[0])
+            continue
+        amount = row["investmentAmount"]
+        if amount < 0 or amount > cash or len(active) >= len(weights):
+            raise ValueError("Invalid cash or capacity")
+        if any(r["ticker"] == ticker for r, _ in active.values()):
+            raise ValueError("Duplicate funded ticker")
+        slot = min(set(range(len(weights))) - {i for _, i in active.values()})
+        base = cash + sum(t["investmentAmount"] for t, _ in active.values())
+        # Independently checked leveraged funds in the restored funded ledger.
+        pct = min(5, weights[slot]) if ticker in {"SOXL", "USD"} else weights[slot]
+        if row.get("allocationRequestedAmount") is None and amount != min(cash, floor(base * pct / 100)):
+            raise ValueError("Swing amount mismatch")
+        active[row["slotId"]] = (row, slot)
+        cash -= amount
+        checks += 1
     if not checks:
         raise ValueError("No funded control")
     return checks
@@ -83,6 +118,33 @@ def verify_cash(rows, settings):
 def proceeds(row):
     amount = row["investmentAmount"]
     return amount + floor(amount * row["returnPct"] / 100 + .5)
+
+
+def verify_prefixes(prepared, updated, stocks, settings, history):
+    """Replay every signal batch with later reports, signals and proceeds removed."""
+    def start(row):
+        return logs.parse_trade_datetime(row.get("buyTimestamp") or row.get("entryQuoteAt"))
+
+    expected = {row["slotId"]: row["investmentAmount"] for row in updated}
+    checked = 0
+    for cutoff in sorted({start(row) for row in prepared}):
+        prefix = []
+        for row in prepared:
+            if start(row) > cutoff:
+                continue
+            if row.get("sellTimestamp") and logs.parse_trade_datetime(row["sellTimestamp"]) > cutoff:
+                row = dict(row, sellDate="보유 중", sellPrice="-", returnPct=0, status="보유 중")
+                row.pop("sellTimestamp")
+                if row.get("allocationSignalStatus") != "매수 보류":
+                    row["allocationSignalStatus"] = "보유 중"
+            prefix.append(row)
+        reports = [t for t in history if t.get("availableAt") and logs.parse_trade_datetime(t["availableAt"]) <= cutoff]
+        replay = reconcile_account_trades(prefix, stocks, settings, reports)
+        for row in replay:
+            if row["investmentAmount"] != expected[row["slotId"]]:
+                raise ValueError("Later data changed an earlier allocation: " + row["ticker"])
+            checked += start(row) == cutoff
+    print("Point-in-time allocations verified", checked)
 
 
 def main():
@@ -104,7 +166,8 @@ def main():
         raise RuntimeError("Missing verified recovery inputs")
     if len({r["slotId"] for r in old}) != len(old) or max(r['date'] for r in trends) < '2026.12.21':
         raise RuntimeError("Missing verified recovery inputs")
-    updated = reconcile_account_trades(old, stocks, settings, trends)
+    prepared, history = historical_inputs(old, trends)
+    updated = reconcile_account_trades(prepared, stocks, settings, history)
     if updated != reconcile_account_trades(updated, stocks, settings, trends):
         raise RuntimeError("Replay inconsistent")
     for previous, current in zip(old, updated, strict=True):
@@ -120,6 +183,10 @@ def main():
             raise RuntimeError("Long-term cash check failed")
         if "�" in str(current):
             raise RuntimeError("Encoding error")
+    hyundai = next(t for t in updated if t["slotId"] == "005380_swing_7_20261221_1")
+    if hyundai["status"] != "매수 보류" or hyundai["investmentAmount"]:
+        raise ValueError("Entry before publication")
+    verify_prefixes(prepared, updated, stocks, settings, history)
     print("Verified funded swing amounts", verify_cash(updated, settings))
     print("Operator positions", len(updated), Counter(x["status"] for x in updated))
     print("Amount changes", sum(x["investmentAmount"] != y["investmentAmount"] for x,y in zip(old, updated)))
@@ -133,6 +200,9 @@ def main():
                                    (logs.STOCK_PUBLIC_PATH,stocks,logs.write_stock_payload)]:
             data = logs.load_json(path,{})
             writer({**data,"rows":rows})
+        report = logs.load_json(logs.API_DIR / "market-trends.json", {})
+        for parent in (logs.API_DIR, logs.TRADE_LOG_CACHE_PATH.parent):
+            (parent / "market-trends.json").write_text(json.dumps({**report, "rows": trends}, ensure_ascii=False, indent=2) + "\n")
         logs.write_trade_logs({**payload, "rows":updated})
 
 

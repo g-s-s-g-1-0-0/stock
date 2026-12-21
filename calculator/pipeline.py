@@ -2280,6 +2280,7 @@ def build_market_trends_cache() -> dict[str, Any]:
         new_row = analyze_market_trends_with_groq(news_text, api_key, signal_rows)
         if new_row.get("analysis", {}).get("status") != "news-verified":
             raise RuntimeError("뉴스 근거 검증을 통과한 분석 결과가 아닙니다.")
+        new_row["availableAt"] = now_iso()
         rows = upsert_market_trend_row(rows, new_row)
     except Exception as exc:  # noqa: BLE001 - keep the previous report without fabricating this week's news analysis
         detail = http_error_detail(exc) if isinstance(exc, urllib.error.HTTPError) else str(exc)

@@ -1887,6 +1887,7 @@ def run_trade_engine(
                 if account_settings is not None and not open_for_ticker:
                     candidate = {
                         'slotId': '__allocation_candidate__', 'investmentType': investment_type,
+                        'buyTimestamp': now.astimezone(timezone.utc).isoformat(),
                         'ticker': ticker, 'name': stock.get('name'), 'market': stock.get('market'),
                         'strategy': strategy_display_name(active_entry_codes[0]) if active_entry_codes else '-',
                         'buyDate': today, 'buyPrice': stock.get('currentPrice'), 'currentPrice': stock.get('currentPrice'),

@@ -36,7 +36,7 @@ jobs:
         run: |
           base=$(git rev-parse origin/live-data)
           git read-tree "$base"
-          git add -- {data/cache,web/public/api}/{stocks,technical,trade-logs}.json
+          git add -- {data/cache,web/public/api}/{stocks,technical,trade-logs,market-trends}.json
           if git diff --cached --quiet "$base"; then
             echo "Allocations already match"
             exit 0

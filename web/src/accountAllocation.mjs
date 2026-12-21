@@ -107,32 +107,53 @@ export function combineAccountPortfolios(summaries) {
 const tradeKey = accountTradeKey
 const normalizeTrendText = (value) => String(value || '').toLowerCase().replace(/\s+/g, '').replace(/[·,|/()]/g, '')
 const normalizedKeywords = (values) => values.map(normalizeTrendText).filter((v) => v.length > 1 && v !== 'ai')
-function tradePriority(trade, stocks, trends) {
-  const industry = normalizeTrendText(stocks.find((s) => s.ticker === trade.ticker)?.industry)
-  const rules = trendThemeRules.filter((r) => normalizedKeywords(r.keywords).some((k) => industry.includes(k)))
-  const trend = trends.find((r) => { const days = (parseTradeDate(trade.buyDate) - parseTradeDate(r.date)) / 86400000; return days >= 0 && days < 7 })
+// An undated signal can only rely on information available at the start of its Korean day.
+function eventTime(trade, side) {
+  const stamp = Date.parse(trade[side + 'Timestamp'] ?? (side === 'buy' ? trade.entryQuoteAt : undefined))
+  if (Number.isFinite(stamp)) return stamp
+  const start = parseTradeDate(trade[side + 'Date']) - 9 * 3600000
+  return start + (side === 'sell' ? 86400000 - 1 : 0)
+}
+
+function allocationBasis(trade, stocks, trends) {
+  const cutoff = eventTime(trade, 'buy')
+  const saved = trade.allocationBasis
+  if (saved && saved.signalTime === cutoff && saved.ticker === trade.ticker
+      && Number.isInteger(saved.trendRank) && saved.trendRank > 0
+      && (saved.availableAt === null ? saved.trendRank === 99 : Date.parse(saved.availableAt) <= cutoff)) return saved
+  const industry = trade.entryIndustry ?? stocks.get(trade.ticker)?.industry ?? ''
+  const rules = trendThemeRules.filter((r) => normalizedKeywords(r.keywords).some((k) => normalizeTrendText(industry).includes(k)))
+  const trend = trends.filter((r) => {
+    const days = (parseTradeDate(trade.buyDate) - parseTradeDate(r.date)) / 86400000
+    return days >= 0 && days < 7 && Date.parse(r.availableAt) <= cutoff
+  }).sort((a,b) => Date.parse(b.availableAt) - Date.parse(a.availableAt))[0]
   const index = trend?.ranks?.slice(0, 10).findIndex((rank) => rules.some((r) => {
     const text = normalizeTrendText(rank)
     return text.includes(normalizeTrendText(r.theme)) || normalizedKeywords(r.keywords).some((k) => text.includes(k))
   })) ?? -1
-  return { hasTrend: Boolean(trend?.ranks?.length), megaRank: index >= 0 && index < 5 ? 0 : 1, trendRank: index >= 0 ? index + 1 : 99 }
+  return { ticker: trade.ticker, signalTime: cutoff, industry, availableAt: trend?.ranks?.length ? trend.availableAt : null,
+    trendRank: index >= 0 ? index + 1 : 99, rankText: trend?.ranks?.[index] ?? '' }
+}
+export function signalAllocationBasis(trade, stocks, trends) {
+  return allocationBasis(trade, new Map(stocks.map((stock) => [stock.ticker, stock])), trends)
 }
 export function swingRiskGroupOverride(ticker) {
   return String(ticker || '').toUpperCase() === 'COHU' ? '반도체·AI 인프라' : null
 }
 function swingRiskGroupForTrade(trade, stocks) {
+  if (trade.entryRiskGroup && trade.entryRiskGroup !== '분류 확인 필요') return trade.entryRiskGroup
   const override = swingRiskGroupOverride(trade.ticker)
   if (override && ['보유 중', '매수 보류'].includes(trade.status)) return override
   if (trade.riskGroup && trade.riskGroup !== '분류 확인 필요') return trade.riskGroup
   const stock = stocks.get(trade.ticker) || {}
-  const industry = stock.industry || ''
+  const industry = trade.allocationBasis?.industry ?? stock.industry ?? ''
   const text = `${trade.ticker} ${trade.name || stock.name || ''} ${industry}`.toLowerCase()
   return SWING_RISK_GROUP_RULES.find(([, words]) => words.some((w) => text.includes(w)))?.[0]
     || (industry && industry !== '-' ? industry.split(',')[0].trim() : '분류 확인 필요')
 }
 function isLeveragedEtfTrade(trade, stocks) {
   const stock = stocks.get(trade.ticker) || {}
-  const text = `${trade.ticker} ${trade.name || stock.name || ''} ${stock.industry || ''}`.toLowerCase()
+  const text = `${trade.ticker} ${trade.name || stock.name || ''} ${trade.allocationBasis?.industry ?? stock.industry ?? ''}`.toLowerCase()
   return ['etf','etn','direxion','proshares','kodex','tiger'].some((v) => text.includes(v))
     && (['레버리지','인버스','곱버스','ultra','bull','bear'].some((v) => text.includes(v)) || /(^|\W)[+-]?[23]x(\W|$)/.test(text))
 }
@@ -174,14 +195,17 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
       .format(collectingActivation))
     : NaN
   const initialCash = initialCashOverride ?? settings.initialCapital
+  const stocksByTicker = new Map(stocks.map((stock) => [stock.ticker, stock]))
   const trades = inputTrades.map((t) => ({...t, status: !published && t.allocationSource === 'account' && ['보유 중', '매수 보류'].includes(t.status) ? (t.allocationSignalStatus || t.status) : t.status}))
-  const buyPriorityForTrade = (trade) => tradePriority(trade, stocks, trends)
+  for (const trade of trades) {
+    if (!published) trade.allocationBasis = allocationBasis(trade, stocksByTicker, trends)
+  }
+  const rank = (trade) => trade.allocationBasis?.trendRank ?? 99
   let runningCash = initialCash
   const slotWeights = allocationWeightsForProfile(investmentType, settings)
   const megaTrendOnly = settings.allocationByInvestmentType[investmentType].megaTrendOnly
   const allocationReasons = new Map()
   const allocationPercents = new Map()
-  const stocksByTicker = new Map(stocks.map((stock) => [stock.ticker, stock]))
   const occupiedSlots = new Map()
   const occupiedTickerCounts = new Map()
   const swingRiskGroupPercent = new Map()
@@ -193,29 +217,27 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
   let profitAmount = 0
   let realizedProfitAmount = 0
   let unrealizedProfitAmount = 0
-  const eventsByDate = new Map()
-  const addEvent = (date, field, trade) => {
-    const bucket = eventsByDate.get(date) ?? { buys: [], sells: [] }
-    bucket[field].push(trade)
-    eventsByDate.set(date, bucket)
+  // Only simultaneous signals compete by rank. Later exits cannot finance earlier entries.
+  const batches = new Map()
+  const addEvent = (time, field, trade) => {
+    const batch = batches.get(time) ?? { buys: [], sells: [] }
+    batch[field].push(trade)
+    batches.set(time, batch)
   }
-
   for (const trade of trades) {
-    addEvent(trade.buyDate.replaceAll('-', '.'), 'buys', trade)
+    const bought = eventTime(trade, 'buy')
+    addEvent(bought, 'buys', trade)
     if (!['보유 중', '매수 보류'].includes(trade.status) && trade.sellDate && trade.sellDate !== '-') {
-      addEvent(trade.sellDate.replaceAll('-', '.'), 'sells', trade)
+      addEvent(Math.max(bought, eventTime(trade, 'sell')), 'sells', trade)
     }
   }
-
-  const orderedDates = [...eventsByDate.keys()].sort((a, b) => parseTradeDate(a) - parseTradeDate(b))
-  let contributionCursor = orderedDates[0] ? tradeDateObject(orderedDates[0]) : new Date()
-
-  for (const date of orderedDates) {
+  let contributionCursor
+  for (const time of [...batches.keys()].sort((a, b) => a - b)) {
+    const date = new Date(time + 9 * 3600000).toISOString().slice(0, 10)
     const tradeDate = tradeDateObject(date)
-    runningCash += scheduledContributionBetween(contributionCursor, tradeDate, settings)
+    runningCash += scheduledContributionBetween(contributionCursor ?? tradeDate, tradeDate, settings)
     contributionCursor = tradeDate
-    const events = eventsByDate.get(date)
-    if (!events) continue
+    const events = batches.get(time)
 
     const settle = (trade) => {
       const key = tradeKey(trade)
@@ -237,21 +259,15 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
     }
 
     // A round trip cannot release proceeds before its own purchase.
-    const sameDay = events.sells.filter((trade) => parseTradeDate(trade.buyDate) === parseTradeDate(date))
-    for (const trade of events.sells) if (!sameDay.includes(trade)) settle(trade)
+    const simultaneous = events.sells.filter((trade) => eventTime(trade, 'buy') === time)
+    for (const trade of events.sells) if (!simultaneous.includes(trade)) settle(trade)
 
     const cashBeforeBuys = runningCash
     const allocationBaseBeforeBuys = cashBeforeBuys + [...occupiedSlots.keys()].reduce(
       (sum, key) => sum + (amountByTradeKey.get(key) ?? 0),
       0,
     )
-    const orderedBuys = [...events.buys].sort((a, b) => {
-      const aPriority = buyPriorityForTrade(a)
-      const bPriority = buyPriorityForTrade(b)
-      return aPriority.megaRank - bPriority.megaRank
-        || aPriority.trendRank - bPriority.trendRank
-        || a.ticker.localeCompare(b.ticker)
-    })
+    const orderedBuys = events.buys.sort((a,b) => rank(a) - rank(b) || a.ticker.localeCompare(b.ticker))
 
     for (const trade of orderedBuys) {
       const key = tradeKey(trade)
@@ -292,7 +308,7 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
           continue
         }
       }
-      const blockedByMegaTrend = megaTrendOnly && fixedAmount === null && buyPriorityForTrade(trade).megaRank !== 0
+      const blockedByMegaTrend = megaTrendOnly && fixedAmount === null && rank(trade) > 5
       const duplicateSwingTicker = investmentType === 'swing' && (occupiedTickerCounts.get(trade.ticker) ?? 0) > 0
       const riskGroup = investmentType === 'swing' ? swingRiskGroupForTrade(trade, stocksByTicker) : ''
       const slotIndex = fixedAmount === 0 || blockedByMegaTrend || duplicateSwingTicker
@@ -320,7 +336,7 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
       amountByTradeKey.set(key, amount)
       allocationPercents.set(key, recommendedPercent)
       allocationReasons.set(key, amount > 0 ? ''
-        : blockedByMegaTrend && !buyPriorityForTrade(trade).hasTrend ? '매수 주간 시장 트렌드 데이터 없음 · Top 5 확인 불가'
+        : blockedByMegaTrend && !trade.allocationBasis?.availableAt ? '매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가'
         : blockedByMegaTrend ? '메가트렌드 Top 5 미충족'
         : duplicateSwingTicker ? '동일 종목은 한 포지션만 허용'
         : fixedAmount === 0 ? '투자금 0원으로 지정'
@@ -341,7 +357,7 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
       cumulativeInvestmentAmount += amount
       runningCash -= amount
     }
-    for (const trade of sameDay) settle(trade)
+    for (const trade of simultaneous) settle(trade)
   }
 
   for (const trade of trades) {
@@ -357,7 +373,7 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
     }
   }
 
-  runningCash += scheduledContributionBetween(contributionCursor, new Date(asOf), settings)
+  runningCash += scheduledContributionBetween(contributionCursor ?? new Date(asOf), new Date(asOf), settings)
   const projectedCash = Math.round(runningCash)
   const cash = projectedCash
   const investedAmount = openInvestmentAmount
@@ -375,7 +391,7 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
       ...original,
       allocationSignalStatus: allocationSignalStatus || trade.status,
       allocationSource: 'account',
-      ...(tracked && investmentType === 'swing' ? { riskGroup: swingRiskGroupForTrade(trade, stocksByTicker) } : {}),
+      ...(tracked && investmentType === 'swing' ? { riskGroup: swingRiskGroupForTrade(trade, stocksByTicker), entryRiskGroup: swingRiskGroupForTrade(trade, stocksByTicker) } : {}),
       ...(trade.allocationRequestedAmount !== undefined || trade.allocationSource !== 'account' && typeof trade.investmentAmount === 'number' ? { allocationRequestedAmount: trade.allocationRequestedAmount ?? trade.investmentAmount } : {}),
       investmentAmount: amount,
       ...(tracked ? {

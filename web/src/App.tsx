@@ -11,7 +11,7 @@ import { isSupabaseConfigured, supabase, userDisplayName } from './supabase'
 import { isUsagePage, seoulDate } from './usageMetrics'
 import { compareTradeSignals } from './tradeOrder'
 import { createReadRecovery } from './readRecovery'
-import { calculateAccountPortfolio, combineAccountPortfolios, accountTradeKey, currentTradePrice, swingRiskGroupOverride } from './accountAllocation.mjs'
+import { calculateAccountPortfolio, combineAccountPortfolios, accountTradeKey, currentTradePrice, swingRiskGroupOverride, signalAllocationBasis } from './accountAllocation.mjs'
 
 type Market = 'KR' | 'US'
 type Valuation = '저평가' | '보통' | '고평가' | '판단 불가'
@@ -122,6 +122,10 @@ type TradeLog = {
   buyQuantity?: number
   allocationRequestedAmount?: number
   allocationSource?: string
+  allocationBasis?: ReturnType<typeof signalAllocationBasis>
+  entryQuoteAt?: string
+  entryIndustry?: string
+  entryRiskGroup?: string
   allocationSignalStatus?: TradeStatus
   ticker: string
   name?: string
@@ -1131,6 +1135,10 @@ function normalizeTradeLog(value: unknown): TradeLog | null {
     entrySessionDate: typeof candidate.entrySessionDate === 'string' ? candidate.entrySessionDate : undefined,
     allocationRequestedAmount: typeof candidate.allocationRequestedAmount === 'number' ? candidate.allocationRequestedAmount : undefined,
     allocationSource: typeof candidate.allocationSource === 'string' ? candidate.allocationSource : undefined,
+    allocationBasis: candidate.allocationBasis,
+    entryQuoteAt: candidate.entryQuoteAt,
+    entryIndustry: candidate.entryIndustry,
+    entryRiskGroup: candidate.entryRiskGroup,
     allocationSignalStatus: typeof candidate.allocationSignalStatus === 'string' ? candidate.allocationSignalStatus as TradeStatus : undefined,
     allocationStatus: typeof candidate.allocationStatus === 'string' ? candidate.allocationStatus : undefined,
     allocationReason: typeof candidate.allocationReason === 'string' ? candidate.allocationReason : undefined,
@@ -4259,14 +4267,6 @@ function trendRuleMatchesRank(rule: { theme: string; keywords: string[] }, rankT
 
   return normalizedTrendKeywords(rule.keywords)
     .some((keyword) => normalizedRankText.includes(keyword))
-}
-
-function isSameTrendWeek(tradeDate: string, trendDate: string) {
-  const tradeTime = parseTradeDate(tradeDate)
-  const trendTime = parseTradeDate(trendDate)
-  const diffDays = (tradeTime - trendTime) / 86_400_000
-
-  return diffDays >= 0 && diffDays < 7
 }
 
 const gnbMenus = ['HOME', '가치 분석', '기술 분석', '시장 주요 이벤트', '시장 트렌드']
@@ -10658,20 +10658,12 @@ function App() {
   }
 
   function trendReportMatchForTrade(trade: TradeLog) {
-    const stock = apiStocks.find((candidate) => candidate.ticker === trade.ticker)
-    const trendThemes = trendThemesForIndustry(stock?.industry)
-    if (trendThemes.length === 0) return null
-
-    const matchedTrend = apiMarketTrendRows.find((row) => isSameTrendWeek(trade.buyDate, row.date))
-    const matchedIndex = matchedTrend?.ranks.slice(0, 10).findIndex((rankText) => (
-      trendThemes.some((rule) => trendRuleMatchesRank(rule, rankText))
-    )) ?? -1
-
-    if (matchedIndex < 0 || !matchedTrend) return null
-    const rankText = matchedTrend.ranks[matchedIndex]
+    const { rankText, trendRank, industry } = signalAllocationBasis(trade, apiStocks, apiMarketTrendRows)
+    if (!rankText || trendRank > 10) return null
+    const trendThemes = trendThemesForIndustry(industry)
     const matchedTheme = trendThemes.find((rule) => trendRuleMatchesRank(rule, rankText))
     return {
-      rank: matchedIndex + 1,
+      rank: trendRank,
       theme: matchedTheme?.displayLabel ?? trendThemeLabel(rankText),
     }
   }
