@@ -3923,11 +3923,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-09:646abb8c20affbabb6023a8583ce2e1814e9aa156ec0c8e478246a72c9270b9f",
@@ -3950,11 +3950,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-09:322605501160f47629b53d21aa42184a73b0bfe6c75d1b34c258fe705333e606",
@@ -3977,11 +3977,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-09:d92cf39d6176ae55aeedaf0f3abf2111e170159358473dbae6e057981587ef1e",
@@ -4004,11 +4004,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-09:17d75ea68c47d4ce21680de3cca1a63e0d35cb485d1f96b40d1ffdfe2d29d245",
@@ -4031,11 +4031,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-09:ef9d1e87b32b991622cc6a292652b7a8c08db23505682e2b6e82bbc55a9da823",
@@ -4058,11 +4058,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-17T17:00:00+00:00:5d7423cde2115808d78bde23743850d3fef3159caed775f63c9df0dc5c27951c",
@@ -4090,11 +4090,11 @@
         "strategyCode": "3",
         "reason": "재매수 대기 해제 후 활성 신호 누락 복원"
       },
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-19T21:00:00+00:00:57a5a4f210dfde2e4539495356427fa22d502b6c1826cb7704da13e11b37bc3b",
@@ -4122,11 +4122,11 @@
         "strategyCode": "2",
         "reason": "재매수 대기 해제 후 활성 신호 누락 복원"
       },
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-20T01:00:00+00:00:822c32356f422b4922ddb85333293b14ca6661f43718b6dfb3bb90f1752a885c",
@@ -4154,11 +4154,11 @@
         "strategyCode": "2",
         "reason": "재매수 대기 해제 후 활성 신호 누락 복원"
       },
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-20T01:00:00+00:00:4eeb97a81e2ef9838bbf6a8265991005d628aa4ab5545bcd12ccad8235f6c241",
@@ -4186,11 +4186,11 @@
         "strategyCode": "2",
         "reason": "재매수 대기 해제 후 활성 신호 누락 복원"
       },
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-20T01:00:00+00:00:802f498eabb5e0e887f9d1e69562a115a9be42597816225cde8be08f17904541",
@@ -4218,11 +4218,11 @@
         "strategyCode": "2",
         "reason": "재매수 대기 해제 후 활성 신호 누락 복원"
       },
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-20T01:00:00+00:00:46964daec6e7c69ed6162c76a508b41e61928d65eb2bb154d02785ece18cd7e1",
@@ -4250,11 +4250,11 @@
         "strategyCode": "2",
         "reason": "재매수 대기 해제 후 활성 신호 누락 복원"
       },
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-20T17:00:00+00:00:5d7423cde2115808d78bde23743850d3fef3159caed775f63c9df0dc5c27951c",
@@ -4282,11 +4282,11 @@
         "strategyCode": "3",
         "reason": "재매수 대기 해제 후 활성 신호 누락 복원"
       },
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-23T09:00:00+00:00:57a5a4f210dfde2e4539495356427fa22d502b6c1826cb7704da13e11b37bc3b",
@@ -4314,11 +4314,11 @@
         "strategyCode": "2",
         "reason": "재매수 대기 해제 후 활성 신호 누락 복원"
       },
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-24T01:00:00+00:00:c531351acb7ade75f4d4e713c16d8a8356e885c53a04d5d8106af59208ea144f",
@@ -4346,11 +4346,11 @@
         "strategyCode": "2",
         "reason": "재매수 대기 해제 후 활성 신호 누락 복원"
       },
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-25T17:00:00+00:00:57a5a4f210dfde2e4539495356427fa22d502b6c1826cb7704da13e11b37bc3b",
@@ -4378,11 +4378,11 @@
         "strategyCode": "2",
         "reason": "재매수 대기 해제 후 활성 신호 누락 복원"
       },
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-01:69c74895caf9ff20759bff61c0cacd38b734208ed32c256abb653d98ccfb8915",
@@ -4405,11 +4405,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-01:726ecaccba1c04ae25b5496715d7059e14af83defe6397809fd43fb86706943b",
@@ -4432,11 +4432,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-07:d3248ef350bb48b829222993487b84a8d49429319e14c761af07bebc9aa6b449",
@@ -4459,11 +4459,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-07:e3edf68e417a80e5c8b036aa3ce07a9c9a2a9054eaa5a42540725d32310c4fd6",
@@ -4486,11 +4486,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-07:bc08084c70a2b89af7d924e7ecaae7c938939678a6905a336751407d32a8c8b6",
@@ -4513,11 +4513,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-07:6802049968aa9c3473678a165b33f80082c99bd9973a1e5c9236b67894008831",
@@ -4540,11 +4540,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-09:ea7367387717c2eef45d59274d709dab7d46b566703e3715da42f097face874c",
@@ -4567,11 +4567,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-11:e3edf68e417a80e5c8b036aa3ce07a9c9a2a9054eaa5a42540725d32310c4fd6",
@@ -4594,11 +4594,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-11:5c044694e7d6da35fb6b09107c60344553c72babcf0620c6588c22a683f3abfb",
@@ -4621,11 +4621,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
-      "allocationReason": ""
+      "allocationReason": "",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-15:5c044694e7d6da35fb6b09107c60344553c72babcf0620c6588c22a683f3abfb",
@@ -4648,11 +4648,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-15:6802049968aa9c3473678a165b33f80082c99bd9973a1e5c9236b67894008831",
@@ -4675,11 +4675,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-15:d3248ef350bb48b829222993487b84a8d49429319e14c761af07bebc9aa6b449",
@@ -4702,11 +4702,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-15:e3edf68e417a80e5c8b036aa3ce07a9c9a2a9054eaa5a42540725d32310c4fd6",
@@ -4729,11 +4729,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-15:bc08084c70a2b89af7d924e7ecaae7c938939678a6905a336751407d32a8c8b6",
@@ -4756,11 +4756,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-15:ea7367387717c2eef45d59274d709dab7d46b566703e3715da42f097face874c",
@@ -4783,11 +4783,11 @@
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "allocationSignalStatus": "보유 중",
       "allocationSource": "account",
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
-      "allocationReason": "매수 시점 보유 현금 부족"
+      "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationSignalStatus": "보유 중"
     }
   ]
 }
