@@ -12,6 +12,7 @@ from math import floor
 from urllib.parse import quote
 
 from calculator.account_allocation import reconcile_account_trades
+from calculator.industry_classification import INDUSTRY_PROFILES
 from scripts import record_web_api_logs as logs
 from scripts.collecting_notifications import private_key, date_time
 
@@ -47,12 +48,15 @@ def historical_inputs(old, trends):
         row = indexed[slot]
         if row["buyPrice"] != source["price"] or row["investmentType"] != "swing":
             raise ValueError("Historical price mismatch")
-        row["entryIndustry"] = source["industry"]
-        if source.get("riskGroup"):
-            row["entryRiskGroup"] = source["riskGroup"]
         if "quoteAt" in source:
             row["entryQuoteAt"] = source["quoteAt"]
+    for row in indexed.values():
+        # Only the incident workflow may replace a frozen classification.
+        profile = INDUSTRY_PROFILES[row["ticker"]]
         row.pop("allocationBasis", None)
+        row["entryIndustry"] = profile["industry"]
+        if row["investmentType"] == "swing":
+            row["entryRiskGroup"] = row["riskGroup"] = profile["riskGroup"]
     return list(indexed.values()), trends + archive["previous"]
 
 
@@ -99,15 +103,18 @@ def verify_cash(rows, settings):
         amount = row["investmentAmount"]
         if amount < 0 or amount > cash or len(active) >= len(weights):
             raise ValueError("Invalid cash or capacity")
-        if any(r["ticker"] == ticker for r, _ in active.values()):
+        if any(r["ticker"] == ticker for r, _, _ in active.values()):
             raise ValueError("Duplicate funded ticker")
-        slot = min(set(range(len(weights))) - {i for _, i in active.values()})
-        base = cash + sum(t["investmentAmount"] for t, _ in active.values())
+        slot = min(set(range(len(weights))) - {i for _, i, _ in active.values()})
+        base = cash + sum(t["investmentAmount"] for t, _, _ in active.values())
         # Independently checked leveraged funds in the restored funded ledger.
-        pct = min(5, weights[slot]) if ticker in {"SOXL", "USD"} else weights[slot]
+        pct = min(5, weights[slot]) if ticker in {"SOXL", "USD", "HOOG", "QLD", "418660", "SOXS"} else weights[slot]
+        exposure = sum(size for t, _, size in active.values() if t.get("riskGroup") == row.get("riskGroup"))
+        if exposure + pct > 20:
+            raise ValueError("Industry exposure exceeded")
         if row.get("allocationRequestedAmount") is None and amount != min(cash, floor(base * pct / 100)):
             raise ValueError("Swing amount mismatch")
-        active[row["slotId"]] = (row, slot)
+        active[row["slotId"]] = (row, slot, pct)
         cash -= amount
         checks += 1
     if not checks:
@@ -147,6 +154,45 @@ def verify_prefixes(prepared, updated, stocks, settings, history):
     print("Point-in-time allocations verified", checked)
 
 
+def check_themes(trades, reports):
+    for row in trades:
+        basis = row["allocationBasis"]
+        profile = INDUSTRY_PROFILES[row["ticker"]]
+        signal = logs.parse_trade_datetime(row.get("buyTimestamp") or row["entryQuoteAt"])
+        eligible = [report for report in reports if report.get("availableAt")
+                    and logs.parse_trade_datetime(report["availableAt"]) <= signal
+                    and 0 <= (logs.parse_trade_date(row["buyDate"]) - logs.parse_trade_date(report["date"])).days < 7]
+        report = max(eligible, key=lambda item: logs.parse_trade_datetime(item["availableAt"]), default={})
+        rank = next((i for i, text in enumerate(report.get("ranks", [])[:10], 1)
+                     if text.partition("|")[0].strip() in profile["themes"]), 99)
+        if (basis["industry"] != profile["industry"] or basis["trendRank"] != rank
+                or basis["availableAt"] != report.get("availableAt")):
+            raise ValueError("Signal classification mismatch " + row["ticker"])
+    print("Verified historical classifications", len(trades))
+
+
+def correct_industries(stocks):
+    cache = logs.TRADE_LOG_CACHE_PATH.parent
+    universe = cache.parent / "search_universe.json"
+    changes = {}
+    for path in (universe, logs.API_DIR / "stock-search.json", logs.API_DIR / "valuation.json"):
+        data = logs.load_json(path, {})
+        rows = data["rows"]
+        lookup = rows if isinstance(rows, dict) else {r["ticker"]: r for r in rows}
+        for symbol, profile in INDUSTRY_PROFILES.items():
+            lookup[symbol]["industry"] = profile["industry"]
+            lookup[symbol].pop("industryReviewedAt", None)
+        changes[path] = data
+        if path != universe:
+            changes[cache / path.name] = data
+    for row in stocks:
+        row["industry"] = INDUSTRY_PROFILES[row["ticker"]]["industry"]
+    if {row["ticker"] for row in stocks} != set(INDUSTRY_PROFILES):
+        raise ValueError("Review changed coverage before publishing")
+    print("Verified company profiles", len(stocks))
+    return changes
+
+
 def main():
     primary = os.environ["ADMIN_EMAILS"].split(",")[0].lower().strip()
     if not primary:
@@ -166,6 +212,7 @@ def main():
         raise RuntimeError("Missing verified recovery inputs")
     if len({r["slotId"] for r in old}) != len(old) or max(r['date'] for r in trends) < '2026.12.21':
         raise RuntimeError("Missing verified recovery inputs")
+    changes = correct_industries(stocks)
     prepared, history = historical_inputs(old, trends)
     updated = reconcile_account_trades(prepared, stocks, settings, history)
     if updated != reconcile_account_trades(updated, stocks, settings, trends):
@@ -186,6 +233,11 @@ def main():
     hyundai = next(t for t in updated if t["slotId"] == "005380_swing_7_20261221_1")
     if hyundai["status"] != "매수 보류" or hyundai["investmentAmount"]:
         raise ValueError("Entry before publication")
+    check_themes(updated, history)
+    amat = next(t for t in updated if t["slotId"] == "AMAT_swing_7_20261219_1")
+    if (amat["allocationBasis"]["trendRank"] != 2 or amat["investmentAmount"]
+            or amat["postRiskGroupPercent"] <= 20 or "20%" not in amat["allocationReason"]):
+        raise ValueError("AMAT must respect the semiconductor risk cap")
     verify_prefixes(prepared, updated, stocks, settings, history)
     print("Verified funded swing amounts", verify_cash(updated, settings))
     print("Operator positions", len(updated), Counter(x["status"] for x in updated))
@@ -195,6 +247,8 @@ def main():
         current, = logs.supabase_request("/rest/v1/user_settings?select=contribution_settings&owner_id=eq." + quote(owner, safe=""))
         if current["contribution_settings"] != settings:
             raise RuntimeError("Settings changed")
+        for path, data in changes.items():
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
         logs.sync_account_allocation_guidance(stocks, technical, updated)
         for path, rows, writer in [(logs.TECHNICAL_PUBLIC_PATH,technical,logs.write_technical_payload),
                                    (logs.STOCK_PUBLIC_PATH,stocks,logs.write_stock_payload)]:

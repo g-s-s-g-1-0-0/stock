@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 from typing import Any
 
 from .ticker_aliases import canonical_ticker
@@ -52,19 +54,18 @@ KR_ETF_NAME_RE = re.compile(
 )
 ETF_WORD_RE = re.compile(r"\b(etfs?|etns?)\b", re.IGNORECASE)
 
+# Shared with the account engine. An empty themes list is an intentional exclusion.
+INDUSTRY_PROFILES = json.loads(
+    (Path(__file__).resolve().parents[1] / "web/src/industryProfiles.json").read_text(encoding="utf-8")
+)
 CURATED_BY_TICKER: dict[str, tuple[str, str]] = {
-    "000150": ("성장주", "AI 인프라, 전자소재 CCL, 데이터센터 전력, 피지컬 AI·로보틱스, 연료전지"),
-    "000660": ("성장주", "반도체, 메모리, HBM, AI 메모리, DRAM"),
+    **{symbol: (row["category"], row["industry"]) for symbol, row in INDUSTRY_PROFILES.items()},
     "SKHY": ("성장주", "반도체, 메모리, HBM, AI 메모리, DRAM"),
     "SKHYV": ("성장주", "반도체, 메모리, HBM, AI 메모리, DRAM"),
-    "005930": ("혼합주", "반도체, 메모리·파운드리, 스마트폰, 소비자 가전"),
-    "277810": ("성장주", "협동로봇, 자동화, AI 로보틱스"),
     "034020": ("성장주", "원전, 에너지, SMR, 가스터빈"),
     "015760": ("가치주", "원전·에너지, 전력망, AI 기반 전력수요 관리"),
-    "005380": ("가치주", "자동차, 피지컬 AI, 자율주행·SDV, 로보틱스, 전기차"),
     "012450": ("성장주", "방산, 항공엔진, K-방산, 우주 산업·발사체"),
     "042660": ("성장주", "조선, 방산, LNG선, 잠수함"),
-    "042700": ("성장주", "반도체 장비, HBM 패키징, TC본더, 열압착 본딩"),
     "096770": ("성장주", "정유, 전기차 배터리, 데이터센터 냉각·전력 인프라"),
     "009150": ("혼합주", "AI 반도체 기판, MLCC, FC-BGA, 글라스 기판, AI 서버 부품"),
     "000270": ("가치주", "자동차, 전기차, PBV"),
@@ -76,72 +77,32 @@ CURATED_BY_TICKER: dict[str, tuple[str, str]] = {
     "086280": ("성장주", "종합물류, 해운, 완성차 운송, 3PL·SCM"),
     "000720": ("성장주", "건설, 토목·인프라, 주택·건축, 원전·신재생"),
     "353200": ("성장주", "반도체 패키지기판, PCB, 서버·네트워크, 전장"),
-    "011070": ("성장주", "AI 반도체 기판, FC-BGA, 카메라 모듈, 자동차 전장, RF-SiP"),
-    "039030": ("성장주", "반도체 레이저 장비, HBM·AI 반도체, 레이저 어닐링, 그루빙·다이싱"),
-    "278470": ("성장주", "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스"),
-    "079550": ("성장주", "AI 방산, 유도무기, 레이더, 무인체계·드론, 우주·위성"),
     "HOOD": ("성장주", "핀테크, 리테일 브로커리지, 암호화폐 거래"),
     "AVGO": ("혼합주", "반도체, 네트워크·AI 인프라, ASIC, 광트랜시버"),
-    "AMD": ("성장주", "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU"),
     "A": ("성장주", "생명과학·분석 장비, 계측, 진단·실험실 장비"),
-    "AAPL": ("혼합주", "스마트폰, 소비자 전자, 서비스, 자체 반도체"),
     "MSFT": ("혼합주", "소프트웨어·클라우드, AI, Azure, Copilot"),
     "GOOG": ("혼합주", "AI, 광고, 클라우드, Waymo, TPU, Gemini"),
-    "GOOGL": ("혼합주", "AI, 광고, 클라우드, Waymo, TPU, Gemini"),
-    "NVDA": ("성장주", "반도체, AI GPU, 데이터센터, CUDA"),
-    "TSLA": ("성장주", "전기차, 에너지, AI, FSD, 로보택시, 로봇(Optimus)"),
-    "MU": ("혼합주", "반도체, 메모리, DRAM, NAND, HBM"),
     "MRVL": ("성장주", "반도체, 데이터센터 ASIC, 네트워크·스토리지 반도체, 광인터커넥트"),
-    "ALAB": ("성장주", "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머"),
-    "LRCX": ("혼합주", "반도체 장비, 식각·증착"),
     "ON": ("성장주", "반도체, 전력·자동차용, SiC 전력반도체"),
-    "SNDK": ("가치주", "반도체, 플래시 스토리지, NAND, SSD"),
-    "ASTS": ("성장주", "우주 산업, 위성통신, LEO 위성, D2D 통신"),
-    "SPCX": ("성장주", "우주 산업, 발사체, 위성통신, Starlink"),
     "AVAV": ("성장주", "방산, 드론·무인기(UAS), 자율무기"),
-    "IONQ": ("성장주", "양자컴퓨팅, 이온트랩, 양자 네트워크"),
-    "RKLB": ("성장주", "우주 산업, 소형 발사체, 위성 배포"),
-    "PLTR": ("성장주", "AI·빅데이터·방산, AIP, 정부계약, AI 플랫폼"),
     "APP": ("성장주", "모바일 광고·AI, 애드테크, AI 최적화 엔진"),
-    "QQQ": ("스윙주", "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음"),
-    "QLD": ("스윙주", "나스닥100 지수 2배 레버리지 ETF(일일 2배)"),
-    "USD": ("스윙주", "다우존스 미국 반도체 지수 2배 레버리지 ETF(일일 2배)"),
-    "SOXL": ("스윙주", "NYSE 반도체 지수 3배 레버리지 ETF(일일 3배)"),
-    "HOOG": ("스윙주", "Robinhood(HOOD) 단일종목 2배 레버리지 ETF(일일 2배)"),
     "TSLL": ("스윙주", "테슬라(TSLA) 2배 레버리지 ETF(일일 2배), 전기차·AI 테마"),
     "TE": ("성장주", "에너지, 태양광 모듈·배터리 저장, AI 데이터센터 전력"),
     "ONDS": ("성장주", "방산·드론, 산업용 무선통신, 철도 자동화"),
-    "BE": ("성장주", "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력"),
-    "PL": ("성장주", "우주 산업, 위성 지구관측 데이터, 위성 이미지"),
-    "VRT": ("성장주", "AI 인프라, 데이터센터 전력·냉각, 액침냉각, UPS"),
-    "LITE": ("성장주", "광통신·데이터센터용 광부품, 트랜시버, 광송수신기"),
-    "TER": ("혼합주", "반도체 테스트 장비, 자동화 테스트, 협동로봇"),
     "ANET": ("혼합주", "네트워크, 데이터센터 스위칭, AI 네트워킹, 이더넷 스위치"),
     "ETN": ("혼합주", "전력관리, 전기장비, 데이터센터 전력 인프라, 항공·차량 전장"),
-    "IREN": ("성장주", "AI 컴퓨팅·비트코인 채굴, 데이터센터, GPU 클라우드, HPC"),
-    "WULF": ("성장주", "AI 컴퓨팅·비트코인 채굴, 저탄소 데이터센터, HPC"),
-    "CIFR": ("성장주", "AI 컴퓨팅·비트코인 채굴, 데이터센터, HPC"),
-    "NBIS": ("성장주", "AI 인프라, AI 클라우드, GPU 클러스터, 데이터센터"),
     "LPTH": ("성장주", "광학·포토닉스, 적외선·열화상 부품, 방산 광학"),
     "CONL": ("스윙주", "코인베이스(COIN) 2배 레버리지 ETF(일일 2배), 가상화폐·핀테크"),
-    "GLW": ("성장주", "광통신 인프라, 특수유리, 광케이블, AI 데이터센터 광섬유"),
-    "VST": ("성장주", "전력 발전, 원전·가스, AI 데이터센터 전력수요, AI 인프라"),
-    "ASX": ("성장주", "반도체 후공정, 패키징·테스트·EMS, 첨단패키징"),
     "CRCL": ("성장주", "가상화폐, 핀테크, 스테이블코인, USDC"),
     "SGML": ("성장주", "리튬, 2차전지 원자재, EV 배터리 소재"),
-    "AEHR": ("성장주", "반도체, 반도체 테스트 장비, 후공정 검사"),
     "MP": ("성장주", "희토류, EV 모터 소재, 자석 원료"),
     "PLAB": ("성장주", "반도체, 포토마스크, 첨단 노드, 파운드리 공급망"),
     "SKYT": ("성장주", "미국 파운드리, 특수공정, 국방·AI 엣지 반도체"),
     "SMTC": ("성장주", "광인터커넥트, 데이터센터 통신, AI 연결성"),
-    "COHR": ("성장주", "광학·레이저, 광인터커넥트, AI 데이터센터 부품"),
     "CIEN": ("성장주", "광네트워크, 장거리 전송, 데이터센터 연결"),
     "FORM": ("성장주", "반도체 테스트·계측, 프로브 카드·장비"),
-    "CRDO": ("성장주", "데이터센터, AI 인프라, 고속 인터커넥트"),
     "ACLS": ("성장주", "반도체 장비, 이온주입기"),
     "ONTO": ("성장주", "반도체 공정 제어·검사, 메트롤로지, 첨단 패키징"),
-    "INTC": ("성장주", "반도체, 데이터센터·AI 서버 칩, 파운드리, 네트워크·5G"),
-    "STX": ("성장주", "AI 인프라, 대용량 HDD, 스토리지, 데이터센터 저장장치"),
 }
 
 CURATED_BY_NAME: tuple[tuple[str, tuple[str, str]], ...] = (
@@ -201,7 +162,8 @@ KEYWORD_RULES: tuple[tuple[tuple[str, ...], tuple[str, str]], ...] = (
     (("Battery", "Lithium", "EVgo", "ChargePoint"), ("성장주", "2차전지, 전기차 배터리, 배터리 소재")),
     (("Aviation", "Aerospace", "AerCap", "Airlines", "Airways", "Aircraft", "Archer Aviation"), ("성장주", "우주항공, 항공기·항공 서비스, 도심항공모빌리티")),
     (("Utilities", "Utility", "Power", "Electric", "Ameren", "Renewable", "Clean Technologies"), ("성장주", "전력 인프라, 유틸리티, 신재생·청정에너지")),
-    (("Industrial", "Industries", "Machinery", "Equipment", "Manufacturing", "Automation", "Applied Industrial"), ("혼합주", "산업재, 장비·제조, 자동화")),
+    (("Semiconductor Equipment", "Semiconductor Machinery"), ("혼합주", "반도체 제조장비·소재")),
+    (("Industrial", "Industries", "Machinery", "Equipment", "Manufacturing", "Automation", "Applied Industrial"), ("혼합주", "산업재, 장비·제조")),
     (("Retail", "Outfitters", "Apparel", "Foods", "Food", "Ingredients", "Brands", "Restaurant", "Grocery", "Beverage", "Ambev"), ("혼합주", "소비재, 식품·유통, 브랜드 커머스")),
     (("Laboratories", "Laboratory", "Diagnostics", "Healthcare", "HomeCare", "Neuroscience", "Cognition", "Immune"), ("성장주", "바이오, 제약·헬스케어")),
     (("Software", "Cloud", "AI", "Artificial Intelligence"), ("성장주", "소프트웨어·클라우드, AI 플랫폼")),
@@ -212,7 +174,7 @@ KEYWORD_RULES: tuple[tuple[tuple[str, ...], tuple[str, str]], ...] = (
     (("Bancorp", "Bank", "Financial", "Capital", "Asset Management", "AllianceBernstein", "Investment", "Mortgage", "Guaranty", "Aegon", "AFLAC", "Assurant"), ("가치주", "금융, 은행·자산운용·증권")),
     (("Insurance", "American Corporation"), ("가치주", "보험·금융, 배당형 가치주")),
     (("REIT", "Realty", "Assets Trust", "Properties", "Apartment", "Real Estate", "Hospitality Trust"), ("가치주", "리츠, 부동산 임대, 배당형 자산")),
-    (("Gold", "Silver", "Mining", "Minerals", "Materials", "Alcoa"), ("성장주", "원자재, 광산·금속 소재, 배터리 공급망")),
+    (("Gold", "Silver", "Mining", "Minerals", "Alcoa"), ("성장주", "원자재, 광산·금속 소재, 배터리 공급망")),
     (("Education", "Creativity"), ("성장주", "교육 서비스, 에듀테크")),
 )
 

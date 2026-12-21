@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .industry_classification import classify_stock
+from .industry_classification import INDUSTRY_PROFILES, classify_stock
 
 SWING_MAX_POSITIONS = 10
 SWING_SLOT_PERCENT = 10.0
@@ -58,6 +58,9 @@ def _normalized_stock(stock: dict[str, Any]) -> dict[str, Any]:
 
 
 def risk_group_for_stock(stock: dict[str, Any]) -> str:
+    profile = INDUSTRY_PROFILES.get(_text(stock.get("ticker")).upper())
+    if profile:
+        return profile["riskGroup"]
     explicit = _text(stock.get("riskGroup"))
     if explicit and explicit != UNKNOWN_RISK_GROUP:
         return explicit

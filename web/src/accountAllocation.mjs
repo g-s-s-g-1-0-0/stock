@@ -1,3 +1,7 @@
+import profiles from './industryProfiles.json' with { type: 'json' }
+
+const profileFor = (ticker) => profiles[String(ticker || '').trim().toUpperCase()]
+
 // One allocation calculation for the browser and scheduled account reconciliation.
 const SWING_RISK_GROUP_RULES = [
   ['반도체·AI 인프라', ['반도체', 'hbm', 'dram', 'nand', 'gpu', 'asic', 'ai 인프라', 'ai 데이터센터', '데이터센터 연결', '인터커넥트', '광인터커넥트', '광통신', '트랜시버']],
@@ -121,16 +125,18 @@ function allocationBasis(trade, stocks, trends) {
   if (saved && saved.signalTime === cutoff && saved.ticker === trade.ticker
       && Number.isInteger(saved.trendRank) && saved.trendRank > 0
       && (saved.availableAt === null ? saved.trendRank === 99 : Date.parse(saved.availableAt) <= cutoff)) return saved
-  const industry = trade.entryIndustry ?? stocks.get(trade.ticker)?.industry ?? ''
-  const rules = trendThemeRules.filter((r) => normalizedKeywords(r.keywords).some((k) => normalizeTrendText(industry).includes(k)))
+  const profile = profileFor(trade.ticker)
+  const industry = profile?.industry ?? trade.entryIndustry ?? stocks.get(trade.ticker)?.industry ?? ''
+  const themes = profile?.themes ?? trendThemeRules
+    .filter((r) => normalizedKeywords(r.keywords).some((k) => normalizeTrendText(industry).includes(k)))
+    .map((r) => r.theme)
   const trend = trends.filter((r) => {
     const days = (parseTradeDate(trade.buyDate) - parseTradeDate(r.date)) / 86400000
     return days >= 0 && days < 7 && Date.parse(r.availableAt) <= cutoff
   }).sort((a,b) => Date.parse(b.availableAt) - Date.parse(a.availableAt))[0]
-  const index = trend?.ranks?.slice(0, 10).findIndex((rank) => rules.some((r) => {
-    const text = normalizeTrendText(rank)
-    return text.includes(normalizeTrendText(r.theme)) || normalizedKeywords(r.keywords).some((k) => text.includes(k))
-  })) ?? -1
+  // Descriptive keywords after the separator can name another, unrelated theme.
+  const index = trend?.ranks?.slice(0, 10).findIndex((rank) =>
+    themes.includes(rank.split('|', 1)[0].trim())) ?? -1
   return { ticker: trade.ticker, signalTime: cutoff, industry, availableAt: trend?.ranks?.length ? trend.availableAt : null,
     trendRank: index >= 0 ? index + 1 : 99, rankText: trend?.ranks?.[index] ?? '' }
 }
@@ -138,7 +144,7 @@ export function signalAllocationBasis(trade, stocks, trends) {
   return allocationBasis(trade, new Map(stocks.map((stock) => [stock.ticker, stock])), trends)
 }
 export function swingRiskGroupOverride(ticker) {
-  return String(ticker || '').toUpperCase() === 'COHU' ? '반도체·AI 인프라' : null
+  return profileFor(ticker)?.riskGroup ?? null
 }
 function swingRiskGroupForTrade(trade, stocks) {
   if (trade.entryRiskGroup && trade.entryRiskGroup !== '분류 확인 필요') return trade.entryRiskGroup
@@ -206,6 +212,7 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
   const megaTrendOnly = settings.allocationByInvestmentType[investmentType].megaTrendOnly
   const allocationReasons = new Map()
   const allocationPercents = new Map()
+  const exposures = new Map()
   const occupiedSlots = new Map()
   const occupiedTickerCounts = new Map()
   const swingRiskGroupPercent = new Map()
@@ -320,6 +327,11 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
       const recommendedPercent = investmentType === 'swing'
         ? (fixedPercent ?? (slotIndex >= 0 ? (leveragedEtf ? Math.min(5, configuredPercent) : configuredPercent) : 0))
         : configuredPercent
+      if (investmentType === 'swing') {
+        const currentRiskGroupPercent = swingRiskGroupPercent.get(riskGroup) ?? 0
+        exposures.set(key, { currentRiskGroupPercent, postRiskGroupPercent: currentRiskGroupPercent + recommendedPercent,
+          openPositionCount: occupiedSlots.size, maxPositionCount: slotWeights.length })
+      }
       const blockedByRiskGroup = investmentType === 'swing'
         && (
           riskGroup === '분류 확인 필요'
@@ -391,14 +403,14 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
       ...original,
       allocationSignalStatus: allocationSignalStatus || trade.status,
       allocationSource: 'account',
-      ...(tracked && investmentType === 'swing' ? { riskGroup: swingRiskGroupForTrade(trade, stocksByTicker), entryRiskGroup: swingRiskGroupForTrade(trade, stocksByTicker) } : {}),
+      ...(tracked && investmentType === 'swing' ? { ...exposures.get(key), riskGroup: swingRiskGroupForTrade(trade, stocksByTicker), entryRiskGroup: swingRiskGroupForTrade(trade, stocksByTicker) } : {}),
       ...(trade.allocationRequestedAmount !== undefined || trade.allocationSource !== 'account' && typeof trade.investmentAmount === 'number' ? { allocationRequestedAmount: trade.allocationRequestedAmount ?? trade.investmentAmount } : {}),
       investmentAmount: amount,
       ...(tracked ? {
         status: amount > 0 ? '보유 중' : '매수 보류',
         sellDate: amount > 0 ? '보유 중' : '-',
         allocationStatus: amount > 0 ? '진입 가능' : '매수 보류',
-        recommendedAllocationPercent: allocationPercents.get(key) ?? trade.recommendedAllocationPercent ?? 0,
+        recommendedAllocationPercent: amount > 0 ? allocationPercents.get(key) ?? trade.recommendedAllocationPercent ?? 0 : 0,
         allocationReason: allocationReasons.get(key) || '',
       } : {}),
     }

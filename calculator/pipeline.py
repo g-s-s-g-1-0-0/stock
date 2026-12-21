@@ -27,7 +27,7 @@ from time import sleep
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from .industry_classification import CATEGORY_VALUES, classify_stock, is_curated_ticker, looks_like_etf, summarize_industry
+from .industry_classification import CATEGORY_VALUES, INDUSTRY_PROFILES, classify_stock, is_curated_ticker, looks_like_etf, summarize_industry
 from .leveraged_reference import is_inverse_product, resolve_leveraged_reference
 from .industry_review import reviewed_industry_is_fresh
 from .market_regime import build_qqq_market_state, qqq_recent_ma200_min_distance
@@ -1672,6 +1672,9 @@ def split_trend_tokens(value: Any) -> list[str]:
 
 
 def stock_trend_themes(stock: dict[str, Any]) -> list[str]:
+    profile = INDUSTRY_PROFILES.get(str(stock.get("ticker", "")).strip().upper())
+    if profile is not None:
+        return list(profile["themes"])
     haystack = " ".join(str(stock.get(key) or "") for key in ("ticker", "name", "category", "industry", "rawIndustry", "products"))
     normalized_haystack = normalize_trend_token(haystack)
     themes: list[str] = []
