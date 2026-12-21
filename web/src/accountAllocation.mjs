@@ -115,7 +115,7 @@ function tradePriority(trade, stocks, trends) {
     const text = normalizeTrendText(rank)
     return text.includes(normalizeTrendText(r.theme)) || normalizedKeywords(r.keywords).some((k) => text.includes(k))
   })) ?? -1
-  return { megaRank: index >= 0 && index < 5 ? 0 : 1, trendRank: index >= 0 ? index + 1 : 99 }
+  return { hasTrend: Boolean(trend?.ranks?.length), megaRank: index >= 0 && index < 5 ? 0 : 1, trendRank: index >= 0 ? index + 1 : 99 }
 }
 export function swingRiskGroupOverride(ticker) {
   return String(ticker || '').toUpperCase() === 'COHU' ? '반도체·AI 인프라' : null
@@ -166,7 +166,7 @@ export function normalizeAccountSettings(candidate = {}) {
     monthOfYear: Math.min(12, Math.max(1, number(candidate.monthOfYear, 1))),
     dayOfMonth: number(candidate.dayOfMonth, 1), allocationByInvestmentType }
 }
-export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [], rawSettings = {}, investmentType = 'swing', initialCashOverride, asOf = new Date().toISOString()) {
+export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [], rawSettings = {}, investmentType = 'swing', initialCashOverride, asOf = new Date().toISOString(), published = false) {
   const settings = normalizeAccountSettings(rawSettings)
   const collectingActivation = investmentType === 'long_term' ? Date.parse(rawSettings.collectingSince ?? '') : NaN
   const collectingStartDay = Number.isFinite(collectingActivation)
@@ -174,7 +174,7 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
       .format(collectingActivation))
     : NaN
   const initialCash = initialCashOverride ?? settings.initialCapital
-  const trades = inputTrades.map((t) => ({...t, status: t.allocationSource === 'account' && ['보유 중', '매수 보류'].includes(t.status) ? (t.allocationSignalStatus || t.status) : t.status}))
+  const trades = inputTrades.map((t) => ({...t, status: !published && t.allocationSource === 'account' && ['보유 중', '매수 보류'].includes(t.status) ? (t.allocationSignalStatus || t.status) : t.status}))
   const buyPriorityForTrade = (trade) => tradePriority(trade, stocks, trends)
   let runningCash = initialCash
   const slotWeights = allocationWeightsForProfile(investmentType, settings)
@@ -201,9 +201,9 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
   }
 
   for (const trade of trades) {
-    addEvent(trade.buyDate, 'buys', trade)
-    if (trade.status !== '보유 중' && trade.sellDate !== '-') {
-      addEvent(trade.sellDate, 'sells', trade)
+    addEvent(trade.buyDate.replaceAll('-', '.'), 'buys', trade)
+    if (!['보유 중', '매수 보류'].includes(trade.status) && trade.sellDate && trade.sellDate !== '-') {
+      addEvent(trade.sellDate.replaceAll('-', '.'), 'sells', trade)
     }
   }
 
@@ -217,12 +217,12 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
     const events = eventsByDate.get(date)
     if (!events) continue
 
-    for (const trade of events.sells) {
+    const settle = (trade) => {
       const key = tradeKey(trade)
       const amount = amountByTradeKey.get(key) ?? 0
       const tradeProfit = Math.round(amount * (displayedTradeReturnPct(trade, stocks) ?? 0) / 100)
       runningCash += amount + tradeProfit
-      if (!occupiedSlots.has(key)) continue
+      if (!occupiedSlots.has(key)) return
       occupiedSlots.delete(key)
       const tickerCount = occupiedTickerCounts.get(trade.ticker) ?? 0
       if (tickerCount <= 1) occupiedTickerCounts.delete(trade.ticker)
@@ -235,6 +235,10 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
         swingAllocationByTradeKey.delete(key)
       }
     }
+
+    // A round trip cannot release proceeds before its own purchase.
+    const sameDay = events.sells.filter((trade) => parseTradeDate(trade.buyDate) === parseTradeDate(date))
+    for (const trade of events.sells) if (!sameDay.includes(trade)) settle(trade)
 
     const cashBeforeBuys = runningCash
     const allocationBaseBeforeBuys = cashBeforeBuys + [...occupiedSlots.keys()].reduce(
@@ -254,6 +258,14 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
       if (trade.status === '매수 보류' || trade.allocationSignalStatus === '매수 보류') {
         amountByTradeKey.set(key, 0)
         allocationReasons.set(key, trade.allocationReason || "서버 진입 한도에 따른 매수 보류")
+        continue
+      }
+      // A public preview has no access to the owner's private slot settings.
+      if (published && trade.allocationSource === 'account' && Number.isFinite(trade.investmentAmount)) {
+        const amount = Math.max(0, trade.investmentAmount)
+        amountByTradeKey.set(key, amount)
+        cumulativeInvestmentAmount += amount
+        runningCash -= amount
         continue
       }
       const requestedAmount = trade.allocationRequestedAmount ?? (trade.allocationSource !== 'account' ? trade.investmentAmount : null)
@@ -308,6 +320,7 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
       amountByTradeKey.set(key, amount)
       allocationPercents.set(key, recommendedPercent)
       allocationReasons.set(key, amount > 0 ? ''
+        : blockedByMegaTrend && !buyPriorityForTrade(trade).hasTrend ? '매수 주간 시장 트렌드 데이터 없음 · Top 5 확인 불가'
         : blockedByMegaTrend ? '메가트렌드 Top 5 미충족'
         : duplicateSwingTicker ? '동일 종목은 한 포지션만 허용'
         : fixedAmount === 0 ? '투자금 0원으로 지정'
@@ -328,6 +341,7 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
       cumulativeInvestmentAmount += amount
       runningCash -= amount
     }
+    for (const trade of sameDay) settle(trade)
   }
 
   for (const trade of trades) {
@@ -352,6 +366,7 @@ export function calculateAccountPortfolio(inputTrades, stocks = [], trends = [],
   const profitRate = cumulativeInvestmentAmount > 0 ? profitAmount / cumulativeInvestmentAmount * 100 : 0
 
   const resolvedTrades = trades.map((trade) => {
+    if (published && trade.allocationSource === 'account' && Number.isFinite(trade.investmentAmount)) return trade
     const { allocationSignalStatus, ...original } = trade
     const key = tradeKey(trade)
     const amount = amountByTradeKey.get(key) ?? 0

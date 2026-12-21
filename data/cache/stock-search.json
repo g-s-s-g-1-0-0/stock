@@ -2,8 +2,8 @@
   "meta": {
     "kind": "stock-search",
     "schedule": "derived",
-    "updatedAt": "2026-12-21T05:51:30+00:00",
-    "lastSuccessfulRun": "2026-12-21T05:51:30+00:00",
+    "updatedAt": "2026-12-21T06:38:39+00:00",
+    "lastSuccessfulRun": "2026-12-21T06:38:39+00:00",
     "failedReason": null
   },
   "rows": [
@@ -35774,7 +35774,7 @@
       "ticker": "ARM",
       "name": "Arm Holdings",
       "market": "US",
-      "category": "혼합주",
+      "category": "성장주",
       "industry": "Arm Holdings"
     },
     {
@@ -47233,7 +47233,7 @@
       "ticker": "COHU",
       "name": "Cohu",
       "market": "US",
-      "category": "혼합주",
+      "category": "성장주",
       "industry": "Cohu"
     },
     {
@@ -48598,7 +48598,7 @@
       "ticker": "CRWV",
       "name": "CoreWeave Class A",
       "market": "US",
-      "category": "혼합주",
+      "category": "성장주",
       "industry": "CoreWeave Class A"
     },
     {
@@ -64404,7 +64404,7 @@
       "ticker": "GNRC",
       "name": "Generac Holdlings",
       "market": "US",
-      "category": "혼합주",
+      "category": "가치주",
       "industry": "Generac Holdlings"
     },
     {
@@ -110863,7 +110863,7 @@
       "ticker": "UBER",
       "name": "Uber Technologies",
       "market": "US",
-      "category": "혼합주",
+      "category": "성장주",
       "industry": "Uber Technologies"
     },
     {

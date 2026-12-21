@@ -33,7 +33,7 @@ test('cash, industry cap, duplicate ticker, zero weight and explicit zero have a
 })
 
 test('mega trend filter and leveraged allocation use the same historical week', () => {
-  assert.match(calc([trade('QQQ')],settings({}, {megaTrendOnly:true})).trades[0].allocationReason, /메가트렌드/)
+  assert.match(calc([trade('QQQ')],settings({}, {megaTrendOnly:true})).trades[0].allocationReason, /시장 트렌드 데이터 없음/)
   const stocks = [{ticker:'QLD',name:'ProShares Ultra QQQ',industry:'AI 반도체 ETF'}]
   const trends = [{date:'2026.10.12',ranks:['AI 반도체 | 상승']}]
   const result = calc([trade('QLD',{name:'ProShares Ultra QQQ'})],settings({}, {megaTrendOnly:true}),stocks,trends)
@@ -139,4 +139,24 @@ test('system collecting signals cannot overdraw cash, but recorded purchases kee
   const recorded = summarize([first, { ...second, collectingSystemEntry: false, collectingEntry: true }])
   assert.equal(recorded.cash, -200000)
   assert.equal(recorded.trades[1].investmentAmount, 600000)
+})
+
+test('same-day exits settle once and free the slot by the next trading date', () => {
+  const first = trade('A', {sellDate:'2026-10-15', status:'익절', returnPct:10})
+  const second = trade('B', {buyDate:'2026.10.16'})
+  const summary = calc([first, second], settings({}, {slotCount:1, slotPercents:[10]}))
+  assert.equal(summary.realizedProfitAmount, 100000)
+  assert.equal(summary.trades[1].investmentAmount, 1010000)
+  assert.equal(summary.cash, 9090000)
+  assert.equal(summary.totalAsset, 10100000)
+})
+
+test('public preview preserves published amounts and deferrals while repricing open trades', () => {
+  const rows = [trade('A',{investmentAmount:750000}), trade('B',{investmentAmount:0,status:'매수 보류',sellDate:'-'})]
+    .map(row=>({...row,allocationSource:'account',allocationSignalStatus:'보유 중'}))
+  const summary = calculate(rows, [{ticker:'A',currentPrice:'$110'}], [], settings(), 'swing', undefined, '2026-10-17', true)
+  assert.deepEqual(summary.trades, rows)
+  assert.equal(summary.cash,9250000)
+  assert.equal(summary.totalAsset,10075000)
+  assert.equal(calc(rows).trades[1].investmentAmount,1000000)
 })

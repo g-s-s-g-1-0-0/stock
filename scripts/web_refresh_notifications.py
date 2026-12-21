@@ -254,17 +254,11 @@ def open_trades_for_investment_type(
     ]
 
 
-def trade_key(row: dict[str, Any]) -> tuple[str, str, str]:
-    slot_id = str(row.get("slotId") or "").strip()
-    if slot_id:
-        return (
-            trade_ticker(row),
-            slot_id,
-            str(row.get("strategy") or "").strip(),
-        )
+def trade_key(row: dict[str, Any]) -> tuple[str, str, str, str]:
     return (
+        str(row.get("investmentAccountId") or "default"),
         trade_ticker(row),
-        str(row.get("buyDate") or "").strip(),
+        str(row.get("slotId") or row.get("buyDate") or "").strip(),
         str(row.get("strategy") or "").strip(),
     )
 

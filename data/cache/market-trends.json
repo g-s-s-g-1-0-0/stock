@@ -2,28 +2,12 @@
   "meta": {
     "kind": "market-trends",
     "schedule": "0 15 * * 0",
-    "updatedAt": "2026-12-14T05:23:32+00:00",
-    "lastSuccessfulRun": "2026-12-14T05:23:32+00:00",
+    "updatedAt": "2026-12-21T06:38:39+00:00",
+    "lastSuccessfulRun": "2026-12-21T06:38:39+00:00",
     "analysisStatus": "news-verified",
     "failedReason": null
   },
   "rows": [
-    {
-      "date": "2026.06.15",
-      "ranks": [
-        "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징",
-        "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드",
-        "우주항공 | 위성, 발사체, 위성통신, 지구관측, SpaceX",
-        "암호화폐·핀테크 | 스테이블코인, 비트코인, 블록체인, 이더리움, 디지털 자산",
-        "전기차·배터리 | 전기차, 배터리, 리튬, 자율주행, 로보택시",
-        "원자재·희토류 | 희토류, 리튬, 구리, 알루미늄, 자석 소재",
-        "전력 인프라 | 전력망, 원전, SMR, 데이터센터 전력, 에너지 저장",
-        "방산·드론 | 방산, 드론, 무인체계, 유도무기, 레이더",
-        "글로벌 K-뷰티 | K-뷰티, 뷰티테크, 홈 뷰티 디바이스, 글로벌 소비재, 글로벌",
-        "레버리지 | 레버리지"
-      ],
-      "summary": "이번 주 전체 시장 분위기는 기술과 우주항공 분야의 강세로 특징지어지며, 특히 스페이스엑스 기업공개와 인공지능 관련 종목들이 주목받고 있습니다."
-    },
     {
       "date": "2026.06.22",
       "ranks": [
@@ -2376,6 +2360,195 @@
         "model": "openai/gpt-oss-20b",
         "attempts": 1,
         "newsCount": 64,
+        "sources": [
+          "https://feeds.marketwatch.com/marketwatch/topstories/",
+          "https://trends.google.com/trending/rss?geo=US",
+          "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+          "https://www.cnbc.com/id/19854910/device/rss/rss.html"
+        ],
+        "recoveryErrors": []
+      }
+    },
+    {
+      "date": "2026.12.21",
+      "ranks": [
+        "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징",
+        "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드",
+        "전력 인프라 | 전력망, 원전, SMR, 데이터센터 전력, 에너지 저장",
+        "우주항공 | 위성, 발사체, 위성통신, 지구관측, SpaceX",
+        "전기차·배터리 | 전기차, 배터리, 리튬, 자율주행, 로보택시",
+        "AI 규제 | AI 칩 수출, Nvidia, 법안",
+        "AI 모델 | OpenAI, Gemini, Claude",
+        "AI 보안 | Microsoft, 포스트퀀텀, NSA",
+        "AI 클라우드 | Nvidia, AI 클라우드, 고객 감시",
+        "AI 투자 | Anthropic, 주가, 시장가치"
+      ],
+      "summary": "인공지능과 반도체 산업의 규제·투자·기술 발전이 주식시장에 활력을 주고 있습니다.",
+      "newsEvidence": [
+        {
+          "sector": "AI 반도체",
+          "articles": [
+            {
+              "title": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
+              "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-18T21:26:06+00:00"
+            },
+            {
+              "title": "Micron offers year-end reassurance on AI buildout. But skepticism remains",
+              "url": "https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-18T21:27:34+00:00"
+            },
+            {
+              "title": "Micron earnings test tech-fueled stock market rally",
+              "url": "https://www.cnbc.com/2026/12/18/micron-earnings-tech-stock-market.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-18T11:14:04+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "AI 규제",
+          "articles": [
+            {
+              "title": "Senate approves AI chip export control bills amid Nvidia scandal, sends to House",
+              "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-20T20:06:14+00:00"
+            },
+            {
+              "title": "What’s next for Nvidia after Lutnick’s grilling in Congress",
+              "url": "https://www.cnbc.com/2026/12/18/whats-next-nvidia-lutnick-congress.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-18T13:24:32+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "AI 모델",
+          "articles": [
+            {
+              "title": "OpenAI shuts down experimental model after agents create an AI 'daughter,' organize a wedding",
+              "url": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-21T01:35:58+00:00"
+            },
+            {
+              "title": "Google launches Gemini Helium AI model that can cut coding costs",
+              "url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-18T19:20:57+00:00"
+            },
+            {
+              "title": "Anthropic to block Claude from being used to pretrain new AI models",
+              "url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-20T19:30:58+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "AI 보안",
+          "articles": [
+            {
+              "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning",
+              "url": "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-18T19:58:58+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "AI 클라우드",
+          "articles": [
+            {
+              "title": "Nvidia is making AI cloud providers police their customers’ customers, documents show",
+              "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-18T13:49:13+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "AI 투자",
+          "articles": [
+            {
+              "title": "Anthropic soars 12% to close above $2 trillion market cap for the first time",
+              "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-18T22:13:40+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "AI 물류",
+          "articles": [
+            {
+              "title": "Amazon signs deal with rival Zipline to boost drone deliveries",
+              "url": "https://www.cnbc.com/2026/12/18/amazon-signs-deal-with-rival-zipline-to-boost-drone-deliveries.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-18T19:25:48+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "AI 부동산",
+          "articles": [
+            {
+              "title": "SpaceX aborts Starship test flight due to fuel leak",
+              "url": "https://www.cnbc.com/2026/12/20/spacex-elon-musk-starship-test-flight.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-20T22:39:30+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "AI 주식시장",
+          "articles": [
+            {
+              "title": "Ignore death crosses and other nonsense — signs of market resilience are everywhere",
+              "url": "https://www.cnbc.com/investingclub/2026/12/20/cramer-ignore-death-crosses-other-nonsense-for-signs-of-market-grit.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-20T23:45:53+00:00"
+            },
+            {
+              "title": "From market rout to rally: How we navigated Wall Street's wild week in stocks",
+              "url": "https://www.cnbc.com/investingclub/2026/12/19/from-market-rout-to-rally-how-we-navigated-wall-streets-wild-week-in-stocks.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-19T18:19:58+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "AI 배당",
+          "articles": [
+            {
+              "title": "Dividend investing trounced the S&P 500 this year. Here's your income shopping list for 2027",
+              "url": "https://www.cnbc.com/2026/12/20/dividend-stocks-to-watch-2027.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-20T12:45:45+00:00"
+            }
+          ]
+        }
+      ],
+      "newsRanks": [
+        "AI 반도체 | Micron, AI 칩, 투자",
+        "AI 규제 | AI 칩 수출, Nvidia, 법안",
+        "AI 모델 | OpenAI, Gemini, Claude",
+        "AI 보안 | Microsoft, 포스트퀀텀, NSA",
+        "AI 클라우드 | Nvidia, AI 클라우드, 고객 감시",
+        "AI 투자 | Anthropic, 주가, 시장가치",
+        "AI 물류 | Amazon, Zipline, 드론",
+        "AI 부동산 | SpaceX, Starship, 연료 누수",
+        "AI 주식시장 | 주식시장, 리스크, 리밸런스",
+        "AI 배당 | 배당투자, S&P 500, 수익"
+      ],
+      "analysis": {
+        "status": "news-verified",
+        "model": "openai/gpt-oss-20b",
+        "attempts": 1,
+        "newsCount": 61,
         "sources": [
           "https://feeds.marketwatch.com/marketwatch/topstories/",
           "https://trends.google.com/trending/rss?geo=US",

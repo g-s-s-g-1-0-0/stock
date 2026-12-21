@@ -190,3 +190,60 @@ def test_deferred_exit_email_sent_once_for_operator_and_personal_account(monkeyp
         assert '※ 이 신호는 자금 배분 기준상 매수 보류로 기록된 종목입니다.' in body
     assert 'lastSignalEmailSentAt' in json.loads(after.read_text())['rows'][0]
     assert notifications.send_opinion_notifications(previous, current, before, after) == 0
+
+
+def test_each_account_has_its_own_cash_and_trade_identity():
+    rows = [holding(investmentAccountId=key) for key in ('default', 'other', 'removed')]
+    settings = {'initialCapital': 10000000, 'amount': 0,
+                'accounts': [{'id': 'other', 'initialCapital': 3000000}]}
+    result = reconcile_account_trades(rows, [], settings)
+    assert [trade['investmentAmount'] for trade in result] == [1000000, 300000, 0]
+    assert len({logs.trade_key(row) for row in rows}) == 3
+    assert logs.trade_key(holding()) == logs.trade_key(rows[0])
+
+
+def test_private_entry_uses_fresh_signal_and_default_account_only(monkeypatch):
+    monkeypatch.setattr(logs, 'should_defer_market_signal', lambda *args: False)
+    monkeypatch.setattr(logs, 'account_trend_rows', lambda: [])
+    now = datetime(2026, 10, 16, 14, tzinfo=timezone.utc)
+    stock = {'ticker':'QQQ', 'market':'US', 'currentPrice':'$100', 'opinion':'매수', 'industry':'반도체'}
+    row = {'opinion':'매수', 'entrySignalCodes':'3', 'freshEntrySignalCodes':[]}
+    settings = {'initialCapital':10000000, 'amount':0, 'collectingSince':now.isoformat()}
+
+    def run():
+        return logs.run_trade_engine([holding(investmentAccountId='other', manualExit=True)],
+            {'swing':['QQQ'], 'long_term':['QQQ']}, stocks=[stock], stocks_by_symbol={'QQQ':stock},
+            previous_stocks={}, technical={'QQQ':row}, previous_technical={}, season={}, deferred_tickers=set(),
+            nasdaq_peak_alert=False, recovery_ended=False, seed_after_reset=False, now=now, today='2026.10.16',
+            today_date=now.date(), mutate_public_state=False, account_settings=settings)
+
+    assert run()['appended'] == 0
+    row['freshEntrySignalCodes'] = ['1']
+    result = run()
+    assert result['appended'] == 1
+    assert result['trades'][-1]['investmentAmount'] == 1000000
+    assert result['trades'][-1]['strategy'].startswith('1.')
+    stock['currentPrice'] = '-'
+    assert run()['appended'] == 0
+
+
+def test_private_exit_needs_a_current_quote_and_uses_each_entry_price(monkeypatch):
+    monkeypatch.setattr(logs, 'should_defer_market_signal', lambda *args: False)
+    now = datetime(2026, 10, 16, 14, tzinfo=timezone.utc)
+    stock = {'ticker':'QQQ', 'market':'US', 'currentPrice':'-', 'opinion':'관망'}
+    rows = [holding(investmentAccountId='first'), holding(investmentAccountId='second')]
+    rows[1]['buyPrice'] = '$60'
+    assert notifications.trade_key(rows[0]) != notifications.trade_key(rows[1])
+
+    def run():
+        return logs.run_trade_engine(rows, {}, stocks=[stock], stocks_by_symbol={'QQQ':stock},
+            previous_stocks={}, technical={'QQQ':{'현재가':'$60'}}, previous_technical={}, season={},
+            deferred_tickers=set(), nasdaq_peak_alert=False, recovery_ended=False, seed_after_reset=False,
+            now=now, today='2026.10.16', today_date=now.date(), mutate_public_state=False)
+
+    assert run()['closed'] == 0
+    stock['currentPrice'] = '$60'
+    assert run()['closed'] == 1
+    assert rows[0]['sellPrice'] == '$60'
+    assert rows[0]['returnPct'] == -40
+    assert rows[1]['status'] == '보유 중'

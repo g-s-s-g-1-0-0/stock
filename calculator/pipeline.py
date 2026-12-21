@@ -578,6 +578,8 @@ def qqq_market_state_snapshot() -> dict[str, Any]:
     if qqq.get("closeD1"):
         daily_return = (float(qqq["close"]) / float(qqq["closeD1"]) - 1) * 100
     state.update({
+        "dailyPriceDate": daily_price_date_label(qqq.get("date"), "US"),
+        "previousDailyPriceDate": daily_price_date_label(qqq["tradingDates"][-2], "US"),
         "trendEntryBlocked": trend_market_blocked(qqq_rows),
         "ma20": qqq.get("ma20"),
         "ma60": qqq.get("ma60"),
@@ -876,6 +878,7 @@ def load_strategy_season_state() -> dict[str, Any]:
         "open": bool(season.get("open")),
         "sawRecovery": bool(season.get("sawRecovery")),
         "nonRecoveryStreak": int(season.get("nonRecoveryStreak") or 0),
+        "nonRecoverySession": season.get("nonRecoverySession"),
         "openedAt": season.get("openedAt"),
         "openedByTicker": season.get("openedByTicker"),
         "updatedAt": season.get("updatedAt"),
@@ -894,6 +897,7 @@ def save_strategy_season_state(season: dict[str, Any]) -> None:
         "open": bool(season.get("open")),
         "sawRecovery": bool(season.get("sawRecovery")),
         "nonRecoveryStreak": int(season.get("nonRecoveryStreak") or 0),
+        "nonRecoverySession": season.get("nonRecoverySession"),
         "openedAt": season.get("openedAt"),
         "openedByTicker": season.get("openedByTicker"),
         "updatedAt": season.get("updatedAt") or now_iso(),
@@ -1084,13 +1088,14 @@ def latest_technical_row(
         inverse=inverse,
     )
     # Account investing evaluates fresh entries independently of shared swing holdings.
-    collecting_buy = evaluate_buy_condition(
+    fresh_buy = evaluate_buy_condition(
         ind, vix=vix, ixic_dist=ixic_dist, ixic_filter_active=ixic_filter_active,
         nasdaq_buy_block_max=nasdaq_buy_block_max,
         is_recovery_market=bool(qqq_market_state.get("isRecoveryMarket")) if qqq_market_state else False,
         season_open=season_open, inverse=inverse,
+        trend_signal=trend_signal, trend_market_allowed=trend_market_allowed,
     )
-    collecting_code = collecting_buy.get("strategyType")
+    fresh_code = fresh_buy.get("strategyType")
     event_watch_active = market_event != "당분간 없음"
     if event_watch_active:
         opinion = "관망"
@@ -1204,7 +1209,8 @@ def latest_technical_row(
         "marketEvent": market_event,
         "entryStrategy": strategy,
         "entrySignalCodes": ",".join(str(code) for code in entry_signal_codes if code),
-        "collectingEntrySignalCodes": [collecting_code] if not event_watch_active and collecting_code in {"1", "2"} else [],
+        "freshEntrySignalCodes": [fresh_code] if not event_watch_active and fresh_code else [],
+        "collectingEntrySignalCodes": [fresh_code] if not event_watch_active and fresh_code in {"1", "2"} else [],
         "entrySignals": ", ".join(strategy_display_name(code) for code in entry_signal_codes if code),
         "trendSignal": trend_signal,
         "tradingDates": [daily_price_date_label(value, stock["market"]) for value in row.get("tradingDates", [])],
@@ -1402,6 +1408,9 @@ def build_technical_cache(universe: list[dict[str, str]] | None = None) -> dict[
         except Exception as exc:  # noqa: BLE001 - batch should preserve partial success
             if stock["ticker"] in existing_rows:
                 preserved = dict(existing_rows[stock["ticker"]])
+                preserved["dataStatus"] = "stale"
+                preserved["freshEntrySignalCodes"] = []
+                preserved["collectingEntrySignalCodes"] = []
                 preserved["실적발표일 (한국 시간 기준)"] = refresh_earnings_date_label(
                     preserved.get("실적발표일 (한국 시간 기준)") or "-"
                 )
@@ -1417,6 +1426,7 @@ def build_technical_cache(universe: list[dict[str, str]] | None = None) -> dict[
                 "open": True,
                 "sawRecovery": bool(season.get("sawRecovery")),
                 "nonRecoveryStreak": int(season.get("nonRecoveryStreak") or 0),
+                "nonRecoverySession": season.get("nonRecoverySession"),
                 "openedAt": season_opened_at or refreshed_at,
                 "openedByTicker": season_opened_by,
                 "updatedAt": refreshed_at,
@@ -1429,6 +1439,7 @@ def build_technical_cache(universe: list[dict[str, str]] | None = None) -> dict[
                 "open": season_open,
                 "sawRecovery": bool(season.get("sawRecovery")),
                 "nonRecoveryStreak": int(season.get("nonRecoveryStreak") or 0),
+                "nonRecoverySession": season.get("nonRecoverySession"),
                 "openedAt": season_opened_at or season.get("openedAt"),
                 "openedByTicker": season_opened_by or season.get("openedByTicker"),
                 "updatedAt": refreshed_at,

@@ -4,8 +4,6 @@ on:
   schedule:
     # Daily valuation refresh + earnings D-1 emails: Monday–Sunday 00:00 KST (UTC 15:00).
     - cron: "0 15 * * *"
-    # Weekly market trends + universe report: Monday 00:00 KST (Sunday 15:00 UTC).
-    - cron: "0 15 * * 0"
   workflow_dispatch:
     inputs:
       refresh_scope:
@@ -114,13 +112,26 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             PUBLISH_AT=""
             SEND_NOTIFICATIONS="true"
-            # Exact match first: weekly `0 15 * * 0` must not fall through to daily valuation.
-            if [ "${{ github.event.schedule }}" = "0 15 * * 0" ]; then
-              TASKS="stock-universe market-trends market-events"
+            # One scheduled writer. Two simultaneous jobs can evict each other from the queue.
+            TASKS="valuation"
+            FORCE_REFRESH="false"
+            if [ "$(TZ=Asia/Seoul date +%u)" = "1" ]; then
+              TASKS="valuation stock-universe market-trends market-events"
               FORCE_REFRESH="true"
-            else
-              TASKS="valuation"
-              FORCE_REFRESH="false"
+            elif ! python - <<'PYTHON'
+          import json
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          today = datetime.now(ZoneInfo("Asia/Seoul")).date()
+          monday = (today - timedelta(days=today.weekday())).strftime("%Y.%m.%d")
+          with open("web/public/api/market-trends.json") as file:
+              rows = json.load(file)["rows"]
+          raise SystemExit(0 if any(r.get("date") == monday and r.get("ranks") for r in rows) else 1)
+          PYTHON
+            then
+              echo "::warning::Missing current weekly market trends, retrying analysis."
+              TASKS="valuation market-trends"
+              FORCE_REFRESH="true"
             fi
           else
             case "${{ inputs.refresh_scope }}" in

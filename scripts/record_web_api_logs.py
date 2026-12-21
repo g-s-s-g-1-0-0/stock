@@ -38,6 +38,7 @@ from calculator.rules import (
     strategy_display_name,
 )
 
+from scripts.record_signal_snapshots import record_daily_signal_snapshots
 
 API_DIR = ROOT_DIR / "web" / "public" / "api"
 PREVIOUS_STOCKS_PATH = Path(
@@ -331,26 +332,23 @@ def restore_previous_signal_state(
         ("exitReason", None),
         ("entryStrategy", "-"),
         ("entrySignalCodes", ""),
+        ("freshEntrySignalCodes", None),
         ("entrySignals", ""),
     ):
         changed = restore_signal_field(technical_row, previous_technical_row, key, default) or changed
     return changed
 
 
-def trade_key(trade: dict[str, Any]) -> tuple[str, str, str, str]:
-    investment_type = trade_investment_type(trade)
-    slot_id = str(trade.get("slotId") or "").strip()
-    if slot_id:
-        return (
-            str(trade.get("ticker") or "").strip().upper(),
-            investment_type,
-            slot_id,
-            strategy_code(trade.get("strategy")),
-        )
+def account_id(trade: dict[str, Any]) -> str:
+    return str(trade.get("investmentAccountId") or "default")
+
+
+def trade_key(trade: dict[str, Any]) -> tuple[str, str, str, str, str]:
     return (
+        account_id(trade),
         str(trade.get("ticker") or "").strip().upper(),
-        investment_type,
-        str(trade.get("buyDate") or "").strip(),
+        trade_investment_type(trade),
+        str(trade.get("slotId") or trade.get("buyDate") or "").strip(),
         strategy_code(trade.get("strategy")),
     )
 
@@ -383,7 +381,7 @@ def has_deferred_buy_log(
     return False
 
 
-def public_trade_identity(trade: dict[str, Any]) -> tuple[str, str, str, str] | None:
+def public_trade_identity(trade: dict[str, Any]) -> tuple[str, str, str, str, str] | None:
     """Identify one closed automatic entry, independently of its generated slot ID."""
     if is_tracked_trade(trade):
         return None
@@ -392,12 +390,12 @@ def public_trade_identity(trade: dict[str, Any]) -> tuple[str, str, str, str] | 
     buy_date = parse_trade_date(trade.get("buyDate"))
     if not ticker or not strategy or buy_date is None:
         return None
-    return (trade_investment_type(trade), ticker, strategy, buy_date.isoformat())
+    return (account_id(trade), trade_investment_type(trade), ticker, strategy, buy_date.isoformat())
 
 
 def dedupe_public_trades(trades: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Keep the first recorded automatic trade for a ticker/strategy/day."""
-    seen: set[tuple[str, str, str, str]] = set()
+    seen: set[tuple[str, str, str, str, str]] = set()
     deduped: list[dict[str, Any]] = []
     for trade in trades:
         identity = public_trade_identity(trade)
@@ -506,13 +504,20 @@ def strategy_3_support_stop(row: dict[str, Any], entry_price: float) -> tuple[st
     return name, round(support - buffer, 2)
 
 
-def confirm_strategy_3_market_exit(trade: dict[str, Any], qqq_premium: float | None, held_days: int, today: str) -> bool:
+def confirm_strategy_3_market_exit(
+    trade: dict[str, Any], qqq_premium: float | None, held_days: int, today: str,
+    previous_session: str | None = None,
+) -> bool:
+    if not today:
+        return False
     if held_days < 3 or qqq_premium is None or qqq_premium < 10.5:
         if qqq_premium is not None and qqq_premium < 10.5:
             trade.pop("s3HighRegimeDays", None)
             trade.pop("s3HighRegimeDate", None)
         return False
     if trade.get("s3HighRegimeDate") != today:
+        if previous_session and trade.get("s3HighRegimeDate") != previous_session:
+            trade["s3HighRegimeDays"] = 0
         trade["s3HighRegimeDate"] = today
         trade["s3HighRegimeDays"] = int(trade.get("s3HighRegimeDays") or 0) + 1
     return int(trade.get("s3HighRegimeDays") or 0) >= 2
@@ -1196,7 +1201,7 @@ def serialize_trade(trade: dict[str, Any]) -> str:
 
 def merge_personal_engine_result(
     owner_id: str,
-    before_by_key: dict[tuple[str, str, str, str], str],
+    before_by_key: dict[tuple[str, str, str, str, str], str],
     engine_trades: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
     """엔진 결과를 저장 직전의 최신 원격 로그와 병합한다.
@@ -1371,6 +1376,44 @@ def repair_unqualified_buy_opinions(stocks, technical, trades, today_date) -> bo
     return changed
 
 
+def confirm_recovery_end(season: dict[str, Any], market: dict[str, Any]) -> bool:
+    """Count consecutive QQQ trading dates, not refreshes or Korean calendar dates."""
+    session = parse_trade_date(market.get("dailyPriceDate"))
+    if not session or market.get("premiumPercent") is None or "isRecoveryMarket" not in market:
+        return False
+    last = parse_trade_date(season.get("nonRecoverySession"))
+    if last and session < last:
+        return False
+    if market["isRecoveryMarket"] or not season.get("sawRecovery"):
+        if market["isRecoveryMarket"] and season.get("open"):
+            season["sawRecovery"] = True
+        season.update(nonRecoveryStreak=0, nonRecoverySession=None)
+        return False
+    if session != last:
+        previous = parse_trade_date(market.get("previousDailyPriceDate"))
+        streak = int(season.get("nonRecoveryStreak") or 0) if last and last == previous else 0
+        season.update(nonRecoverySession=session.isoformat(), nonRecoveryStreak=streak + 1)
+    return bool(season.get("open")) and season["nonRecoveryStreak"] >= STRATEGY_RULES["RECOVERY_EXIT_CONFIRM_DAYS"]
+
+
+def sync_decision_logs(technical: dict[str, Any]) -> bool:
+    """Keep the displayed verdict consistent after holding and market-hour overrides."""
+    changed = False
+    for ticker, row in technical.items():
+        if not isinstance(row, dict) or not row.get("decisionLog"):
+            continue
+        lines = row["decisionLog"].splitlines()
+        if len(lines) < 2 or not lines[0].startswith(f"{ticker} 최종 판단:"):
+            continue
+        lines[0] = f"{ticker} 최종 판단: {row['opinion']}"
+        lines[1] = f"진입 전략: {row.get('entryStrategy') or '-'}"
+        updated = "\n".join(lines)
+        if updated != row["decisionLog"]:
+            row["decisionLog"] = updated
+            changed = True
+    return changed
+
+
 def update_trade_logs(
     stocks: list[dict[str, Any]],
     previous_stocks: dict[str, dict[str, Any]],
@@ -1393,24 +1436,10 @@ def update_trade_logs(
     today = kst_trade_date()
     today_date = parse_trade_date(today) or datetime.now(timezone.utc).astimezone(KST).date()
     nasdaq_peak_alert = bool((qqq_market_state or {}).get("peakTriggered"))
-    is_recovery_market = bool((qqq_market_state or {}).get("isRecoveryMarket"))
     regime_label = str((qqq_market_state or {}).get("regimeLabel") or "") or None
     market_premium = parse_price((qqq_market_state or {}).get("premiumPercent"))
     season = load_strategy_season_state()
-    confirm_days = int(STRATEGY_RULES.get("RECOVERY_EXIT_CONFIRM_DAYS", 2))
-    if is_recovery_market:
-        if season.get("open"):
-            season["sawRecovery"] = True
-        season["nonRecoveryStreak"] = 0
-    elif season.get("sawRecovery"):
-        season["nonRecoveryStreak"] = int(season.get("nonRecoveryStreak") or 0) + 1
-    else:
-        season["nonRecoveryStreak"] = 0
-    recovery_ended = (
-        bool(season.get("open"))
-        and bool(season.get("sawRecovery"))
-        and int(season.get("nonRecoveryStreak") or 0) >= confirm_days
-    )
+    recovery_ended = confirm_recovery_end(season, qqq_market_state or {})
     seed_after_reset = runtime_reset_requested()
     now = datetime.now(timezone.utc)
     signal_state_changed = False
@@ -1483,6 +1512,7 @@ def update_trade_logs(
     signal_state_changed = sync_account_allocation_guidance(stocks, technical, result["trades"]) or signal_state_changed
     signal_state_changed = repair_unqualified_buy_opinions(stocks, technical, result['trades'], today_date) or signal_state_changed
 
+    signal_state_changed = sync_decision_logs(technical) or signal_state_changed
     refreshed_at = publish_iso()
     payload = {
         "meta": {
@@ -1556,6 +1586,9 @@ def run_trade_engine(
     entry_tickers = {ticker for values in entry_tickers_by_type.values() for ticker in values}
     signal_tickers = signal_tickers or set()
     deferred_tickers = set(deferred_tickers)
+    # A failed candle refresh preserves the last display, never a new trade.
+    deferred_tickers.update(k for k, row in technical.items()
+                            if isinstance(row, dict) and row.get("dataStatus") == "stale")
     appended = 0
     closed = 0
     corrected_closed_statuses = 0
@@ -1612,7 +1645,11 @@ def run_trade_engine(
         if is_strategy_free_trade(trade):
             continue
         market = normalize_market(stock.get("market") or trade.get("market"), ticker)
-        if should_defer_market_signal(market, now):
+        if ticker in deferred_tickers or should_defer_market_signal(market, now):
+            deferred_tickers.add(ticker)
+            continue
+        if not mutate_public_state and (parse_price(stock.get("currentPrice")) or 0) <= 0:
+            # Never book a personal exit against the last stored position price.
             deferred_tickers.add(ticker)
             continue
         sell_price = stock.get("currentPrice") or trade.get("currentPrice") or "-"
@@ -1627,6 +1664,8 @@ def run_trade_engine(
         entry_codes = set(entry_signal_codes(row)) if isinstance(row, dict) else set()
         exit_price = sell_price
         held_trading_days = trading_days_since(trade.get("buyDate"), today_date)
+        if strategy == "3" and row.get("tradingDates"):
+            held_trading_days = trend_held_sessions(trade, row)
         if strategy == "4" and live_ind is not None and live_ind.current_price <= live_ind.entry_price * (1 - STRATEGY_RULES["CIRCUIT_PCT_4"]):
             exit_result = evaluate_exit_condition(live_ind, strategy_type=strategy)
         elif strategy in {"5", "6"}:
@@ -1648,7 +1687,11 @@ def run_trade_engine(
               and support_close[1] <= parse_price(trade.get("supportStopPrice"))):
             exit_result = {"shouldExit": True, "reason": f"진입 지지선 이탈 청산 ({trade.get('supportLevel') or '지지선'} {float(trade['supportStopPrice']):.2f}; {support_close[0]} 종가 확인)"}
             trade["supportExitConfirmation"] = {"session": support_close[0], "close": support_close[1]}
-        elif strategy == "3" and confirm_strategy_3_market_exit(trade, market_premium, held_trading_days, today):
+        elif strategy == "3" and confirm_strategy_3_market_exit(
+            trade, market_premium, held_trading_days,
+            (qqq_market_state or {}).get("dailyPriceDate", ""),
+            (qqq_market_state or {}).get("previousDailyPriceDate"),
+        ):
             exit_result = {
                 "shouldExit": True,
                 "reason": f"횡보장 고점 확인 청산 (QQQ 이격도 {market_premium:+.2f}%, 수익률 {return_pct(trade.get('buyPrice'), sell_price):+.2f}%; 고정 익절 아님)",
@@ -1719,12 +1762,14 @@ def run_trade_engine(
     if mutate_public_state:
         save_strategy_season_state(season)
 
-    current_open_counts = open_trade_counts(trades)
-    current_open_trades = open_trades_by_slot(trades)
-    current_open_by_ticker = open_trades_by_ticker(trades)
+    # Watchlist entries belong to the default account. Exits above cover all accounts.
+    entry_trades = [trade for trade in trades if account_id(trade) == "default"]
+    current_open_counts = open_trade_counts(entry_trades)
+    current_open_trades = open_trades_by_slot(entry_trades)
+    current_open_by_ticker = open_trades_by_ticker(entry_trades)
     open_swing_trades = [
         trade
-        for trade in trades
+        for trade in entry_trades
         if str(trade.get("status") or "") == "보유 중"
         and trade_investment_type(trade) == "swing"
     ]
@@ -1739,7 +1784,7 @@ def run_trade_engine(
             row = technical.get(ticker, {}) if isinstance(technical, dict) else {}
             if not isinstance(row, dict):
                 row = {}
-            closed_trade = latest_closed_trade_for_ticker(trades, ticker)
+            closed_trade = latest_closed_trade_for_ticker(entry_trades, ticker)
             preserved = preserve_recent_sell_opinion(stock, row, closed_trade)
             if within_sell_hold(closed_trade):
                 signal_state_changed = preserved or signal_state_changed
@@ -1773,10 +1818,20 @@ def run_trade_engine(
                 signal_state_changed = suppress_offlist_buy_signal(stock, row) or signal_state_changed
             continue
         current_price = parse_price(stock.get("currentPrice") or tech_value(row, "현재가"))
+        if current_price is None or current_price <= 0:
+            continue
         open_for_ticker_all = current_open_by_ticker.get(ticker, [])
         previous_stock = previous_stocks.get(ticker, {})
         previous_opinion = str(previous_stock.get("opinion") or "").strip()
         previous_reason = str(previous_stock.get("opinionReason") or "").strip()
+        active_entry_codes = entry_signal_codes(row)
+        # A shared holding can keep its buy opinion without a fresh entry opportunity.
+        if not mutate_public_state and not open_for_ticker_all and "freshEntrySignalCodes" in row:
+            active_entry_codes = row["freshEntrySignalCodes"]
+            current_opinion = "매수" if active_entry_codes else "관망"
+            previous = previous_technical.get(ticker) or {}
+            if "freshEntrySignalCodes" in previous:
+                previous_opinion = "매수" if previous["freshEntrySignalCodes"] else "관망"
         if current_opinion != "매수" or nasdaq_peak_alert:
             continue
         # Undo only the obsolete MA200-recovery watch boundary for strategy 4.
@@ -1803,7 +1858,6 @@ def run_trade_engine(
                     stock, row, "관망", previous_reason, watched_trades[0]
                 ) or signal_state_changed
             continue
-        active_entry_codes = entry_signal_codes(row)
         if "1" in active_entry_codes:
             season["open"] = True
             season["openedAt"] = season.get("openedAt") or publish_iso()
@@ -1811,6 +1865,9 @@ def run_trade_engine(
             season["updatedAt"] = publish_iso()
         ticker_appended = False
         for investment_type in INVESTMENT_TYPES:
+            if investment_type == "long_term" and (account_settings or {}).get("collectingSince"):
+                # Collecting accounts use their own targets, timing and recorded fills.
+                continue
             if ticker not in set(entry_tickers_by_type.get(investment_type, [])):
                 continue
             open_for_ticker = [
@@ -1836,7 +1893,7 @@ def run_trade_engine(
                         'status': OPEN_POSITION_STATUS, 'sellDate': OPEN_POSITION_STATUS,
                         'riskGroup': allocation_decision.get('riskGroup'),
                     }
-                    allocated = reconcile_account_trades(trades + [candidate], stocks, account_settings, account_trend_rows())[-1]
+                    allocated = reconcile_account_trades(entry_trades + [candidate], stocks, account_settings, account_trend_rows())[-1]
                     allocation_decision = {**allocation_decision, **{
                         key: allocated[key] for key in ('allocationSource', 'allocationSignalStatus',
                             'investmentAmount', 'allocationStatus', 'allocationReason')
@@ -1892,11 +1949,11 @@ def run_trade_engine(
                 ]
                 if family_restore_sources and not any(confirm_restore_signal(trade, code) for trade in family_restore_sources):
                     continue
-                if deferred_buy and has_deferred_buy_log(trades, ticker, code, investment_type):
+                if deferred_buy and has_deferred_buy_log(entry_trades, ticker, code, investment_type):
                     continue
-                closed_trade = latest_closed_trade(trades, ticker, code, investment_type)
+                closed_trade = latest_closed_trade(entry_trades, ticker, code, investment_type)
                 if code in {"5", "6", "7"}:
-                    closed_for_ticker = [t for t in trades if str(t.get("ticker") or "").upper() == ticker
+                    closed_for_ticker = [t for t in entry_trades if str(t.get("ticker") or "").upper() == ticker
                                          and trade_investment_type(t) == investment_type and not is_tracked_trade(t)]
                     closed_trade = max(closed_for_ticker, key=lambda t: parse_trade_date(t.get("sellDate")) or date.min, default=None)
                 if (
@@ -1932,16 +1989,18 @@ def run_trade_engine(
                 if allocation_decision is not None:
                     new_trade.update(allocation_decision)
                 if code == "3":
+                    new_trade["entrySessionDate"] = row.get("dailyPriceDate")
                     support_stop = strategy_3_support_stop(row, current_price or 0)
                     if support_stop is not None:
                         new_trade["supportLevel"] = support_stop[0]
                         new_trade["supportStopPrice"] = support_stop[1]
                 if trend_levels is not None:
                     if any(str(t.get("trendSignalDate")) == trend_levels["trendSignalDate"] and str(t.get("ticker") or "").upper() == ticker
-                           and strategy_code(t.get("strategy")) == code and trade_investment_type(t) == investment_type for t in trades):
+                           and strategy_code(t.get("strategy")) == code and trade_investment_type(t) == investment_type for t in entry_trades):
                         continue
                     new_trade.update(trend_levels)
                 trades.append(new_trade)
+                entry_trades.append(new_trade)
                 for trade in restore_source_trades:
                     trade.pop("restoreWatchDate", None)
                     set_restore_signal_count(trade, code, 0)
@@ -2435,7 +2494,9 @@ def main() -> None:
     trade_logs_only, skip_trade_log_update, task_args = parse_runtime_args(sys.argv[1:])
     enabled_tasks = parse_log_tasks(task_args)
     if trade_logs_only:
-        update_trade_logs_for_tasks(enabled_tasks)
+        # Record the final public opinion, including market hours and trade overrides.
+        if update_trade_logs_for_tasks(enabled_tasks):
+            record_daily_signal_snapshots()
         return
 
     if not supabase_url() or not service_key():

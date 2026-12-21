@@ -109,3 +109,16 @@ def test_korean_valuation_uses_naver_mobile_api(monkeypatch):
     eps = next(r for r in responses["/finance/quarter"]["financeInfo"]["rowList"] if r["title"] == "EPS")
     eps["columns"]["202504"]["value"] = "-"
     assert sheet_sources.fetch_korean_valuation("000001")[16] == "-"
+
+
+def test_short_listing_does_not_create_understated_moving_averages(monkeypatch):
+    rows = [dict(open=99, high=101, low=99, close=100, volume=1000) for _ in range(132)]
+    monkeypatch.setattr(sheet_sources, "fetch_ohlcv", lambda ticker: rows)
+    monkeypatch.setattr(sheet_sources, "qqq_return_pct", lambda period: 0)
+    row = sheet_sources.calc_technical_row("IPO")
+    assert row["ma120"] == 100
+    assert row["ma144"] is None and row["ma200"] is None
+    assert sheet_sources.calc_lr(rows[:119]) == {"lrTrendline": None, "lrSlope": None}
+    rows.extend([rows[0]] * 68)
+    row = sheet_sources.calc_technical_row("IPO")
+    assert row["ma144"] == row["ma200"] == 100

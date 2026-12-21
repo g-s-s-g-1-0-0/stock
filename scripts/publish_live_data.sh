@@ -50,6 +50,15 @@ publish_index() {
       fi
       git restore --source="$parent" --staged --worktree -- "${search[@]}"
     fi
+    # Do not roll back the weekly allocation inputs during concurrent publications.
+    local trends=(data/cache/market-trends.json web/public/api/market-trends.json)
+    if ! git diff --quiet "$base" "$parent" -- "${trends[@]}"; then
+      if ! git diff --cached --quiet "$base" -- "${trends[@]}"; then
+        echo "::error::Concurrent market trend update. Refusing to overwrite weekly rankings." >&2
+        exit 1
+      fi
+      git restore --source="$parent" --staged --worktree -- "${trends[@]}"
+    fi
     tree="$(git write-tree)"
     if [ "$tree" = "$(git rev-parse "$parent^{tree}")" ]; then
       echo "No live-data changes."

@@ -359,3 +359,12 @@ def test_pipeline_exposes_new_strategy_to_stocks_and_notifications(monkeypatch):
         assert logs.trade_status_for_exit(trade, 5.0) == '익절'
         assert logs.trade_status_for_exit(trade, 10.0) == '익절'
         assert logs.trade_status_for_exit(trade, -3.0) == '손절'
+
+
+def test_stale_candles_do_not_create_new_trades_or_repeat_old_exits():
+    row = {'entrySignalCodes': '6', 'dailyPriceDate': '2026-09-10',
+           'trendSignal': {'signalClose': 100, 'stopPrice': 94, 'signalDate': '2026-09-10'}}
+    trade = engine([], row)['trades'][0]
+    assert engine([], dict(row, dataStatus='stale'))['appended'] == 0
+    assert engine([trade], dict(row, dataStatus='stale'), price=93)['closed'] == 0
+    assert engine([trade], row, price=93)['closed'] == 1
