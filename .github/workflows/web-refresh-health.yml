@@ -89,7 +89,9 @@ jobs:
             }
             const recovered = history.workflow_runs.some(item => item.run_number > run.run_number && item.conclusion === 'success');
             const failed = ['failure', 'timed_out'].includes(run.conclusion) || (run.conclusion === 'cancelled' && current.runnerOutage);
-            const notify = !inspect && failed && streak >= 3 && !recovered;
+            const staleEquities = current.reasons.some(reason =>
+              [...reason.messages, ...reason.logErrors].some(line => line.includes('KR_EQUITIES_STALE')));
+            const notify = !inspect && failed && (staleEquities || (streak >= 3 && !recovered));
             const record = {
               runId, runNumber: run.run_number, url: run.html_url, conclusion: run.conclusion,
               failureStreak: streak, notify, inspectionOnly: inspect, recoveredByLaterRun: recovered,
@@ -99,8 +101,11 @@ jobs:
             const details = current.reasons.map(reason => [
               `${reason.job}: ${reason.conclusion}`, ...reason.failedSteps, ...reason.messages, ...reason.logErrors
             ].join('\n')).join('\n\n') || '정상 완료';
+            const headline = staleEquities
+              ? '국내 상장사 목록 갱신에 실패했습니다. 거래소와 한국투자증권 수집 결과를 확인해 주세요.'
+              : `웹 데이터 갱신이 연속 ${streak}회 실패했습니다. 다음 2시간 정기 실행에서 다시 갱신합니다.`;
             fs.writeFileSync('refresh-failure-message.txt',
-              `웹 데이터 갱신이 연속 ${streak}회 실패했습니다. 다음 2시간 정기 실행에서 다시 갱신합니다.\n\n실패 원인:\n${details}\n\n실행 기록: ${run.html_url}`);
+              `${headline}\n\n실패 원인:\n${details}\n\n실행 기록: ${run.html_url}`);
             core.setOutput('notify', String(notify));
             await core.summary.addHeading('Web refresh health')
               .addRaw(`Run: ${run.html_url}\n\nConsecutive failures: ${streak}; email: ${notify}; inspection only: ${inspect}\n\n`)
@@ -126,7 +131,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Notify admins after three consecutive failures
+      - name: Notify admins for stale equities or three consecutive failures
         if: ${{ steps.health.outputs.notify == 'true' }}
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

@@ -2,8 +2,8 @@
   "meta": {
     "kind": "stocks",
     "schedule": "derived",
-    "updatedAt": "2026-12-21T00:57:22+00:00",
-    "lastSuccessfulRun": "2026-12-21T00:57:22+00:00",
+    "updatedAt": "2026-12-21T02:53:02+00:00",
+    "lastSuccessfulRun": "2026-12-21T02:53:02+00:00",
     "failedReason": null
   },
   "rows": [
@@ -23,15 +23,7 @@
       ],
       "category": "스윙주",
       "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
-      "updatedAt": "2026-12-21T00:56:49+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 5,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:56:49+00:00"
     },
     {
       "ticker": "VOO",
@@ -165,15 +157,7 @@
       ],
       "category": "가치주",
       "industry": "자동차, 피지컬 AI, 자율주행·SDV, 로보틱스, 전기차",
-      "updatedAt": "2026-12-21T00:56:58+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "자동차·배터리",
-      "currentRiskGroupPercent": 0.0,
-      "postRiskGroupPercent": 10.0,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:56:58+00:00"
     },
     {
       "ticker": "005930",
@@ -255,15 +239,7 @@
       ],
       "category": "성장주",
       "industry": "협동로봇, 자동화, AI 로보틱스",
-      "updatedAt": "2026-12-21T00:57:04+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "산업재·건설",
-      "currentRiskGroupPercent": 0.0,
-      "postRiskGroupPercent": 10.0,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:04+00:00"
     },
     {
       "ticker": "278470",
@@ -281,15 +257,7 @@
       ],
       "category": "성장주",
       "industry": "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스",
-      "updatedAt": "2026-12-21T00:57:05+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "소비재",
-      "currentRiskGroupPercent": 0.0,
-      "postRiskGroupPercent": 10.0,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:05+00:00"
     },
     {
       "ticker": "AEHR",
@@ -307,15 +275,7 @@
       ],
       "category": "성장주",
       "industry": "반도체, 반도체 테스트 장비, 후공정 검사",
-      "updatedAt": "2026-12-21T00:57:06+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "반도체·AI 인프라",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:06+00:00"
     },
     {
       "ticker": "AMD",
@@ -351,15 +311,7 @@
       ],
       "category": "성장주",
       "industry": "우주 산업, 위성통신, LEO 위성, D2D 통신",
-      "updatedAt": "2026-12-21T00:57:06+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "방산·우주",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:06+00:00"
     },
     {
       "ticker": "ASX",
@@ -377,15 +329,7 @@
       ],
       "category": "성장주",
       "industry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
-      "updatedAt": "2026-12-21T00:57:06+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "반도체·AI 인프라",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:06+00:00"
     },
     {
       "ticker": "BE",
@@ -403,15 +347,7 @@
       ],
       "category": "성장주",
       "industry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
-      "updatedAt": "2026-12-21T00:57:07+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "반도체·AI 인프라",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:07+00:00"
     },
     {
       "ticker": "CIFR",
@@ -429,15 +365,7 @@
       ],
       "category": "성장주",
       "industry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, HPC",
-      "updatedAt": "2026-12-21T00:57:07+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "금융·가상자산",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:07+00:00"
     },
     {
       "ticker": "CRDO",
@@ -487,15 +415,7 @@
       ],
       "category": "성장주",
       "industry": "반도체, 데이터센터·AI 서버 칩, 파운드리, 네트워크·5G",
-      "updatedAt": "2026-12-21T00:57:08+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "반도체·AI 인프라",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:08+00:00"
     },
     {
       "ticker": "IONQ",
@@ -513,15 +433,7 @@
       ],
       "category": "성장주",
       "industry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
-      "updatedAt": "2026-12-21T00:57:08+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "양자컴퓨팅",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:08+00:00"
     },
     {
       "ticker": "IREN",
@@ -539,15 +451,7 @@
       ],
       "category": "성장주",
       "industry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, GPU 클라우드, HPC",
-      "updatedAt": "2026-12-21T00:57:09+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "반도체·AI 인프라",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:09+00:00"
     },
     {
       "ticker": "LITE",
@@ -613,15 +517,7 @@
       ],
       "category": "성장주",
       "industry": "우주 산업, 위성 지구관측 데이터, 위성 이미지",
-      "updatedAt": "2026-12-21T00:57:10+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "방산·우주",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:10+00:00"
     },
     {
       "ticker": "RKLB",
@@ -639,15 +535,7 @@
       ],
       "category": "성장주",
       "industry": "우주 산업, 소형 발사체, 위성 배포",
-      "updatedAt": "2026-12-21T00:57:10+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "방산·우주",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:10+00:00"
     },
     {
       "ticker": "SNDK",
@@ -745,15 +633,7 @@
       ],
       "category": "성장주",
       "industry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
-      "updatedAt": "2026-12-21T00:57:12+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "반도체·AI 인프라",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:12+00:00"
     },
     {
       "ticker": "VRT",
@@ -803,15 +683,7 @@
       ],
       "category": "성장주",
       "industry": "AI 컴퓨팅·비트코인 채굴, 저탄소 데이터센터, HPC",
-      "updatedAt": "2026-12-21T00:57:14+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "금융·가상자산",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:14+00:00"
     },
     {
       "ticker": "CRWV",
@@ -827,17 +699,9 @@
       "strategies": [
         "7. 이평선 눌림 반등"
       ],
-      "category": "성장주",
-      "industry": "소프트웨어·클라우드, AI 플랫폼",
-      "updatedAt": "2026-12-21T00:57:14+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "소프트웨어·클라우드",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "category": "혼합주",
+      "industry": "CoreWeave Class A",
+      "updatedAt": "2026-12-21T00:57:14+00:00"
     },
     {
       "ticker": "LRCX",
@@ -869,17 +733,9 @@
       "strategies": [
         "7. 이평선 눌림 반등"
       ],
-      "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화",
-      "updatedAt": "2026-12-21T00:57:14+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "산업재·건설",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "category": "성장주",
+      "industry": "원자재, 광산·금속 소재, 배터리 공급망",
+      "updatedAt": "2026-12-21T00:57:14+00:00"
     },
     {
       "ticker": "TER",
@@ -913,15 +769,7 @@
       ],
       "category": "성장주",
       "industry": "전력 발전, 원전·가스, AI 데이터센터 전력수요, AI 인프라",
-      "updatedAt": "2026-12-21T00:57:15+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "반도체·AI 인프라",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:15+00:00"
     },
     {
       "ticker": "GNRC",
@@ -936,7 +784,7 @@
       "marketEvent": "당분간 없음",
       "strategies": [],
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화",
+      "industry": "Generac Holdlings",
       "updatedAt": "2026-12-21T00:57:15+00:00"
     },
     {
@@ -955,15 +803,7 @@
       ],
       "category": "스윙주",
       "industry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
-      "updatedAt": "2026-12-21T00:57:15+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "나스닥100 지수 ETF(1배)",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:15+00:00"
     },
     {
       "ticker": "USD",
@@ -995,17 +835,9 @@
       "strategies": [
         "7. 이평선 눌림 반등"
       ],
-      "category": "성장주",
-      "industry": "반도체, 광전자·포토닉스, 데이터센터",
-      "updatedAt": "2026-12-21T00:57:16+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "반도체·AI 인프라",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "category": "혼합주",
+      "industry": "Arm Holdings",
+      "updatedAt": "2026-12-21T00:57:16+00:00"
     },
     {
       "ticker": "SOXS",
@@ -1036,7 +868,7 @@
       "marketEvent": "당분간 없음",
       "strategies": [],
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화",
+      "industry": "Cohu",
       "updatedAt": "2026-12-21T00:57:17+00:00"
     },
     {
@@ -1055,15 +887,7 @@
       ],
       "category": "성장주",
       "industry": "우주 산업, 발사체, 위성통신, Starlink",
-      "updatedAt": "2026-12-21T00:57:17+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "방산·우주",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:17+00:00"
     },
     {
       "ticker": "UBER",
@@ -1077,8 +901,8 @@
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
       "marketEvent": "당분간 없음",
       "strategies": [],
-      "category": "성장주",
-      "industry": "소프트웨어·클라우드, AI 플랫폼",
+      "category": "혼합주",
+      "industry": "Uber Technologies",
       "updatedAt": "2026-12-21T00:57:17+00:00"
     },
     {
@@ -1097,15 +921,7 @@
       ],
       "category": "혼합주",
       "industry": "스마트폰, 소비자 전자, 서비스, 자체 반도체",
-      "updatedAt": "2026-12-21T00:57:17+00:00",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
-      "riskGroup": "반도체·AI 인프라",
-      "currentRiskGroupPercent": 0,
-      "postRiskGroupPercent": 10,
-      "openPositionCount": 0,
-      "maxPositionCount": 10
+      "updatedAt": "2026-12-21T00:57:17+00:00"
     },
     {
       "ticker": "TSLA",
@@ -1153,7 +969,7 @@
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
       "marketEvent": "당분간 없음",
       "strategies": [],
-      "category": "스윙주",
+      "category": "성장주",
       "industry": "가상화폐, 핀테크, 블록체인",
       "updatedAt": "2026-12-21T00:57:18+00:00"
     },
@@ -1205,8 +1021,8 @@
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
       "marketEvent": "당분간 없음",
       "strategies": [],
-      "category": "혼합주",
-      "industry": "Communication Services | Internet Content &amp; Information",
+      "category": "성장주",
+      "industry": "소셜미디어, 광고, AI",
       "updatedAt": "2026-12-21T00:57:19+00:00"
     }
   ]
