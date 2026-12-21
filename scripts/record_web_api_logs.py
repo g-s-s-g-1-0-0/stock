@@ -332,26 +332,23 @@ def restore_previous_signal_state(
         ("exitReason", None),
         ("entryStrategy", "-"),
         ("entrySignalCodes", ""),
+        ("freshEntrySignalCodes", None),
         ("entrySignals", ""),
     ):
         changed = restore_signal_field(technical_row, previous_technical_row, key, default) or changed
     return changed
 
 
-def trade_key(trade: dict[str, Any]) -> tuple[str, str, str, str]:
-    investment_type = trade_investment_type(trade)
-    slot_id = str(trade.get("slotId") or "").strip()
-    if slot_id:
-        return (
-            str(trade.get("ticker") or "").strip().upper(),
-            investment_type,
-            slot_id,
-            strategy_code(trade.get("strategy")),
-        )
+def account_id(trade: dict[str, Any]) -> str:
+    return str(trade.get("investmentAccountId") or "default")
+
+
+def trade_key(trade: dict[str, Any]) -> tuple[str, str, str, str, str]:
     return (
+        account_id(trade),
         str(trade.get("ticker") or "").strip().upper(),
-        investment_type,
-        str(trade.get("buyDate") or "").strip(),
+        trade_investment_type(trade),
+        str(trade.get("slotId") or trade.get("buyDate") or "").strip(),
         strategy_code(trade.get("strategy")),
     )
 
@@ -384,7 +381,7 @@ def has_deferred_buy_log(
     return False
 
 
-def public_trade_identity(trade: dict[str, Any]) -> tuple[str, str, str, str] | None:
+def public_trade_identity(trade: dict[str, Any]) -> tuple[str, str, str, str, str] | None:
     """Identify one closed automatic entry, independently of its generated slot ID."""
     if is_tracked_trade(trade):
         return None
@@ -393,12 +390,12 @@ def public_trade_identity(trade: dict[str, Any]) -> tuple[str, str, str, str] | 
     buy_date = parse_trade_date(trade.get("buyDate"))
     if not ticker or not strategy or buy_date is None:
         return None
-    return (trade_investment_type(trade), ticker, strategy, buy_date.isoformat())
+    return (account_id(trade), trade_investment_type(trade), ticker, strategy, buy_date.isoformat())
 
 
 def dedupe_public_trades(trades: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Keep the first recorded automatic trade for a ticker/strategy/day."""
-    seen: set[tuple[str, str, str, str]] = set()
+    seen: set[tuple[str, str, str, str, str]] = set()
     deduped: list[dict[str, Any]] = []
     for trade in trades:
         identity = public_trade_identity(trade)
@@ -1204,7 +1201,7 @@ def serialize_trade(trade: dict[str, Any]) -> str:
 
 def merge_personal_engine_result(
     owner_id: str,
-    before_by_key: dict[tuple[str, str, str, str], str],
+    before_by_key: dict[tuple[str, str, str, str, str], str],
     engine_trades: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
     """엔진 결과를 저장 직전의 최신 원격 로그와 병합한다.
@@ -1651,6 +1648,10 @@ def run_trade_engine(
         if ticker in deferred_tickers or should_defer_market_signal(market, now):
             deferred_tickers.add(ticker)
             continue
+        if not mutate_public_state and (parse_price(stock.get("currentPrice")) or 0) <= 0:
+            # Never book a personal exit against the last stored position price.
+            deferred_tickers.add(ticker)
+            continue
         sell_price = stock.get("currentPrice") or trade.get("currentPrice") or "-"
         row = technical.get(ticker, {}) if isinstance(technical, dict) else {}
         previous_row = previous_technical.get(ticker, {}) if isinstance(previous_technical, dict) else {}
@@ -1761,12 +1762,14 @@ def run_trade_engine(
     if mutate_public_state:
         save_strategy_season_state(season)
 
-    current_open_counts = open_trade_counts(trades)
-    current_open_trades = open_trades_by_slot(trades)
-    current_open_by_ticker = open_trades_by_ticker(trades)
+    # Watchlist entries belong to the default account. Exits above cover all accounts.
+    entry_trades = [trade for trade in trades if account_id(trade) == "default"]
+    current_open_counts = open_trade_counts(entry_trades)
+    current_open_trades = open_trades_by_slot(entry_trades)
+    current_open_by_ticker = open_trades_by_ticker(entry_trades)
     open_swing_trades = [
         trade
-        for trade in trades
+        for trade in entry_trades
         if str(trade.get("status") or "") == "보유 중"
         and trade_investment_type(trade) == "swing"
     ]
@@ -1781,7 +1784,7 @@ def run_trade_engine(
             row = technical.get(ticker, {}) if isinstance(technical, dict) else {}
             if not isinstance(row, dict):
                 row = {}
-            closed_trade = latest_closed_trade_for_ticker(trades, ticker)
+            closed_trade = latest_closed_trade_for_ticker(entry_trades, ticker)
             preserved = preserve_recent_sell_opinion(stock, row, closed_trade)
             if within_sell_hold(closed_trade):
                 signal_state_changed = preserved or signal_state_changed
@@ -1815,10 +1818,20 @@ def run_trade_engine(
                 signal_state_changed = suppress_offlist_buy_signal(stock, row) or signal_state_changed
             continue
         current_price = parse_price(stock.get("currentPrice") or tech_value(row, "현재가"))
+        if current_price is None or current_price <= 0:
+            continue
         open_for_ticker_all = current_open_by_ticker.get(ticker, [])
         previous_stock = previous_stocks.get(ticker, {})
         previous_opinion = str(previous_stock.get("opinion") or "").strip()
         previous_reason = str(previous_stock.get("opinionReason") or "").strip()
+        active_entry_codes = entry_signal_codes(row)
+        # A shared holding can keep its buy opinion without a fresh entry opportunity.
+        if not mutate_public_state and not open_for_ticker_all and "freshEntrySignalCodes" in row:
+            active_entry_codes = row["freshEntrySignalCodes"]
+            current_opinion = "매수" if active_entry_codes else "관망"
+            previous = previous_technical.get(ticker) or {}
+            if "freshEntrySignalCodes" in previous:
+                previous_opinion = "매수" if previous["freshEntrySignalCodes"] else "관망"
         if current_opinion != "매수" or nasdaq_peak_alert:
             continue
         # Undo only the obsolete MA200-recovery watch boundary for strategy 4.
@@ -1845,7 +1858,6 @@ def run_trade_engine(
                     stock, row, "관망", previous_reason, watched_trades[0]
                 ) or signal_state_changed
             continue
-        active_entry_codes = entry_signal_codes(row)
         if "1" in active_entry_codes:
             season["open"] = True
             season["openedAt"] = season.get("openedAt") or publish_iso()
@@ -1853,6 +1865,9 @@ def run_trade_engine(
             season["updatedAt"] = publish_iso()
         ticker_appended = False
         for investment_type in INVESTMENT_TYPES:
+            if investment_type == "long_term" and (account_settings or {}).get("collectingSince"):
+                # Collecting accounts use their own targets, timing and recorded fills.
+                continue
             if ticker not in set(entry_tickers_by_type.get(investment_type, [])):
                 continue
             open_for_ticker = [
@@ -1878,7 +1893,7 @@ def run_trade_engine(
                         'status': OPEN_POSITION_STATUS, 'sellDate': OPEN_POSITION_STATUS,
                         'riskGroup': allocation_decision.get('riskGroup'),
                     }
-                    allocated = reconcile_account_trades(trades + [candidate], stocks, account_settings, account_trend_rows())[-1]
+                    allocated = reconcile_account_trades(entry_trades + [candidate], stocks, account_settings, account_trend_rows())[-1]
                     allocation_decision = {**allocation_decision, **{
                         key: allocated[key] for key in ('allocationSource', 'allocationSignalStatus',
                             'investmentAmount', 'allocationStatus', 'allocationReason')
@@ -1934,11 +1949,11 @@ def run_trade_engine(
                 ]
                 if family_restore_sources and not any(confirm_restore_signal(trade, code) for trade in family_restore_sources):
                     continue
-                if deferred_buy and has_deferred_buy_log(trades, ticker, code, investment_type):
+                if deferred_buy and has_deferred_buy_log(entry_trades, ticker, code, investment_type):
                     continue
-                closed_trade = latest_closed_trade(trades, ticker, code, investment_type)
+                closed_trade = latest_closed_trade(entry_trades, ticker, code, investment_type)
                 if code in {"5", "6", "7"}:
-                    closed_for_ticker = [t for t in trades if str(t.get("ticker") or "").upper() == ticker
+                    closed_for_ticker = [t for t in entry_trades if str(t.get("ticker") or "").upper() == ticker
                                          and trade_investment_type(t) == investment_type and not is_tracked_trade(t)]
                     closed_trade = max(closed_for_ticker, key=lambda t: parse_trade_date(t.get("sellDate")) or date.min, default=None)
                 if (
@@ -1981,10 +1996,11 @@ def run_trade_engine(
                         new_trade["supportStopPrice"] = support_stop[1]
                 if trend_levels is not None:
                     if any(str(t.get("trendSignalDate")) == trend_levels["trendSignalDate"] and str(t.get("ticker") or "").upper() == ticker
-                           and strategy_code(t.get("strategy")) == code and trade_investment_type(t) == investment_type for t in trades):
+                           and strategy_code(t.get("strategy")) == code and trade_investment_type(t) == investment_type for t in entry_trades):
                         continue
                     new_trade.update(trend_levels)
                 trades.append(new_trade)
+                entry_trades.append(new_trade)
                 for trade in restore_source_trades:
                     trade.pop("restoreWatchDate", None)
                     set_restore_signal_count(trade, code, 0)

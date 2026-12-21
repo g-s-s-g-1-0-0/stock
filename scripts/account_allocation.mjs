@@ -10,7 +10,7 @@ for (const type of ['swing', 'long_term']) {
   for (const accountId of accountIds) {
     const accountTrades = scoped.filter((trade) => (trade.investmentAccountId || 'default') === accountId)
     const account = input.settings?.accounts?.find((item) => item.id === accountId)
-    const settings = accountId !== 'default' && account ? {
+    const settings = accountId === 'default' ? input.settings : account ? {
       ...input.settings,
       initialCapital: account.initialCapital ?? 0,
       amount: account.monthlyDeposit ?? 0,
@@ -18,7 +18,7 @@ for (const type of ['swing', 'long_term']) {
       monthOfYear: account.monthOfYear ?? 1,
       dayOfWeek: account.dayOfWeek ?? 1,
       dayOfMonth: account.dayOfMonth ?? 1,
-    } : input.settings
+    } : { ...input.settings, initialCapital: 0, amount: 0 }
     const summary = calculateAccountPortfolio(accountTrades, input.stocks, input.trends, settings, type, undefined, input.asOf)
     for (let i = 0; i < accountTrades.length; i++) result.set(accountTrades[i], summary.trades[i])
   }

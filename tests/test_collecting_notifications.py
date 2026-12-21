@@ -182,3 +182,12 @@ class CollectingNotificationsTest(TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(len({row["slotId"] for row in rows}), 2)
         self.assertEqual({row["buyPrice"] for row in rows}, {"$100"})
+
+    def test_stale_or_missing_price_cannot_trigger_scheduled_or_fear_buys(self):
+        with patch.object(notifications, "technical_rows_by_ticker", return_value={"VOO":{"dataStatus":"stale"}}):
+            self.assertEqual(collecting.send_collecting_notifications(self.now), 0)
+        self.stock["currentPrice"] = "-"
+        self.assertEqual(collecting.send_collecting_notifications(self.now), 0)
+        self.send.assert_not_called()
+        self.stock["currentPrice"] = "$100"
+        self.assertEqual(collecting.send_collecting_notifications(self.now), 1)

@@ -270,13 +270,16 @@ def test_collecting_fresh_entry_does_not_reuse_relaxed_holding_vix(monkeypatch):
         STOCK, qqq_market_state=market, vix=20.0, holding_strategy_type="1", season_open=True,
     )
     assert result["opinion"] == "매수"
+    assert result["freshEntrySignalCodes"] == []
     assert result["collectingEntrySignalCodes"] == []
     result = pipeline.latest_technical_row(
         STOCK, qqq_market_state=market, vix=28.0, holding_strategy_type="1", season_open=True,
     )
+    assert result["freshEntrySignalCodes"] == ["1"]
     assert result["collectingEntrySignalCodes"] == ["1"]
     result = pipeline.latest_technical_row(
         STOCK, qqq_market_state=market, vix=28.0, holding_strategy_type="1", season_open=True,
         market_event="CPI",
     )
+    assert result["freshEntrySignalCodes"] == []
     assert result["collectingEntrySignalCodes"] == []

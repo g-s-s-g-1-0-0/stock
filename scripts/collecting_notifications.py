@@ -12,6 +12,7 @@ from math import isfinite
 import os
 from urllib.parse import quote
 
+from calculator.account_allocation import reconcile_account_trades
 from calculator.leveraged_reference import is_inverse_product
 from calculator.market_regime import QQQ_RECOVERY_BUY_BLOCK_MAX
 from calculator.rules import STRATEGY_RULES
@@ -72,6 +73,9 @@ def target_conditions(settings, stocks, technical, fear, now):
             ticker = target.get("ticker")
             percent = target.get("percent")
             stock = stocks.get(ticker, {})
+            row = technical.get(ticker, {})
+            if row.get("dataStatus") == "stale" or positive_price(stock.get("currentPrice")) is None:
+                continue
             market = stock.get("market")
             if market not in {"KR", "US"} or not isinstance(percent, int) or not 1 <= percent <= 100:
                 continue
@@ -86,7 +90,6 @@ def target_conditions(settings, stocks, technical, fear, now):
                 codes.append("1")
             if fear:
                 codes.append("2")
-            row = technical.get(ticker, {})
             entry = row.get("collectingEntrySignalCodes")
             if entry is None:
                 entry = notifications.buy_strategy_codes(stock, row) if stock.get("opinion") == "매수" else []
@@ -410,6 +413,12 @@ def send_collecting_notifications(now: datetime | None = None) -> int:
                     for entry in events if entry[0] == "buy"
                 ]
                 if signals and append_operator_signals(operator_log, signals):
+                    # The regular reconciliation ran before these signals were appended.
+                    rows = operator_log["rows"]
+                    positions = [i for i, trade in enumerate(rows) if trade.get("investmentType") == "long_term"]
+                    allocated = reconcile_account_trades([rows[i] for i in positions], list(stocks.values()), settings)
+                    for index, trade in zip(positions, allocated, strict=True):
+                        rows[index] = trade
                     write_trade_logs(operator_log)
             body = collecting_email_body(cards, accounts, settings, stocks, technical, snapshot)
             notifications.send_notification(

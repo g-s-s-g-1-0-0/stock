@@ -1265,7 +1265,7 @@ function normalizeAllocationSettings(value: unknown, investmentType: InvestmentT
     : fallback.slotCount
   const candidatePercents = !useFallbackSlots && Array.isArray(candidate?.slotPercents) ? candidate.slotPercents : []
   const slotPercents = Array.from({ length: slotCount }, (_, index) => {
-    const normalized = normalizeSlotPercent(candidatePercents[index])
+    const normalized = candidatePercents[index] == null ? null : normalizeSlotPercent(candidatePercents[index])
     if (normalized !== null) return normalized
     return fallback.slotPercents[index] ?? 0
   })
@@ -1293,7 +1293,7 @@ function normalizeContributionSettings(value: unknown): ContributionSettings {
     initialCapital,
     frequency,
     amount,
-    dayOfWeek: Math.min(6, Math.max(0, Number(candidate.dayOfWeek) || DEFAULT_CONTRIBUTION_SETTINGS.dayOfWeek)),
+    dayOfWeek: Math.min(6, Math.max(0, Number(candidate.dayOfWeek ?? DEFAULT_CONTRIBUTION_SETTINGS.dayOfWeek))),
     monthOfYear: Math.min(12, Math.max(1, Number(candidate.monthOfYear) || 1)),
     dayOfMonth: Math.min(31, Math.max(1, Number(candidate.dayOfMonth) || DEFAULT_CONTRIBUTION_SETTINGS.dayOfMonth)),
     allocationByInvestmentType: {
@@ -8725,7 +8725,7 @@ function App() {
   const sourceTrades = isOperatorDataMode ? systemTradeLogs : personalTradeLogs
   const filterPortfolioInvestmentType = !isOperatorDataMode || shouldApplyInvestmentTypeView
   const useConfiguredInitialCash = Boolean(userSession || isOperatorDataMode)
-  const portfolioDay = new Date().toISOString().slice(0, 10)
+  const portfolioDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
   const accountSummaries = useMemo(() => {
     const tradesByAccount = new Map<string, TradeLog[]>()
     for (const trade of sourceTrades) {
@@ -8751,12 +8751,12 @@ function App() {
         summary: calculateAccountPortfolio(
           tradesByAccount.get(account.id) ?? [],
           apiStocks, apiMarketTrendRows, settings, displayedInvestmentType,
-          useConfiguredInitialCash ? settings.initialCapital : 0, portfolioDay,
+          useConfiguredInitialCash ? settings.initialCapital : 0, portfolioDay, isPublicPortfolioView,
         ),
       }
     })
   }, [sourceTrades, filterPortfolioInvestmentType, portfolioAccounts, visibleContributionSettings,
-    apiStocks, apiMarketTrendRows, displayedInvestmentType, useConfiguredInitialCash, portfolioDay])
+    apiStocks, apiMarketTrendRows, displayedInvestmentType, useConfiguredInitialCash, portfolioDay, isPublicPortfolioView])
   const selectedAccountId = selectedPortfolioAccount.id
   const portfolioSummary = useMemo(() => isAllPortfolioAccounts
     ? combineAccountPortfolios(accountSummaries.map(({ summary }) => summary))
