@@ -27,7 +27,7 @@ from time import sleep
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from .industry_classification import CATEGORY_VALUES, classify_stock, is_curated_ticker, looks_like_etf, summarize_industry
+from .industry_classification import CATEGORY_VALUES, INDUSTRY_PROFILES, classify_stock, is_curated_ticker, looks_like_etf, summarize_industry
 from .leveraged_reference import is_inverse_product, resolve_leveraged_reference
 from .industry_review import reviewed_industry_is_fresh
 from .market_regime import build_qqq_market_state, qqq_recent_ma200_min_distance
@@ -1672,6 +1672,9 @@ def split_trend_tokens(value: Any) -> list[str]:
 
 
 def stock_trend_themes(stock: dict[str, Any]) -> list[str]:
+    profile = INDUSTRY_PROFILES.get(str(stock.get("ticker", "")).strip().upper())
+    if profile is not None:
+        return list(profile["themes"])
     haystack = " ".join(str(stock.get(key) or "") for key in ("ticker", "name", "category", "industry", "rawIndustry", "products"))
     normalized_haystack = normalize_trend_token(haystack)
     themes: list[str] = []
@@ -2280,6 +2283,7 @@ def build_market_trends_cache() -> dict[str, Any]:
         new_row = analyze_market_trends_with_groq(news_text, api_key, signal_rows)
         if new_row.get("analysis", {}).get("status") != "news-verified":
             raise RuntimeError("뉴스 근거 검증을 통과한 분석 결과가 아닙니다.")
+        new_row["availableAt"] = now_iso()
         rows = upsert_market_trend_row(rows, new_row)
     except Exception as exc:  # noqa: BLE001 - keep the previous report without fabricating this week's news analysis
         detail = http_error_detail(exc) if isinstance(exc, urllib.error.HTTPError) else str(exc)

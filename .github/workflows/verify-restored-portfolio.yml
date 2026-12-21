@@ -36,12 +36,12 @@ jobs:
         run: |
           base=$(git rev-parse origin/live-data)
           git read-tree "$base"
-          git add -- {data/cache,web/public/api}/{stocks,technical,trade-logs}.json
+          git add -- data/search_universe.json {data/cache,web/public/api}/{stocks,technical,trade-logs,market-trends,stock-search,valuation}.json
           if git diff --cached --quiet "$base"; then
             echo "Allocations already match"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          commit=$(git commit-tree "$(git write-tree)" -p "$base" -m "Reconcile recovered public trades with verified operator settings")
+          commit=$(git commit-tree "$(git write-tree)" -p "$base" -m "Reclassify reviewed industries and replay signal-time allocations")
           git push origin "$commit:refs/heads/live-data"

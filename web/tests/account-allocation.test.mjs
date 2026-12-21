@@ -34,9 +34,9 @@ test('cash, industry cap, duplicate ticker, zero weight and explicit zero have a
 
 test('mega trend filter and leveraged allocation use the same historical week', () => {
   assert.match(calc([trade('QQQ')],settings({}, {megaTrendOnly:true})).trades[0].allocationReason, /시장 트렌드 데이터 없음/)
-  const stocks = [{ticker:'QLD',name:'ProShares Ultra QQQ',industry:'AI 반도체 ETF'}]
-  const trends = [{date:'2026.10.12',ranks:['AI 반도체 | 상승']}]
-  const result = calc([trade('QLD',{name:'ProShares Ultra QQQ'})],settings({}, {megaTrendOnly:true}),stocks,trends)
+  const stocks = [{ticker:'USD',name:'ProShares Ultra Semiconductors',industry:'AI 반도체 ETF'}]
+  const trends = [{date:'2026.10.12',availableAt:'2026-10-12T11:00:00Z',ranks:['AI 반도체 | 상승']}]
+  const result = calc([trade('USD',{name:'ProShares Ultra Semiconductors'})],settings({}, {megaTrendOnly:true}),stocks,trends)
   assert.equal(result.trades[0].investmentAmount,500000)
   assert.equal(result.trades[0].recommendedAllocationPercent,5)
 })
@@ -159,4 +159,57 @@ test('public preview preserves published amounts and deferrals while repricing o
   assert.equal(summary.cash,9250000)
   assert.equal(summary.totalAsset,10075000)
   assert.equal(calc(rows).trades[1].investmentAmount,1000000)
+})
+
+test('the morning signal cannot use the afternoon report, even after a replay', () => {
+  const config = settings({}, {megaTrendOnly:true})
+  const stocks = [{ticker:'005380',industry:'전기차'}]
+  const morning = trade('005380',{buyDate:'2026.12.21',buyTimestamp:'2026-12-21T09:57:25+09:00'})
+  const report = {date:'2026.12.21',availableAt:'2026-12-21T06:38:43Z',ranks:['전기차·배터리']}
+  for (const availableAt of [report.availableAt,undefined,'invalid']) {
+    const held = calc([morning],config,stocks,[{...report,availableAt}]).trades[0]
+    assert.equal(held.status,'매수 보류')
+    assert.equal(held.investmentAmount,0)
+    assert.equal(calc([held],config,stocks,[{...report,availableAt:'2026-12-21T00:01:00Z'}]).trades[0].investmentAmount,0)
+  }
+  const after = {...morning,buyTimestamp:report.availableAt}
+  const row = calc([after],config,stocks,[report]).trades[0]
+  assert.equal(row.investmentAmount,1000000)
+  assert.deepEqual(calc([row],config,[{ticker:'005380',industry:'다른 업종'}],[]).trades[0],row)
+})
+
+test('later entries and later sales cannot change an earlier allocation', () => {
+  const config = settings({}, {slotCount:1,slotPercents:[10]})
+  const earlier = trade('Z',{buyTimestamp:'2026-10-15T01:00:00Z'})
+  const later = trade('A',{buyTimestamp:'2026-10-15T03:00:00Z'})
+  const previous = trade('X',{buyDate:'2026.10.14',sellDate:'2026.10.15',status:'익절',
+    sellTimestamp:'2026-10-15T02:00:00Z',returnPct:10})
+  assert.deepEqual(calc([later,earlier],config).trades.map(t=>t.investmentAmount),[0,1000000])
+  assert.deepEqual(calc([later,earlier,previous],config).trades.map(t=>t.investmentAmount),[1010000,0,1000000])
+})
+
+test('AMAT matches semiconductor equipment and shares AMD exposure even with a stale label', () => {
+  const config = settings({}, {slotCount:8,slotPercents:Array(8).fill(12.5),megaTrendOnly:true})
+  const reports = [{date:'2026.10.12',availableAt:'2026-10-12T01:00:00Z',
+    ranks:['AI 인프라 | 데이터센터, GPU 클러스터', 'AI 반도체 | HBM', '로봇·자동화 | 장비']}]
+  const rows = calc([trade('AMD',{buyDate:'2026.10.13'}),trade('AMAT',{riskGroup:'산업재·건설'})],
+    config,[{ticker:'AMAT',industry:'원자재, 광산·금속 소재'}],reports).trades
+  assert.equal(rows[1].allocationBasis.trendRank,2)
+  assert.equal(rows[1].riskGroup,'반도체·AI 인프라')
+  assert.equal(rows[1].investmentAmount,0)
+  assert.equal(rows[1].recommendedAllocationPercent,0)
+  assert.equal(rows[1].postRiskGroupPercent,25)
+  assert.match(rows[1].allocationReason,/20%/)
+  assert.deepEqual(calc(rows,config).trades, rows)
+})
+
+test('a rank description, an index ETF and an inverse position cannot create a bullish chip match', () => {
+  const config = settings({}, {megaTrendOnly:true})
+  const reports = [{date:'2026.10.12', availableAt:'2026-10-12T02:00:00Z',
+    ranks:['AI 인프라 | GPU 클러스터','로봇·자동화 | 반도체 장비','AI 반도체 | GPU']}]
+  for (const [ticker,expected] of Object.entries({AMAT:3,COHU:3,CRWV:1,GNRC:99,ARM:3,QLD:99,SOXS:99,AAPL:99,TER:2})) {
+    const row = calc([trade(ticker)],config,[],reports).trades[0]
+    assert.equal(row.allocationBasis.trendRank,expected,ticker)
+    assert.equal(row.investmentAmount > 0,expected <= 5,ticker)
+  }
 })

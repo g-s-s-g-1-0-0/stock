@@ -102,6 +102,15 @@ async function commitMarketTrends(payload) {
   }
 
   const headCommit = await githubRequest(`/git/commits/${headSha}`)
+  // Do not accept client-supplied publication times, including on historical edits.
+  const previous = await githubRequest(`/contents/${MARKET_TREND_PATHS[0]}?ref=${headSha}`)
+  const oldRows = JSON.parse(Buffer.from(previous.content, 'base64').toString('utf8')).rows
+  const now = new Date().toISOString()
+  payload.rows = payload.rows.map((row) => {
+    const old = oldRows.find((item) => item.date === row.date)
+    const unchanged = old && JSON.stringify(old.ranks) === JSON.stringify(row.ranks)
+    return { ...row, availableAt: unchanged ? old.availableAt : now }
+  })
   const content = JSON.stringify(payload, null, 2) + '\n'
   const entries = await Promise.all(MARKET_TREND_PATHS.map(async (path) => {
     const blob = await githubRequest('/git/blobs', {

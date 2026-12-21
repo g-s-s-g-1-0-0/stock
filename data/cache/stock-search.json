@@ -2,8 +2,8 @@
   "meta": {
     "kind": "stock-search",
     "schedule": "derived",
-    "updatedAt": "2026-12-21T06:56:37+00:00",
-    "lastSuccessfulRun": "2026-12-21T06:56:37+00:00",
+    "updatedAt": "2026-12-21T08:56:54+00:00",
+    "lastSuccessfulRun": "2026-12-21T08:56:54+00:00",
     "failedReason": null
   },
   "rows": [
@@ -14166,7 +14166,7 @@
       "name": "티에스이",
       "market": "KR",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "131370",
@@ -30854,7 +30854,7 @@
       "name": "ABM Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "ABNB",
@@ -31337,7 +31337,7 @@
       "name": "Ascent Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "ACOG",
@@ -32009,7 +32009,7 @@
       "name": "Advanced Energy Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "AEM",
@@ -33157,7 +33157,7 @@
       "name": "Air Industries Group",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "AIRJ",
@@ -33234,7 +33234,7 @@
       "name": "Applied Industrial Technologies",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "AIUP",
@@ -33647,7 +33647,7 @@
       "name": "Almonty Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "ALMR",
@@ -33794,7 +33794,7 @@
       "name": "Alta Equipment Group Class A",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "ALTI",
@@ -35936,7 +35936,7 @@
       "name": "Art's-Way Manufacturing",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "ARTY",
@@ -36321,7 +36321,7 @@
       "name": "Astec Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "ASTG",
@@ -37427,7 +37427,7 @@
       "name": "Armstrong World Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "AWK",
@@ -41858,7 +41858,7 @@
       "name": "Barnwell Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "BRNX",
@@ -42187,7 +42187,7 @@
       "name": "Bassett Furniture Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "BSGR",
@@ -42208,7 +42208,7 @@
       "name": "Big Sky Industrial",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "BSJR",
@@ -42628,7 +42628,7 @@
       "name": "British American Tobacco Industries, p.l.c. ADR",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "BTLN",
@@ -45064,7 +45064,7 @@
       "name": "CF Industries Holdings",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "CFA",
@@ -46905,7 +46905,7 @@
       "name": "CNH Industrial",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "CNI",
@@ -48865,7 +48865,7 @@
       "name": "CSW Industrials",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "CSWC",
@@ -49320,7 +49320,7 @@
       "name": "Cavco Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "CVE",
@@ -49488,7 +49488,7 @@
       "name": "CVD Equipment",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "CVX",
@@ -52841,7 +52841,7 @@
       "name": "Deswell Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "DSX",
@@ -53464,7 +53464,7 @@
       "name": "Dycom Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "DYAI",
@@ -55886,7 +55886,7 @@
       "name": "EquipmentShare.com Class A",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "EQQQ",
@@ -56768,7 +56768,7 @@
       "name": "EVI Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "EVIM",
@@ -59008,7 +59008,7 @@
       "name": "FGI Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "FGII",
@@ -60121,7 +60121,7 @@
       "name": "Flexsteel Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "FLY",
@@ -60891,7 +60891,7 @@
       "name": "First Industrial Realty Trust",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "FRA",
@@ -60926,7 +60926,7 @@
       "name": "Friedman Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "FRDM",
@@ -61584,7 +61584,7 @@
       "name": "Flotek Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "FTKI",
@@ -62060,7 +62060,7 @@
       "name": "Forward Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "FWONA",
@@ -63096,7 +63096,7 @@
       "name": "Gencor Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "GEND",
@@ -63544,7 +63544,7 @@
       "name": "Global Industrial Company",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "GICP",
@@ -65616,7 +65616,7 @@
       "name": "Gates Industrial",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "GTIM",
@@ -67107,7 +67107,7 @@
       "name": "Huntington Ingalls Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "HIMC",
@@ -69725,7 +69725,7 @@
       "name": "Voya Infrastructure, Industrials and Materials Fund",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "IDEC",
@@ -70418,7 +70418,7 @@
       "name": "Insteel Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "IIIV",
@@ -70446,7 +70446,7 @@
       "name": "Innovative Industrial Properties",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "IJAN",
@@ -70600,7 +70600,7 @@
       "name": "Industrial Logistics Properties Trust",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "ILS",
@@ -73806,7 +73806,7 @@
       "name": "James Hardie Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "JIDE",
@@ -75451,7 +75451,7 @@
       "name": "Kulicke and Soffa Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "KLIP",
@@ -76221,7 +76221,7 @@
       "name": "KVH Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "KVLE",
@@ -76452,7 +76452,7 @@
       "name": "Lakeland Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "LALT",
@@ -76739,7 +76739,7 @@
       "name": "LCI Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "LCIV",
@@ -77866,7 +77866,7 @@
       "name": "Linkers Industries Class A",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "LNN",
@@ -78034,7 +78034,7 @@
       "name": "Loma Negra Compania Industrial Argentina Sociedad Anonima",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "LONA",
@@ -78055,7 +78055,7 @@
       "name": "Loop Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "LOPE",
@@ -78930,14 +78930,14 @@
       "name": "LSB Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "LYB",
       "name": "LyondellBasell Industries NV Class A",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "LYCA",
@@ -79007,7 +79007,7 @@
       "name": "LSI Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "LYV",
@@ -80883,7 +80883,7 @@
       "name": "Mohawk Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "MHLA",
@@ -81352,7 +81352,7 @@
       "name": "Mueller Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "MLKN",
@@ -81422,7 +81422,7 @@
       "name": "Miller Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "MLRG",
@@ -82150,7 +82150,7 @@
       "name": "M-tron Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "MPU",
@@ -82668,7 +82668,7 @@
       "name": "MSC Industrial Direct Company",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "MSML",
@@ -83592,7 +83592,7 @@
       "name": "Myers Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "MYFW",
@@ -84229,7 +84229,7 @@
       "name": "Nabors Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "NBRG",
@@ -84299,7 +84299,7 @@
       "name": "NACCO Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "NCA",
@@ -85895,7 +85895,7 @@
       "name": "National Presto Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "NPKI",
@@ -88303,7 +88303,7 @@
       "name": "Olenox Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "OLP",
@@ -89528,7 +89528,7 @@
       "name": "Oxford Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "OXSQ",
@@ -89948,7 +89948,7 @@
       "name": "Patrick Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "PATN",
@@ -92762,7 +92762,7 @@
       "name": "Powell Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "POWR",
@@ -92818,7 +92818,7 @@
       "name": "PPG Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "PPH",
@@ -96920,7 +96920,7 @@
       "name": "Rexford Industrial Realty",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "REYN",
@@ -97032,7 +97032,7 @@
       "name": "RF Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "RFIX",
@@ -98061,7 +98061,7 @@
       "name": "Gibraltar Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "ROCQ",
@@ -98110,7 +98110,7 @@
       "name": "Rockwell Automation",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "ROKT",
@@ -101610,7 +101610,7 @@
       "name": "SIFCO Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "SIFI",
@@ -104844,7 +104844,7 @@
       "name": "Simpson Manufacturing Company",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "SSEA",
@@ -105019,7 +105019,7 @@
       "name": "Stag Industrial",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "STAK",
@@ -107378,7 +107378,7 @@
       "name": "Teva Pharmaceutical Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "TEX",
@@ -107735,7 +107735,7 @@
       "name": "Thor Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "THOR",
@@ -108043,7 +108043,7 @@
       "name": "Titan Machinery",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "TIZE",
@@ -109205,7 +109205,7 @@
       "name": "Tootsie Roll Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "TRAD",
@@ -109408,7 +109408,7 @@
       "name": "Trinity Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "TRND",
@@ -109947,7 +109947,7 @@
       "name": "Taiwan Semiconductor Manufacturing Company",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "TSME",
@@ -111137,7 +111137,7 @@
       "name": "UFP Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "UFPT",
@@ -113580,7 +113580,7 @@
       "name": "Virco Manufacturing",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "VIRT",
@@ -113846,7 +113846,7 @@
       "name": "Valmont Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "VMO",
@@ -115589,7 +115589,7 @@
       "name": "Winnebago Industries",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "WGS",
@@ -119467,7 +119467,7 @@
       "name": "ZJK Industrial Class A",
       "market": "US",
       "category": "혼합주",
-      "industry": "산업재, 장비·제조, 자동화"
+      "industry": "산업재, 장비·제조"
     },
     {
       "ticker": "ZJUL",
