@@ -32,6 +32,16 @@
       "status": "손절",
       "strategy": "4. 장기선 아래 반등 초입",
       "ticker": "277810",
+      "entryIndustry": "협동로봇, 자동화, AI 로보틱스",
+      "entryQuoteAt": "2026-08-27T06:56:00+00:00",
+      "allocationBasis": {
+        "ticker": "277810",
+        "signalTime": 1787813760000,
+        "industry": "협동로봇, 자동화, AI 로보틱스",
+        "availableAt": "2026-08-24T09:30:31Z",
+        "trendRank": 10,
+        "rankText": "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스"
+      },
       "allocationSignalStatus": "손절"
     },
     {
@@ -53,6 +63,16 @@
       "status": "익절",
       "strategy": "4. 장기선 아래 반등 초입",
       "ticker": "CIFR",
+      "entryIndustry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, HPC",
+      "entryQuoteAt": "2026-09-03T13:50:58+00:00",
+      "allocationBasis": {
+        "ticker": "CIFR",
+        "signalTime": 1788443458000,
+        "industry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, HPC",
+        "availableAt": "2026-08-30T23:42:52Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "익절"
     },
     {
@@ -65,7 +85,7 @@
       "exitReason": "손절 기준 도달 -8.49% [하락 추세 이탈 시도 기준 진입 시 고정한 최근 20거래일 최저가의 -3%]",
       "heldTradingSessions": 0,
       "holdingDays": "-",
-      "investmentAmount": 0,
+      "investmentAmount": 750000,
       "investmentType": "swing",
       "market": "US",
       "name": "Vertiv Holdings, LLC Class A",
@@ -81,6 +101,16 @@
       "ticker": "VRT",
       "trendSignalClose": 256.3699951171875,
       "trendSignalDate": "1789133400",
+      "entryIndustry": "AI 인프라, 데이터센터 전력·냉각, 액침냉각, UPS",
+      "entryQuoteAt": "2026-09-11T13:51:08+00:00",
+      "allocationBasis": {
+        "ticker": "VRT",
+        "signalTime": 1789134668000,
+        "industry": "AI 인프라, 데이터센터 전력·냉각, 액침냉각, UPS",
+        "availableAt": "2026-09-06T15:01:21Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "손절"
     },
     {
@@ -109,6 +139,16 @@
       "ticker": "BE",
       "trendSignalClose": 258.75,
       "trendSignalDate": "1789392600",
+      "entryIndustry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
+      "entryQuoteAt": "2026-09-14T13:51:02+00:00",
+      "allocationBasis": {
+        "ticker": "BE",
+        "signalTime": 1789393862000,
+        "industry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
+        "availableAt": "2026-09-14T06:28:07Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "익절"
     },
     {
@@ -118,7 +158,7 @@
       "currentPrice": "$196.10",
       "exitReason": "횡보장 고점 확인 청산 (+11.40%)",
       "holdingDays": "-",
-      "investmentAmount": 750000,
+      "investmentAmount": 742040,
       "investmentType": "swing",
       "market": "US",
       "name": "Lam Research",
@@ -134,6 +174,16 @@
       "supportLevel": "MA200",
       "supportStopPrice": 257.32,
       "ticker": "LRCX",
+      "entryIndustry": "반도체 장비, 식각·증착",
+      "entryQuoteAt": "2026-09-14T13:51:02+00:00",
+      "allocationBasis": {
+        "ticker": "LRCX",
+        "signalTime": 1789393862000,
+        "industry": "반도체 장비, 식각·증착",
+        "availableAt": "2026-09-14T06:28:07Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "실패 익절"
     },
     {
@@ -159,6 +209,16 @@
       "supportLevel": "BB하단",
       "supportStopPrice": 408.27,
       "ticker": "AMAT",
+      "entryIndustry": "2차전지, 전기차 배터리, 배터리 소재",
+      "entryQuoteAt": "2026-09-14T13:51:02+00:00",
+      "allocationBasis": {
+        "ticker": "AMAT",
+        "signalTime": 1789393862000,
+        "industry": "2차전지, 전기차 배터리, 배터리 소재",
+        "availableAt": "2026-09-14T06:28:07Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "실패 익절"
     },
     {
@@ -180,6 +240,16 @@
       "status": "익절",
       "strategy": "4. 장기선 아래 반등 초입",
       "ticker": "RKLB",
+      "entryIndustry": "우주 산업, 소형 발사체, 위성 배포",
+      "entryQuoteAt": "2026-09-15T13:51:24+00:00",
+      "allocationBasis": {
+        "ticker": "RKLB",
+        "signalTime": 1789480284000,
+        "industry": "우주 산업, 소형 발사체, 위성 배포",
+        "availableAt": "2026-09-14T06:28:07Z",
+        "trendRank": 7,
+        "rankText": "우주항공 | 위성, 발사체, 위성통신, 지구관측, SpaceX"
+      },
       "allocationSignalStatus": "익절"
     },
     {
@@ -208,6 +278,16 @@
       "ticker": "ALAB",
       "trendSignalClose": 260.0400085449219,
       "trendSignalDate": "1789479000",
+      "entryIndustry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
+      "entryQuoteAt": "2026-09-15T13:51:24+00:00",
+      "allocationBasis": {
+        "ticker": "ALAB",
+        "signalTime": 1789480284000,
+        "industry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
+        "availableAt": "2026-09-14T06:28:07Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "익절"
     },
     {
@@ -231,6 +311,16 @@
       "supportLevel": "BB하단",
       "supportStopPrice": 744.99,
       "ticker": "STX",
+      "entryIndustry": "AI 인프라, 대용량 HDD, 스토리지, 데이터센터 저장장치",
+      "entryQuoteAt": "2026-09-15T14:56:09+00:00",
+      "allocationBasis": {
+        "ticker": "STX",
+        "signalTime": 1789484169000,
+        "industry": "AI 인프라, 대용량 HDD, 스토리지, 데이터센터 저장장치",
+        "availableAt": "2026-09-14T06:28:07Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "익절"
     },
     {
@@ -254,6 +344,16 @@
       "supportLevel": "BB하단",
       "supportStopPrice": 311.67,
       "ticker": "TER",
+      "entryIndustry": "반도체 테스트 장비, 자동화 테스트, 협동로봇",
+      "entryQuoteAt": "2026-09-15T14:56:09+00:00",
+      "allocationBasis": {
+        "ticker": "TER",
+        "signalTime": 1789484169000,
+        "industry": "반도체 테스트 장비, 자동화 테스트, 협동로봇",
+        "availableAt": "2026-09-14T06:28:07Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "익절"
     },
     {
@@ -279,6 +379,16 @@
       "supportLevel": "MA200",
       "supportStopPrice": 330151.83,
       "ticker": "278470",
+      "entryIndustry": "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스",
+      "entryQuoteAt": "2026-09-16T02:56:09+00:00",
+      "allocationBasis": {
+        "ticker": "278470",
+        "signalTime": 1789527369000,
+        "industry": "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스",
+        "availableAt": "2026-09-14T06:28:07Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "실패 익절"
     },
     {
@@ -300,6 +410,16 @@
       "status": "손절",
       "strategy": "4. 장기선 아래 반등 초입",
       "ticker": "ASTS",
+      "entryIndustry": "우주 산업, 위성통신, LEO 위성, D2D 통신",
+      "entryQuoteAt": "2026-09-17T13:51:14+00:00",
+      "allocationBasis": {
+        "ticker": "ASTS",
+        "signalTime": 1789653074000,
+        "industry": "우주 산업, 위성통신, LEO 위성, D2D 통신",
+        "availableAt": "2026-09-14T06:28:07Z",
+        "trendRank": 7,
+        "rankText": "우주항공 | 위성, 발사체, 위성통신, 지구관측, SpaceX"
+      },
       "allocationSignalStatus": "손절"
     },
     {
@@ -325,6 +445,16 @@
       "allocationReason": "메가트렌드 Top 5 미충족",
       "sellTimestamp": "2026-12-18T17:00:00Z",
       "exitReason": "익절 기준 도달 +16.49% [장기선 아래 반등 초입 기준 +15% 또는 회복장 종료 청산]",
+      "entryIndustry": "산업재, 장비·제조, 자동화",
+      "entryQuoteAt": "2026-09-17T15:01:17+00:00",
+      "allocationBasis": {
+        "ticker": "GNRC",
+        "signalTime": 1789657277000,
+        "industry": "산업재, 장비·제조, 자동화",
+        "availableAt": "2026-09-14T06:28:07Z",
+        "trendRank": 6,
+        "rankText": "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -346,6 +476,16 @@
       "status": "손절",
       "strategy": "4. 장기선 아래 반등 초입",
       "ticker": "IONQ",
+      "entryIndustry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
+      "entryQuoteAt": "2026-09-17T18:56:30+00:00",
+      "allocationBasis": {
+        "ticker": "IONQ",
+        "signalTime": 1789671390000,
+        "industry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
+        "availableAt": "2026-09-14T06:28:07Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "손절"
     },
     {
@@ -375,6 +515,17 @@
       "status": "익절",
       "strategy": "4. 장기선 아래 반등 초입",
       "ticker": "042700",
+      "entryIndustry": "반도체 장비, HBM 패키징, TC본더, 열압착 본딩",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-09-21T04:56:09+00:00",
+      "allocationBasis": {
+        "ticker": "042700",
+        "signalTime": 1789966569000,
+        "industry": "반도체 장비, HBM 패키징, TC본더, 열압착 본딩",
+        "availableAt": "2026-09-20T17:49:39Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "익절"
     },
     {
@@ -390,7 +541,7 @@
       "exitReason": "손절 기준 도달 -5.85% [하락 추세 이탈 시도 기준 진입 시 고정한 최근 20거래일 최저가의 -3%]",
       "heldTradingSessions": 3,
       "holdingDays": "-",
-      "investmentAmount": 772968,
+      "investmentAmount": 764929,
       "investmentType": "swing",
       "market": "KR",
       "maxPositionCount": 10,
@@ -411,6 +562,17 @@
       "ticker": "005380",
       "trendSignalClose": 367500,
       "trendSignalDate": "20260922",
+      "entryIndustry": "자동차, 피지컬 AI, 자율주행·SDV, 로보틱스, 전기차",
+      "entryRiskGroup": "자동차·배터리",
+      "entryQuoteAt": "2026-09-22T00:56:02+00:00",
+      "allocationBasis": {
+        "ticker": "005380",
+        "signalTime": 1790038562000,
+        "industry": "자동차, 피지컬 AI, 자율주행·SDV, 로보틱스, 전기차",
+        "availableAt": "2026-09-20T17:49:39Z",
+        "trendRank": 4,
+        "rankText": "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스"
+      },
       "allocationSignalStatus": "손절"
     },
     {
@@ -423,7 +585,7 @@
       "currentRiskGroupPercent": 5,
       "exitReason": "진입 지지선 이탈 청산 (MA60 513.96)",
       "holdingDays": "-",
-      "investmentAmount": 767316,
+      "investmentAmount": 759336,
       "investmentType": "swing",
       "lastSignalEmailDate": "2026.10.23",
       "lastSignalEmailSentAt": "2026-10-23T23:00:07.724689+09:00",
@@ -444,6 +606,17 @@
       "supportLevel": "MA60",
       "supportStopPrice": 513.96,
       "ticker": "AMD",
+      "entryIndustry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "AMD",
+        "signalTime": 1792072326000,
+        "industry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -475,6 +648,17 @@
       "supportLevel": "MA60",
       "supportStopPrice": 38.91,
       "ticker": "ASX",
+      "entryIndustry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "ASX",
+        "signalTime": 1792072326000,
+        "industry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -506,6 +690,17 @@
       "supportLevel": "MA200",
       "supportStopPrice": 205.56,
       "ticker": "BE",
+      "entryIndustry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "BE",
+        "signalTime": 1792072326000,
+        "industry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -539,6 +734,17 @@
       "supportLevel": "MA200",
       "supportStopPrice": 81.49,
       "ticker": "INTC",
+      "entryIndustry": "반도체, 데이터센터·AI 서버 칩, 파운드리, 네트워크·5G",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "INTC",
+        "signalTime": 1792072326000,
+        "industry": "반도체, 데이터센터·AI 서버 칩, 파운드리, 네트워크·5G",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -570,6 +776,17 @@
       "supportLevel": "MA200",
       "supportStopPrice": 736.79,
       "ticker": "LITE",
+      "entryIndustry": "광통신·데이터센터용 광부품, 트랜시버, 광송수신기",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "LITE",
+        "signalTime": 1792072326000,
+        "industry": "광통신·데이터센터용 광부품, 트랜시버, 광송수신기",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -601,6 +818,17 @@
       "supportLevel": "MA144",
       "supportStopPrice": 816.46,
       "ticker": "MU",
+      "entryIndustry": "반도체, 메모리, DRAM, NAND, HBM",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "MU",
+        "signalTime": 1792072326000,
+        "industry": "반도체, 메모리, DRAM, NAND, HBM",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -638,6 +866,17 @@
       "supportLevel": "MA200",
       "supportStopPrice": 1158.04,
       "ticker": "SNDK",
+      "entryIndustry": "반도체, 플래시 스토리지, NAND, SSD",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "SNDK",
+        "signalTime": 1792072326000,
+        "industry": "반도체, 플래시 스토리지, NAND, SSD",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -675,6 +914,17 @@
       "supportLevel": "MA200",
       "supportStopPrice": 236.99,
       "ticker": "ALAB",
+      "entryIndustry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "ALAB",
+        "signalTime": 1792072326000,
+        "industry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -706,6 +956,17 @@
       "supportLevel": "MA120",
       "supportStopPrice": 711.13,
       "ticker": "QQQ",
+      "entryIndustry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
+      "entryRiskGroup": "나스닥100 지수 ETF(1배)",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "QQQ",
+        "signalTime": 1792072326000,
+        "industry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -741,6 +1002,17 @@
       "supportLevel": "MA144",
       "supportStopPrice": 86.16,
       "ticker": "QLD",
+      "entryIndustry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+      "entryRiskGroup": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "QLD",
+        "signalTime": 1792072326000,
+        "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -753,7 +1025,7 @@
       "currentRiskGroupPercent": 15,
       "exitReason": "진입 지지선 이탈 청산 (MA200 74.88)",
       "holdingDays": "-",
-      "investmentAmount": 306926,
+      "investmentAmount": 303734,
       "investmentType": "swing",
       "lastSignalEmailDate": "2026.10.23",
       "lastSignalEmailSentAt": "2026-10-23T23:00:07.724689+09:00",
@@ -774,6 +1046,17 @@
       "supportLevel": "MA200",
       "supportStopPrice": 74.88,
       "ticker": "USD",
+      "entryIndustry": "다우존스 미국 반도체 지수 2배 레버리지 ETF(일일 2배)",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "USD",
+        "signalTime": 1792072326000,
+        "industry": "다우존스 미국 반도체 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -805,6 +1088,17 @@
       "supportLevel": "MA200",
       "supportStopPrice": 214.76,
       "ticker": "ARM",
+      "entryIndustry": "반도체, 광전자·포토닉스, 데이터센터",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "ARM",
+        "signalTime": 1792072326000,
+        "industry": "반도체, 광전자·포토닉스, 데이터센터",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -817,7 +1111,7 @@
       "currentRiskGroupPercent": 10,
       "exitReason": "진입 지지선 이탈 청산 (MA144 50.10)",
       "holdingDays": "-",
-      "investmentAmount": 0,
+      "investmentAmount": 759336,
       "investmentType": "swing",
       "lastSignalEmailDate": "2026.10.23",
       "lastSignalEmailSentAt": "2026-10-23T23:00:07.724689+09:00",
@@ -838,6 +1132,17 @@
       "supportLevel": "MA144",
       "supportStopPrice": 50.1,
       "ticker": "COHU",
+      "entryIndustry": "산업재, 장비·제조, 자동화",
+      "entryRiskGroup": "산업재·건설",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "COHU",
+        "signalTime": 1792072326000,
+        "industry": "산업재, 장비·제조, 자동화",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 3,
+        "rankText": "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -867,6 +1172,17 @@
       "ticker": "UBER",
       "sellTimestamp": "2026-11-20T21:00:00Z",
       "exitReason": "손절 기준 도달 -9.12% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "소프트웨어·클라우드, AI 플랫폼",
+      "entryRiskGroup": "소프트웨어·클라우드",
+      "entryQuoteAt": "2026-10-15T13:52:06+00:00",
+      "allocationBasis": {
+        "ticker": "UBER",
+        "signalTime": 1792072326000,
+        "industry": "소프트웨어·클라우드, AI 플랫폼",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -899,6 +1215,17 @@
       "status": "손절",
       "strategy": "7. 이평선 눌림 반등",
       "ticker": "VST",
+      "entryIndustry": "전력 발전, 원전·가스, AI 데이터센터 전력수요, AI 인프라",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-15T16:56:46+00:00",
+      "allocationBasis": {
+        "ticker": "VST",
+        "signalTime": 1792083406000,
+        "industry": "전력 발전, 원전·가스, AI 데이터센터 전력수요, AI 인프라",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -931,6 +1258,17 @@
       "status": "손절",
       "strategy": "7. 이평선 눌림 반등",
       "ticker": "NBIS",
+      "entryIndustry": "AI 인프라, AI 클라우드, GPU 클러스터, 데이터센터",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-15T20:56:44+00:00",
+      "allocationBasis": {
+        "ticker": "NBIS",
+        "signalTime": 1792097804000,
+        "industry": "AI 인프라, AI 클라우드, GPU 클러스터, 데이터센터",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -963,6 +1301,17 @@
       "status": "손절",
       "strategy": "7. 이평선 눌림 반등",
       "ticker": "039030",
+      "entryIndustry": "반도체 레이저 장비, HBM·AI 반도체, 레이저 어닐링, 그루빙·다이싱",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-16T00:57:09+00:00",
+      "allocationBasis": {
+        "ticker": "039030",
+        "signalTime": 1792112229000,
+        "industry": "반도체 레이저 장비, HBM·AI 반도체, 레이저 어닐링, 그루빙·다이싱",
+        "availableAt": "2026-10-12T02:25:32Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -994,6 +1343,17 @@
       "status": "손절",
       "strategy": "7. 이평선 눌림 반등",
       "ticker": "SPCX",
+      "entryIndustry": "우주 산업, 발사체, 위성통신, Starlink",
+      "entryRiskGroup": "방산·우주",
+      "entryQuoteAt": "2026-10-19T14:56:52+00:00",
+      "allocationBasis": {
+        "ticker": "SPCX",
+        "signalTime": 1792421812000,
+        "industry": "우주 산업, 발사체, 위성통신, Starlink",
+        "availableAt": "2026-10-18T17:40:45Z",
+        "trendRank": 8,
+        "rankText": "우주·항공 | SpaceX, New Glenn, Starlink"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1027,6 +1387,17 @@
       "supportLevel": "MA200",
       "supportStopPrice": 654.58,
       "ticker": "STX",
+      "entryIndustry": "AI 인프라, 대용량 HDD, 스토리지, 데이터센터 저장장치",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-20T18:57:11+00:00",
+      "allocationBasis": {
+        "ticker": "STX",
+        "signalTime": 1792522631000,
+        "industry": "AI 인프라, 대용량 HDD, 스토리지, 데이터센터 저장장치",
+        "availableAt": "2026-10-18T17:40:45Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -1058,6 +1429,17 @@
       "status": "손절",
       "strategy": "7. 이평선 눌림 반등",
       "ticker": "CRDO",
+      "entryIndustry": "데이터센터, AI 인프라, 고속 인터커넥트",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-21T16:57:00+00:00",
+      "allocationBasis": {
+        "ticker": "CRDO",
+        "signalTime": 1792601820000,
+        "industry": "데이터센터, AI 인프라, 고속 인터커넥트",
+        "availableAt": "2026-10-18T17:40:45Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -1089,6 +1471,17 @@
       "status": "손절",
       "strategy": "7. 이평선 눌림 반등",
       "ticker": "TER",
+      "entryIndustry": "반도체 테스트 장비, 자동화 테스트, 협동로봇",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "entryQuoteAt": "2026-10-21T16:57:00+00:00",
+      "allocationBasis": {
+        "ticker": "TER",
+        "signalTime": 1792601820000,
+        "industry": "반도체 테스트 장비, 자동화 테스트, 협동로봇",
+        "availableAt": "2026-10-18T17:40:45Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -1128,6 +1521,16 @@
       "ticker": "PL",
       "trendSignalClose": 13.479999542236328,
       "trendSignalDate": "1793021400",
+      "entryIndustry": "우주 산업, 위성 지구관측 데이터, 위성 이미지",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "PL",
+        "signalTime": 1793022741283,
+        "industry": "우주 산업, 위성 지구관측 데이터, 위성 이미지",
+        "availableAt": "2026-10-25T17:59:34Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1160,6 +1563,16 @@
       "status": "손절",
       "strategy": "7. 이평선 눌림 반등",
       "ticker": "005930",
+      "entryIndustry": "반도체, 메모리·파운드리, 스마트폰, 소비자 가전",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "005930",
+        "signalTime": 1793149038666,
+        "industry": "반도체, 메모리·파운드리, 스마트폰, 소비자 가전",
+        "availableAt": "2026-10-25T17:59:34Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1192,6 +1605,16 @@
       "status": "손절",
       "strategy": "7. 이평선 눌림 반등",
       "ticker": "277810",
+      "entryIndustry": "협동로봇, 자동화, AI 로보틱스",
+      "entryRiskGroup": "산업재·건설",
+      "allocationBasis": {
+        "ticker": "277810",
+        "signalTime": 1793149038666,
+        "industry": "협동로봇, 자동화, AI 로보틱스",
+        "availableAt": "2026-10-25T17:59:34Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1205,7 +1628,7 @@
       "currentRiskGroupPercent": 12.5,
       "exitReason": "손절 기준 도달 -9.97% [장기선 아래 반등 초입 기준 -8%]",
       "holdingDays": "-",
-      "investmentAmount": 760897,
+      "investmentAmount": 741394,
       "investmentType": "swing",
       "lastSignalEmailDate": "2026.11.04",
       "lastSignalEmailSentAt": "2026-11-04T12:00:06.448949+09:00",
@@ -1224,6 +1647,16 @@
       "status": "손절",
       "strategy": "4. 장기선 아래 반등 초입",
       "ticker": "000660",
+      "entryIndustry": "반도체, 메모리, HBM, AI 메모리, DRAM",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "000660",
+        "signalTime": 1793156221673,
+        "industry": "반도체, 메모리, HBM, AI 메모리, DRAM",
+        "availableAt": "2026-10-25T17:59:34Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -1256,6 +1689,16 @@
       "status": "손절",
       "strategy": "4. 장기선 아래 반등 초입",
       "ticker": "VRT",
+      "entryIndustry": "AI 인프라, 데이터센터 전력·냉각, 액침냉각, UPS",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "VRT",
+        "signalTime": 1793195532167,
+        "industry": "AI 인프라, 데이터센터 전력·냉각, 액침냉각, UPS",
+        "availableAt": "2026-10-25T17:59:34Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1269,7 +1712,7 @@
       "currentRiskGroupPercent": 0,
       "exitReason": "손절 기준 도달 -8.02% [이평선 눌림 반등 기준 -8%]",
       "holdingDays": "-",
-      "investmentAmount": 760897,
+      "investmentAmount": 741394,
       "investmentType": "swing",
       "lastSignalEmailDate": "2026.10.30",
       "lastSignalEmailSentAt": "2026-10-30T22:00:05.977417+09:00",
@@ -1288,6 +1731,16 @@
       "status": "손절",
       "strategy": "7. 이평선 눌림 반등",
       "ticker": "WULF",
+      "entryIndustry": "AI 컴퓨팅·비트코인 채굴, 저탄소 데이터센터, HPC",
+      "entryRiskGroup": "금융·가상자산",
+      "allocationBasis": {
+        "ticker": "WULF",
+        "signalTime": 1793278620869,
+        "industry": "AI 컴퓨팅·비트코인 채굴, 저탄소 데이터센터, HPC",
+        "availableAt": "2026-10-25T17:59:34Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -1320,6 +1773,16 @@
       "status": "손절",
       "strategy": "4. 장기선 아래 반등 초입",
       "ticker": "STX",
+      "entryIndustry": "AI 인프라, 대용량 HDD, 스토리지, 데이터센터 저장장치",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "STX",
+        "signalTime": 1793281920059,
+        "industry": "AI 인프라, 대용량 HDD, 스토리지, 데이터센터 저장장치",
+        "availableAt": "2026-10-25T17:59:34Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1352,6 +1815,16 @@
       "status": "손절",
       "strategy": "4. 장기선 아래 반등 초입",
       "ticker": "RKLB",
+      "entryIndustry": "우주 산업, 소형 발사체, 위성 배포",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "RKLB",
+        "signalTime": 1793293026066,
+        "industry": "우주 산업, 소형 발사체, 위성 배포",
+        "availableAt": "2026-10-25T17:59:34Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1390,6 +1863,16 @@
       "supportLevel": "MA200",
       "supportStopPrice": 81.63,
       "ticker": "QLD",
+      "entryIndustry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+      "entryRiskGroup": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+      "allocationBasis": {
+        "ticker": "QLD",
+        "signalTime": 1793372594725,
+        "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-10-25T17:59:34Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1428,6 +1911,16 @@
       "supportLevel": "MA144",
       "supportStopPrice": 470.92,
       "ticker": "AMD",
+      "entryIndustry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "AMD",
+        "signalTime": 1793386629003,
+        "industry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
+        "availableAt": "2026-10-25T17:59:34Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1466,6 +1959,16 @@
       },
       "sellTimestamp": "2026-11-05T23:00:00Z",
       "exitReason": "진입 지지선 이탈 청산 (BB하단 129.69; 2026-11-05 종가 확인)",
+      "entryIndustry": "우주 산업, 발사체, 위성통신, Starlink",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "SPCX",
+        "signalTime": 1793617011054,
+        "industry": "우주 산업, 발사체, 위성통신, Starlink",
+        "availableAt": "2026-11-01T19:17:54Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1504,6 +2007,16 @@
       },
       "sellTimestamp": "2026-11-05T23:00:00Z",
       "exitReason": "진입 지지선 이탈 청산 (BB하단 779.13; 2026-11-05 종가 확인)",
+      "entryIndustry": "반도체, 메모리, DRAM, NAND, HBM",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "MU",
+        "signalTime": 1793653033576,
+        "industry": "반도체, 메모리, DRAM, NAND, HBM",
+        "availableAt": "2026-11-01T19:17:54Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1542,6 +2055,16 @@
       },
       "sellTimestamp": "2026-11-05T23:00:00Z",
       "exitReason": "진입 지지선 이탈 청산 (MA200 672.33; 2026-11-05 종가 확인)",
+      "entryIndustry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
+      "entryRiskGroup": "나스닥100 지수 ETF(1배)",
+      "allocationBasis": {
+        "ticker": "QQQ",
+        "signalTime": 1793653033576,
+        "industry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
+        "availableAt": "2026-11-01T19:17:54Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1574,6 +2097,16 @@
       "status": "손절",
       "strategy": "4. 장기선 아래 반등 초입",
       "ticker": "AEHR",
+      "entryIndustry": "반도체, 반도체 테스트 장비, 후공정 검사",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "AEHR",
+        "signalTime": 1793717823887,
+        "industry": "반도체, 반도체 테스트 장비, 후공정 검사",
+        "availableAt": "2026-11-01T19:17:54Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1608,6 +2141,16 @@
       "ticker": "AAPL",
       "sellTimestamp": "2026-11-30T17:00:00Z",
       "exitReason": "보유기간 만료 청산 +6.39% [20거래일]",
+      "entryIndustry": "스마트폰, 소비자 전자, 서비스, 자체 반도체",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "AAPL",
+        "signalTime": 1793717823887,
+        "industry": "스마트폰, 소비자 전자, 서비스, 자체 반도체",
+        "availableAt": "2026-11-01T19:17:54Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1623,7 +2166,7 @@
       "entrySessionDate": "2026-11-04",
       "heldTradingSessions": 9,
       "holdingDays": "-",
-      "investmentAmount": 743787,
+      "investmentAmount": 724722,
       "investmentType": "swing",
       "lastSignalEmailDate": "2026.11.04",
       "lastSignalEmailSentAt": "2026-11-04T16:00:05.834423+09:00",
@@ -1647,6 +2190,16 @@
       "trendSignalDate": "20261104",
       "sellTimestamp": "2026-11-17T01:00:00Z",
       "exitReason": "손절 기준 도달 -8.47% [하락 추세 이탈 시도 기준 진입 시 고정한 최근 20거래일 최저가의 -3%]",
+      "entryIndustry": "자동차, 피지컬 AI, 자율주행·SDV, 로보틱스, 전기차",
+      "entryRiskGroup": "자동차·배터리",
+      "allocationBasis": {
+        "ticker": "005380",
+        "signalTime": 1793775437389,
+        "industry": "자동차, 피지컬 AI, 자율주행·SDV, 로보틱스, 전기차",
+        "availableAt": "2026-11-01T19:17:54Z",
+        "trendRank": 4,
+        "rankText": "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -1685,6 +2238,16 @@
       },
       "sellTimestamp": "2026-11-05T23:00:00Z",
       "exitReason": "진입 지지선 이탈 청산 (BB하단 34.35; 2026-11-05 종가 확인)",
+      "entryIndustry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "ASX",
+        "signalTime": 1793818642930,
+        "industry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
+        "availableAt": "2026-11-01T19:17:54Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1697,7 +2260,7 @@
       "currentPrice": "$514.52",
       "currentRiskGroupPercent": 12.5,
       "holdingDays": "-",
-      "investmentAmount": 743787,
+      "investmentAmount": 724722,
       "investmentType": "swing",
       "lastSignalEmailDate": "2026.11.05",
       "lastSignalEmailSentAt": "2026-11-06T00:00:06.427093+09:00",
@@ -1719,6 +2282,16 @@
       "ticker": "AMD",
       "sellTimestamp": "2026-11-09T15:00:00Z",
       "exitReason": "익절 기준 도달 +14.19% [정상장 볼린저 워시아웃 기준 +12%]",
+      "entryIndustry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "AMD",
+        "signalTime": 1793890652210,
+        "industry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
+        "availableAt": "2026-11-01T19:17:54Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -1749,6 +2322,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-17T17:00:00Z",
       "exitReason": "손절 기준 도달 -30.25% [시장 공포 저점 진입 기준 -30%]",
+      "entryIndustry": "Robinhood(HOOD) 단일종목 2배 레버리지 ETF(일일 2배)",
+      "entryRiskGroup": "Robinhood(HOOD) 단일종목 2배 레버리지 ETF(일일 2배)",
+      "allocationBasis": {
+        "ticker": "HOOG",
+        "signalTime": 1793973135941,
+        "industry": "Robinhood(HOOD) 단일종목 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-11-01T19:17:54Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1778,6 +2361,16 @@
       "allocationSource": "account",
       "investmentAmount": 0,
       "restoreWatchDate": "2026.11.07",
+      "entryIndustry": "광통신·데이터센터용 광부품, 트랜시버, 광송수신기",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "LITE",
+        "signalTime": 1793973135941,
+        "industry": "광통신·데이터센터용 광부품, 트랜시버, 광송수신기",
+        "availableAt": "2026-11-01T19:17:54Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -1797,8 +2390,8 @@
       "holdingDays": "-",
       "status": "매수 보류",
       "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
+      "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
+      "recommendedAllocationPercent": 12.5,
       "riskGroup": "반도체·AI 인프라",
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 10,
@@ -1807,6 +2400,16 @@
       "allocationSource": "account",
       "investmentAmount": 0,
       "restoreWatchDate": "2026.11.07",
+      "entryIndustry": "산업재, 장비·제조, 자동화",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "COHU",
+        "signalTime": 1793973135941,
+        "industry": "산업재, 장비·제조, 자동화",
+        "availableAt": "2026-11-01T19:17:54Z",
+        "trendRank": 4,
+        "rankText": "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -1837,6 +2440,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-13T15:00:00Z",
       "exitReason": "손절 기준 도달 -9.29% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
+      "entryRiskGroup": "양자컴퓨팅",
+      "allocationBasis": {
+        "ticker": "IONQ",
+        "signalTime": 1793991428425,
+        "industry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
+        "availableAt": "2026-11-01T19:17:54Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1866,6 +2479,16 @@
       "allocationSource": "account",
       "investmentAmount": 0,
       "restoreWatchDate": "2026.11.10",
+      "entryIndustry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "ASX",
+        "signalTime": 1794221835154,
+        "industry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -1895,6 +2518,16 @@
       "allocationSource": "account",
       "investmentAmount": 0,
       "restoreWatchDate": "2026.11.10",
+      "entryIndustry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
+      "entryRiskGroup": "나스닥100 지수 ETF(1배)",
+      "allocationBasis": {
+        "ticker": "QQQ",
+        "signalTime": 1794221835154,
+        "industry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -1925,6 +2558,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-10T17:00:00Z",
       "exitReason": "익절 기준 도달 +11.12% [이평선 눌림 반등 기준 +10% 또는 회복장 종료 청산]",
+      "entryIndustry": "우주 산업, 소형 발사체, 위성 배포",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "RKLB",
+        "signalTime": 1794318769671,
+        "industry": "우주 산업, 소형 발사체, 위성 배포",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -1952,9 +2595,19 @@
       "openPositionCount": 1,
       "maxPositionCount": 10,
       "allocationSource": "account",
-      "investmentAmount": 756980,
+      "investmentAmount": 737577,
       "sellTimestamp": "2026-11-11T11:00:00Z",
       "exitReason": "익절 기준 도달 +10.35% [이평선 눌림 반등 기준 +10% 또는 회복장 종료 청산]",
+      "entryIndustry": "광학·레이저, 광인터커넥트, AI 데이터센터 부품",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "COHR",
+        "signalTime": 1794318769671,
+        "industry": "광학·레이저, 광인터커넥트, AI 데이터센터 부품",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -1985,6 +2638,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-12T13:00:00Z",
       "exitReason": "손절 기준 도달 -9.38% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "AI 인프라, AI 클라우드, GPU 클러스터, 데이터센터",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "NBIS",
+        "signalTime": 1794409017457,
+        "industry": "AI 인프라, AI 클라우드, GPU 클러스터, 데이터센터",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2015,6 +2678,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-13T15:00:00Z",
       "exitReason": "손절 기준 도달 -12.20% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "소프트웨어·클라우드, AI 플랫폼",
+      "entryRiskGroup": "소프트웨어·클라우드",
+      "allocationBasis": {
+        "ticker": "CRWV",
+        "signalTime": 1794409017457,
+        "industry": "소프트웨어·클라우드, AI 플랫폼",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2042,9 +2715,19 @@
       "openPositionCount": 2,
       "maxPositionCount": 10,
       "allocationSource": "account",
-      "investmentAmount": 766773,
+      "investmentAmount": 747119,
       "sellTimestamp": "2026-11-16T19:00:00Z",
       "exitReason": "손절 기준 도달 -8.61% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "반도체 장비, 식각·증착",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "LRCX",
+        "signalTime": 1794409017457,
+        "industry": "반도체 장비, 식각·증착",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -2075,6 +2758,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-16T11:00:00Z",
       "exitReason": "손절 기준 도달 -8.12% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "산업재, 장비·제조, 자동화",
+      "entryRiskGroup": "산업재·건설",
+      "allocationBasis": {
+        "ticker": "AMAT",
+        "signalTime": 1794409017457,
+        "industry": "산업재, 장비·제조, 자동화",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2105,6 +2798,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-13T15:00:00Z",
       "exitReason": "손절 기준 도달 -11.82% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "BE",
+        "signalTime": 1794416227007,
+        "industry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2135,6 +2838,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-19T15:00:00Z",
       "exitReason": "익절 기준 도달 +10.75% [이평선 눌림 반등 기준 +10% 또는 회복장 종료 청산]",
+      "entryIndustry": "산업재, 장비·제조, 자동화",
+      "entryRiskGroup": "산업재·건설",
+      "allocationBasis": {
+        "ticker": "GNRC",
+        "signalTime": 1794416227007,
+        "industry": "산업재, 장비·제조, 자동화",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2165,6 +2878,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-13T17:00:00Z",
       "exitReason": "손절 기준 도달 -9.08% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "광통신 인프라, 특수유리, 광케이블, AI 데이터센터 광섬유",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "GLW",
+        "signalTime": 1794423444396,
+        "industry": "광통신 인프라, 특수유리, 광케이블, AI 데이터센터 광섬유",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2195,6 +2918,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-16T03:00:00Z",
       "exitReason": "손절 기준 도달 -9.37% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "반도체, 메모리, HBM, AI 메모리, DRAM",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "000660",
+        "signalTime": 1794459446303,
+        "industry": "반도체, 메모리, HBM, AI 메모리, DRAM",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2225,6 +2958,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-13T17:00:00Z",
       "exitReason": "손절 기준 도달 -8.05% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "반도체, 광전자·포토닉스, 데이터센터",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "ARM",
+        "signalTime": 1794495433704,
+        "industry": "반도체, 광전자·포토닉스, 데이터센터",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -2255,6 +2998,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-13T23:00:00Z",
       "exitReason": "손절 기준 도달 -8.58% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "반도체 테스트 장비, 자동화 테스트, 협동로봇",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "TER",
+        "signalTime": 1794577946762,
+        "industry": "반도체 테스트 장비, 자동화 테스트, 협동로봇",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2285,6 +3038,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-16T21:00:00Z",
       "exitReason": "손절 기준 도달 -9.20% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "ALAB",
+        "signalTime": 1794596221451,
+        "industry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2315,6 +3078,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-20T17:00:00Z",
       "exitReason": "손절 기준 도달 -13.05% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "AI 인프라, 대용량 HDD, 스토리지, 데이터센터 저장장치",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "STX",
+        "signalTime": 1794603415451,
+        "industry": "AI 인프라, 대용량 HDD, 스토리지, 데이터센터 저장장치",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2352,6 +3125,16 @@
       "heldTradingSessions": 1,
       "sellTimestamp": "2026-11-17T03:00:00Z",
       "exitReason": "손절 기준 도달 -8.33% [하락 추세 이탈 시도 기준 진입 시 고정한 최근 20거래일 최저가의 -3%]",
+      "entryIndustry": "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스",
+      "entryRiskGroup": "소비재",
+      "allocationBasis": {
+        "ticker": "278470",
+        "signalTime": 1794812234772,
+        "industry": "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스",
+        "availableAt": "2026-11-15T20:02:57Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2382,6 +3165,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-20T17:00:00Z",
       "exitReason": "손절 기준 도달 -9.87% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "전력 발전, 원전·가스, AI 데이터센터 전력수요, AI 인프라",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "VST",
+        "signalTime": 1794841023472,
+        "industry": "전력 발전, 원전·가스, AI 데이터센터 전력수요, AI 인프라",
+        "availableAt": "2026-11-15T20:02:57Z",
+        "trendRank": 2,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2406,6 +3199,14 @@
       "recommendedAllocationPercent": 0,
       "allocationReason": "모으기 전환 이후 직접 기록한 매수금만 반영",
       "restoreWatchDate": "2026.11.19",
+      "allocationBasis": {
+        "ticker": "VOO",
+        "signalTime": 1794934630568,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-11-15T20:02:57Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -2433,9 +3234,19 @@
       "openPositionCount": 0,
       "maxPositionCount": 10,
       "allocationSource": "account",
-      "investmentAmount": 750646,
+      "investmentAmount": 731406,
       "sellTimestamp": "2026-11-23T01:00:00Z",
       "exitReason": "손절 기준 도달 -10.89% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "반도체, 메모리·파운드리, 스마트폰, 소비자 가전",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "005930",
+        "signalTime": 1795078645950,
+        "industry": "반도체, 메모리·파운드리, 스마트폰, 소비자 가전",
+        "availableAt": "2026-11-15T20:02:57Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -2466,6 +3277,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-20T01:00:00Z",
       "exitReason": "손절 기준 도달 -9.68% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "반도체 레이저 장비, HBM·AI 반도체, 레이저 어닐링, 그루빙·다이싱",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "039030",
+        "signalTime": 1795078645950,
+        "industry": "반도체 레이저 장비, HBM·AI 반도체, 레이저 어닐링, 그루빙·다이싱",
+        "availableAt": "2026-11-15T20:02:57Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2493,9 +3314,19 @@
       "openPositionCount": 0,
       "maxPositionCount": 10,
       "allocationSource": "account",
-      "investmentAmount": 0,
+      "investmentAmount": 721449,
       "sellTimestamp": "2026-11-24T17:00:00Z",
       "exitReason": "손절 기준 도달 -8.95% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "반도체, 광전자·포토닉스, 데이터센터",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "ARM",
+        "signalTime": 1795446211437,
+        "industry": "반도체, 광전자·포토닉스, 데이터센터",
+        "availableAt": "2026-11-22T20:53:40Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -2523,8 +3354,18 @@
       "openPositionCount": 0,
       "maxPositionCount": 10,
       "allocationSource": "account",
-      "investmentAmount": 740428,
+      "investmentAmount": 713378,
       "restoreWatchDate": "2026.11.26",
+      "entryIndustry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "AMD",
+        "signalTime": 1795618627855,
+        "industry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
+        "availableAt": "2026-11-22T20:53:40Z",
+        "trendRank": 1,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -2555,6 +3396,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-10T23:00:00Z",
       "exitReason": "손절 기준 도달 -8.19% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+      "entryRiskGroup": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+      "allocationBasis": {
+        "ticker": "QLD",
+        "signalTime": 1796050639337,
+        "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2585,6 +3436,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-11-30T23:00:00Z",
       "exitReason": "익절 기준 도달 +17.09% [장기선 아래 반등 초입 기준 +15% 또는 회복장 종료 청산]",
+      "entryIndustry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "BE",
+        "signalTime": 1796050639337,
+        "industry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 9,
+        "rankText": "AI 데이터센터 | AI, 데이터센터, 건설노동"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2615,6 +3476,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-14T15:00:00Z",
       "exitReason": "익절 기준 도달 +15.90% [장기선 아래 반등 초입 기준 +15% 또는 회복장 종료 청산]",
+      "entryIndustry": "반도체, 메모리, DRAM, NAND, HBM",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "MU",
+        "signalTime": 1796050639337,
+        "industry": "반도체, 메모리, DRAM, NAND, HBM",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 3,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2642,9 +3513,19 @@
       "openPositionCount": 1,
       "maxPositionCount": 10,
       "allocationSource": "account",
-      "investmentAmount": 0,
+      "investmentAmount": 713378,
       "sellTimestamp": "2026-12-07T15:00:00Z",
       "exitReason": "손절 기준 도달 -9.53% [장기선 아래 반등 초입 기준 -8%]",
+      "entryIndustry": "산업재, 장비·제조, 자동화",
+      "entryRiskGroup": "산업재·건설",
+      "allocationBasis": {
+        "ticker": "AMAT",
+        "signalTime": 1796057836175,
+        "industry": "산업재, 장비·제조, 자동화",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 1,
+        "rankText": "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -2675,6 +3556,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-03T17:00:00Z",
       "exitReason": "익절 기준 도달 +12.12% [이평선 눌림 반등 기준 +10% 또는 회복장 종료 청산]",
+      "entryIndustry": "반도체, 반도체 테스트 장비, 후공정 검사",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "AEHR",
+        "signalTime": 1796144242421,
+        "industry": "반도체, 반도체 테스트 장비, 후공정 검사",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 3,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2705,6 +3596,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-04T23:00:00Z",
       "exitReason": "손절 기준 도달 -8.51% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "우주 산업, 위성통신, LEO 위성, D2D 통신",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "ASTS",
+        "signalTime": 1796144242421,
+        "industry": "우주 산업, 위성통신, LEO 위성, D2D 통신",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 7,
+        "rankText": "우주통신 | SpaceX, Starlink, 위성"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2735,6 +3636,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-03T11:00:00Z",
       "exitReason": "익절 기준 도달 +10.81% [이평선 눌림 반등 기준 +10% 또는 회복장 종료 청산]",
+      "entryIndustry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
+      "entryRiskGroup": "양자컴퓨팅",
+      "allocationBasis": {
+        "ticker": "IONQ",
+        "signalTime": 1796144242421,
+        "industry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2766,6 +3677,16 @@
       "sellTimestamp": "2026-12-17T00:00:00+09:00",
       "exitReason": "손절 기준 도달 -9.63% [장기선 아래 반등 초입 기준 -8%]",
       "recoverySourceCommit": "652cce9ee378cd2d680e74ebe8ca9283327ac5e2",
+      "entryIndustry": "우주 산업, 소형 발사체, 위성 배포",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "RKLB",
+        "signalTime": 1796144242421,
+        "industry": "우주 산업, 소형 발사체, 위성 배포",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 7,
+        "rankText": "우주통신 | SpaceX, Starlink, 위성"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2796,6 +3717,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-04T15:00:00Z",
       "exitReason": "손절 기준 도달 -9.63% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "광학·레이저, 광인터커넥트, AI 데이터센터 부품",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "COHR",
+        "signalTime": 1796144242421,
+        "industry": "광학·레이저, 광인터커넥트, AI 데이터센터 부품",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 9,
+        "rankText": "AI 데이터센터 | AI, 데이터센터, 건설노동"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2826,6 +3757,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-04T15:00:00Z",
       "exitReason": "손절 기준 도달 -14.56% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "AI 컴퓨팅·비트코인 채굴, 저탄소 데이터센터, HPC",
+      "entryRiskGroup": "금융·가상자산",
+      "allocationBasis": {
+        "ticker": "WULF",
+        "signalTime": 1796144242421,
+        "industry": "AI 컴퓨팅·비트코인 채굴, 저탄소 데이터센터, HPC",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 9,
+        "rankText": "AI 데이터센터 | AI, 데이터센터, 건설노동"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2856,6 +3797,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-04T15:00:00Z",
       "exitReason": "손절 기준 도달 -8.08% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "소프트웨어·클라우드, AI 플랫폼",
+      "entryRiskGroup": "소프트웨어·클라우드",
+      "allocationBasis": {
+        "ticker": "CRWV",
+        "signalTime": 1796144242421,
+        "industry": "소프트웨어·클라우드, AI 플랫폼",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2886,6 +3837,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-07T14:00:00Z",
       "exitReason": "손절 기준 도달 -8.00% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "반도체 테스트 장비, 자동화 테스트, 협동로봇",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "TER",
+        "signalTime": 1796144242421,
+        "industry": "반도체 테스트 장비, 자동화 테스트, 협동로봇",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 1,
+        "rankText": "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2916,6 +3877,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-04T21:00:00Z",
       "exitReason": "손절 기준 도달 -8.43% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "우주 산업, 위성 지구관측 데이터, 위성 이미지",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "PL",
+        "signalTime": 1796223430331,
+        "industry": "우주 산업, 위성 지구관측 데이터, 위성 이미지",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 7,
+        "rankText": "우주통신 | SpaceX, Starlink, 위성"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2947,6 +3918,16 @@
       "sellTimestamp": "2026-12-18T06:00:00+09:00",
       "exitReason": "익절 기준 도달 +10.06% [이평선 눌림 반등 기준 +10% 또는 회복장 종료 청산]",
       "recoverySourceCommit": "d4f7b4a7654d0cbc62eb8c30ba4de0e3a989a7e0",
+      "entryIndustry": "우주 산업, 발사체, 위성통신, Starlink",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "SPCX",
+        "signalTime": 1796223430331,
+        "industry": "우주 산업, 발사체, 위성통신, Starlink",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 7,
+        "rankText": "우주통신 | SpaceX, Starlink, 위성"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -2974,9 +3955,19 @@
       "openPositionCount": 2,
       "maxPositionCount": 10,
       "allocationSource": "account",
-      "investmentAmount": 740428,
+      "investmentAmount": 713378,
       "sellTimestamp": "2026-12-04T07:00:00Z",
       "exitReason": "손절 기준 도달 -8.41% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "AI 방산, 유도무기, 레이더, 무인체계·드론, 우주·위성",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "079550",
+        "signalTime": 1796266637217,
+        "industry": "AI 방산, 유도무기, 레이더, 무인체계·드론, 우주·위성",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 2,
+        "rankText": "방산·드론 | 방산, 드론, 무인체계, 유도무기, 레이더"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3007,6 +3998,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-04T23:00:00Z",
       "exitReason": "손절 기준 도달 -8.56% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "AI 인프라, AI 클라우드, GPU 클러스터, 데이터센터",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "NBIS",
+        "signalTime": 1796392333401,
+        "industry": "AI 인프라, AI 클라우드, GPU 클러스터, 데이터센터",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 3,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -3037,6 +4038,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-08T01:00:00Z",
       "exitReason": "손절 기준 도달 -8.09% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "반도체, 플래시 스토리지, NAND, SSD",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "SNDK",
+        "signalTime": 1796392333401,
+        "industry": "반도체, 플래시 스토리지, NAND, SSD",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 3,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -3064,9 +4075,19 @@
       "openPositionCount": 2,
       "maxPositionCount": 10,
       "allocationSource": "account",
-      "investmentAmount": 293057,
+      "investmentAmount": 282351,
       "sellTimestamp": "2026-12-04T23:00:00Z",
       "exitReason": "손절 기준 도달 -10.46% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "NYSE 반도체 지수 3배 레버리지 ETF(일일 3배)",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "SOXL",
+        "signalTime": 1796392333401,
+        "industry": "NYSE 반도체 지수 3배 레버리지 ETF(일일 3배)",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 3,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3097,6 +4118,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-07T15:00:00Z",
       "exitReason": "손절 기준 도달 -12.14% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "ALAB",
+        "signalTime": 1796392333401,
+        "industry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 3,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -3127,6 +4158,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-07T15:00:00Z",
       "exitReason": "손절 기준 도달 -8.18% [이평선 눌림 반등 기준 -8%]",
+      "entryIndustry": "반도체 장비, 식각·증착",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "LRCX",
+        "signalTime": 1796392333401,
+        "industry": "반도체 장비, 식각·증착",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 3,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -3157,6 +4198,16 @@
       "investmentAmount": 0,
       "sellTimestamp": "2026-12-17T19:00:00Z",
       "exitReason": "익절 기준 도달 +15.13% [장기선 아래 반등 초입 기준 +15% 또는 회복장 종료 청산]",
+      "entryIndustry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "AMD",
+        "signalTime": 1797433397560,
+        "industry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 2,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "매수 보류"
     },
     {
@@ -3186,6 +4237,16 @@
       "allocationSource": "account",
       "investmentAmount": 0,
       "restoreWatchDate": "2026.12.19",
+      "entryIndustry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+      "entryRiskGroup": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+      "allocationBasis": {
+        "ticker": "QLD",
+        "signalTime": 1797447444463,
+        "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3215,6 +4276,16 @@
       "allocationSource": "account",
       "investmentAmount": 0,
       "restoreWatchDate": "2026.12.19",
+      "entryIndustry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "BE",
+        "signalTime": 1797447444463,
+        "industry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 3,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3244,6 +4315,16 @@
       "allocationSource": "account",
       "investmentAmount": 0,
       "restoreWatchDate": "2026.12.19",
+      "entryIndustry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "ASX",
+        "signalTime": 1797454630487,
+        "industry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 2,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3273,6 +4354,16 @@
       "allocationSource": "account",
       "investmentAmount": 0,
       "restoreWatchDate": "2026.12.19",
+      "entryIndustry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
+      "entryRiskGroup": "나스닥100 지수 ETF(1배)",
+      "allocationBasis": {
+        "ticker": "QQQ",
+        "signalTime": 1797454630487,
+        "industry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3304,6 +4395,16 @@
       "supportLevel": "BB하단",
       "supportStopPrice": 322.89,
       "restoreWatchDate": "2026.12.19",
+      "entryIndustry": "스마트폰, 소비자 전자, 서비스, 자체 반도체",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "AAPL",
+        "signalTime": 1797541046427,
+        "industry": "스마트폰, 소비자 전자, 서비스, 자체 반도체",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 2,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3332,6 +4433,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "반도체, 반도체 테스트 장비, 후공정 검사",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "AEHR",
+        "signalTime": 1797641847395,
+        "industry": "반도체, 반도체 테스트 장비, 후공정 검사",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 2,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3359,7 +4470,17 @@
       "openPositionCount": 0,
       "maxPositionCount": 10,
       "allocationSource": "account",
-      "investmentAmount": 728812,
+      "investmentAmount": 693689,
+      "entryIndustry": "우주 산업, 위성통신, LEO 위성, D2D 통신",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "ASTS",
+        "signalTime": 1797641847395,
+        "industry": "우주 산업, 위성통신, LEO 위성, D2D 통신",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 1,
+        "rankText": "우주항공 | 위성, 발사체, 위성통신, 지구관측, SpaceX"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3387,7 +4508,17 @@
       "openPositionCount": 0,
       "maxPositionCount": 10,
       "allocationSource": "account",
-      "investmentAmount": 728812,
+      "investmentAmount": 693689,
+      "entryIndustry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, HPC",
+      "entryRiskGroup": "금융·가상자산",
+      "allocationBasis": {
+        "ticker": "CIFR",
+        "signalTime": 1797641847395,
+        "industry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, HPC",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 3,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3416,6 +4547,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "반도체, 데이터센터·AI 서버 칩, 파운드리, 네트워크·5G",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "INTC",
+        "signalTime": 1797641847395,
+        "industry": "반도체, 데이터센터·AI 서버 칩, 파운드리, 네트워크·5G",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 2,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3444,6 +4585,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
+      "entryRiskGroup": "양자컴퓨팅",
+      "allocationBasis": {
+        "ticker": "IONQ",
+        "signalTime": 1797641847395,
+        "industry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3472,6 +4623,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, GPU 클라우드, HPC",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "IREN",
+        "signalTime": 1797641847395,
+        "industry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, GPU 클라우드, HPC",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 2,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3500,6 +4661,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "우주 산업, 위성 지구관측 데이터, 위성 이미지",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "PL",
+        "signalTime": 1797641847395,
+        "industry": "우주 산업, 위성 지구관측 데이터, 위성 이미지",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 1,
+        "rankText": "우주항공 | 위성, 발사체, 위성통신, 지구관측, SpaceX"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3528,6 +4699,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "우주 산업, 소형 발사체, 위성 배포",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "RKLB",
+        "signalTime": 1797641847395,
+        "industry": "우주 산업, 소형 발사체, 위성 배포",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 1,
+        "rankText": "우주항공 | 위성, 발사체, 위성통신, 지구관측, SpaceX"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3556,6 +4737,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "ALAB",
+        "signalTime": 1797641847395,
+        "industry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 2,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3584,6 +4775,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "AI 컴퓨팅·비트코인 채굴, 저탄소 데이터센터, HPC",
+      "entryRiskGroup": "금융·가상자산",
+      "allocationBasis": {
+        "ticker": "WULF",
+        "signalTime": 1797641847395,
+        "industry": "AI 컴퓨팅·비트코인 채굴, 저탄소 데이터센터, HPC",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 3,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3612,6 +4813,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "소프트웨어·클라우드, AI 플랫폼",
+      "entryRiskGroup": "소프트웨어·클라우드",
+      "allocationBasis": {
+        "ticker": "CRWV",
+        "signalTime": 1797641847395,
+        "industry": "소프트웨어·클라우드, AI 플랫폼",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3625,21 +4836,31 @@
       "buyDate": "2026.12.19",
       "buyTimestamp": "2026-12-19T00:57:27.395402+00:00",
       "buyPrice": "$329.12",
-      "sellDate": "-",
+      "sellDate": "보유 중",
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "status": "매수 보류",
-      "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
+      "status": "보유 중",
+      "allocationStatus": "진입 가능",
+      "allocationReason": "",
+      "recommendedAllocationPercent": 12.5,
       "riskGroup": "산업재·건설",
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 10,
       "openPositionCount": 0,
       "maxPositionCount": 10,
       "allocationSource": "account",
-      "investmentAmount": 0,
+      "investmentAmount": 693689,
+      "entryIndustry": "산업재, 장비·제조, 자동화",
+      "entryRiskGroup": "산업재·건설",
+      "allocationBasis": {
+        "ticker": "AMAT",
+        "signalTime": 1797641847395,
+        "industry": "산업재, 장비·제조, 자동화",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 4,
+        "rankText": "로봇·자동화 | 로봇, 자동화, 휴머노이드, 협동로봇, 로보틱스"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3668,6 +4889,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "전력 발전, 원전·가스, AI 데이터센터 전력수요, AI 인프라",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "VST",
+        "signalTime": 1797641847395,
+        "industry": "전력 발전, 원전·가스, AI 데이터센터 전력수요, AI 인프라",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 3,
+        "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3687,8 +4918,8 @@
       "holdingDays": "-",
       "status": "매수 보류",
       "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
-      "recommendedAllocationPercent": 0,
+      "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
+      "recommendedAllocationPercent": 12.5,
       "riskGroup": "반도체·AI 인프라",
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 10,
@@ -3696,6 +4927,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "반도체, 광전자·포토닉스, 데이터센터",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "ARM",
+        "signalTime": 1797641847395,
+        "industry": "반도체, 광전자·포토닉스, 데이터센터",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 2,
+        "rankText": "AI 반도체 | AI칩, GPU, HBM, ASIC, 첨단패키징"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3731,6 +4972,16 @@
       "breakoutLevel": 151,
       "entrySessionDate": "2026-12-18",
       "heldTradingSessions": 0,
+      "entryIndustry": "우주 산업, 발사체, 위성통신, Starlink",
+      "entryRiskGroup": "방산·우주",
+      "allocationBasis": {
+        "ticker": "SPCX",
+        "signalTime": 1797641847395,
+        "industry": "우주 산업, 발사체, 위성통신, Starlink",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 1,
+        "rankText": "우주항공 | 위성, 발사체, 위성통신, 지구관측, SpaceX"
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3744,21 +4995,31 @@
       "buyDate": "2026.12.21",
       "buyTimestamp": "2026-12-21T00:57:25.582062+00:00",
       "buyPrice": "₩293,500",
-      "sellDate": "보유 중",
+      "sellDate": "-",
       "sellPrice": "-",
       "returnPct": 0,
       "holdingDays": "-",
-      "status": "보유 중",
-      "allocationStatus": "진입 가능",
-      "allocationReason": "",
-      "recommendedAllocationPercent": 12.5,
+      "status": "매수 보류",
+      "allocationStatus": "매수 보류",
+      "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
+      "recommendedAllocationPercent": 0,
       "riskGroup": "자동차·배터리",
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 10,
       "openPositionCount": 0,
       "maxPositionCount": 10,
       "allocationSource": "account",
-      "investmentAmount": 728812,
+      "investmentAmount": 0,
+      "entryIndustry": "자동차, 피지컬 AI, 자율주행·SDV, 로보틱스, 전기차",
+      "entryRiskGroup": "자동차·배터리",
+      "allocationBasis": {
+        "ticker": "005380",
+        "signalTime": 1797814645582,
+        "industry": "자동차, 피지컬 AI, 자율주행·SDV, 로보틱스, 전기차",
+        "availableAt": null,
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3778,7 +5039,7 @@
       "holdingDays": "-",
       "status": "매수 보류",
       "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
+      "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
       "recommendedAllocationPercent": 0,
       "riskGroup": "산업재·건설",
       "currentRiskGroupPercent": 0,
@@ -3787,6 +5048,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "협동로봇, 자동화, AI 로보틱스",
+      "entryRiskGroup": "산업재·건설",
+      "allocationBasis": {
+        "ticker": "277810",
+        "signalTime": 1797814645582,
+        "industry": "협동로봇, 자동화, AI 로보틱스",
+        "availableAt": null,
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3806,7 +5077,7 @@
       "holdingDays": "-",
       "status": "매수 보류",
       "allocationStatus": "매수 보류",
-      "allocationReason": "메가트렌드 Top 5 미충족",
+      "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
       "recommendedAllocationPercent": 0,
       "riskGroup": "소비재",
       "currentRiskGroupPercent": 0,
@@ -3816,6 +5087,16 @@
       "allocationSource": "account",
       "investmentAmount": 0,
       "restoreWatchDate": "2026.12.21",
+      "entryIndustry": "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스",
+      "entryRiskGroup": "소비재",
+      "allocationBasis": {
+        "ticker": "278470",
+        "signalTime": 1797814645582,
+        "industry": "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스",
+        "availableAt": null,
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3835,8 +5116,8 @@
       "holdingDays": "-",
       "status": "매수 보류",
       "allocationStatus": "매수 보류",
-      "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
-      "recommendedAllocationPercent": 12.5,
+      "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
+      "recommendedAllocationPercent": 0,
       "riskGroup": "반도체·AI 인프라",
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 10,
@@ -3844,6 +5125,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "반도체, 메모리, HBM, AI 메모리, DRAM",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "000660",
+        "signalTime": 1797829009966,
+        "industry": "반도체, 메모리, HBM, AI 메모리, DRAM",
+        "availableAt": null,
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3863,8 +5154,8 @@
       "holdingDays": "-",
       "status": "매수 보류",
       "allocationStatus": "매수 보류",
-      "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
-      "recommendedAllocationPercent": 12.5,
+      "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
+      "recommendedAllocationPercent": 0,
       "riskGroup": "반도체·AI 인프라",
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 10,
@@ -3872,6 +5163,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "반도체, 메모리·파운드리, 스마트폰, 소비자 가전",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "005930",
+        "signalTime": 1797829009966,
+        "industry": "반도체, 메모리·파운드리, 스마트폰, 소비자 가전",
+        "availableAt": null,
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3891,8 +5192,8 @@
       "holdingDays": "-",
       "status": "매수 보류",
       "allocationStatus": "매수 보류",
-      "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
-      "recommendedAllocationPercent": 12.5,
+      "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
+      "recommendedAllocationPercent": 0,
       "riskGroup": "반도체·AI 인프라",
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 10,
@@ -3900,6 +5201,16 @@
       "maxPositionCount": 10,
       "allocationSource": "account",
       "investmentAmount": 0,
+      "entryIndustry": "반도체 장비, HBM 패키징, TC본더, 열압착 본딩",
+      "entryRiskGroup": "반도체·AI 인프라",
+      "allocationBasis": {
+        "ticker": "042700",
+        "signalTime": 1797829009966,
+        "industry": "반도체 장비, HBM 패키징, TC본더, 열압착 본딩",
+        "availableAt": null,
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3927,6 +5238,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "360750",
+        "signalTime": 1794186011118,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3954,6 +5273,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "133690",
+        "signalTime": 1794186011118,
+        "industry": "TIGER 미국나스닥100 ETF",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -3981,6 +5308,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "360750",
+        "signalTime": 1794186011118,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4008,6 +5343,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "435420",
+        "signalTime": 1794186011118,
+        "industry": "채권·국채 ETF",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4035,6 +5378,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "QLD",
+        "signalTime": 1794214810346,
+        "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4062,6 +5413,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "VOO",
+        "signalTime": 1794214810346,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-11-08T19:15:26Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4094,6 +5453,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "VOO",
+        "signalTime": 1794934800000,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-11-15T20:02:57Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4126,6 +5493,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "QLD",
+        "signalTime": 1795122000000,
+        "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-11-15T20:02:57Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4158,6 +5533,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "360750",
+        "signalTime": 1795136400000,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-11-15T20:02:57Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4190,6 +5573,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "133690",
+        "signalTime": 1795136400000,
+        "industry": "TIGER 미국나스닥100 ETF",
+        "availableAt": "2026-11-15T20:02:57Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4222,6 +5613,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "360750",
+        "signalTime": 1795136400000,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-11-15T20:02:57Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4254,6 +5653,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "VOO",
+        "signalTime": 1795136400000,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-11-15T20:02:57Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4286,6 +5693,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "VOO",
+        "signalTime": 1795194000000,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-11-15T20:02:57Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4318,6 +5733,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "QLD",
+        "signalTime": 1795424400000,
+        "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-11-22T20:53:40Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4350,6 +5773,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "435420",
+        "signalTime": 1795482000000,
+        "industry": "채권·국채 ETF",
+        "availableAt": "2026-11-22T20:53:40Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4382,6 +5813,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "QLD",
+        "signalTime": 1795626000000,
+        "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-11-22T20:53:40Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4409,6 +5848,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "QLD",
+        "signalTime": 1796115609769,
+        "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4436,6 +5883,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "VOO",
+        "signalTime": 1796115609769,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-11-29T21:59:39Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4463,6 +5918,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "360750",
+        "signalTime": 1796605212238,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-12-06T22:10:59Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4490,6 +5953,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "133690",
+        "signalTime": 1796605212238,
+        "industry": "TIGER 미국나스닥100 ETF",
+        "availableAt": "2026-12-06T22:10:59Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4517,6 +5988,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "360750",
+        "signalTime": 1796605212238,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-12-06T22:10:59Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4544,6 +6023,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "VOO",
+        "signalTime": 1796634011163,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-12-06T22:10:59Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4571,6 +6058,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "435420",
+        "signalTime": 1796778010768,
+        "industry": "채권·국채 ETF",
+        "availableAt": "2026-12-06T22:10:59Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4598,6 +6093,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "133690",
+        "signalTime": 1796972411856,
+        "industry": "TIGER 미국나스닥100 ETF",
+        "availableAt": "2026-12-06T22:10:59Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4625,6 +6128,14 @@
       "allocationStatus": "진입 가능",
       "recommendedAllocationPercent": 0,
       "allocationReason": "",
+      "allocationBasis": {
+        "ticker": "QLD",
+        "signalTime": 1796979612953,
+        "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-12-06T22:10:59Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4652,6 +6163,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "QLD",
+        "signalTime": 1797282494096,
+        "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4679,6 +6198,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "VOO",
+        "signalTime": 1797282494096,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4706,6 +6233,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "360750",
+        "signalTime": 1797296409694,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4733,6 +6268,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "133690",
+        "signalTime": 1797296409694,
+        "industry": "TIGER 미국나스닥100 ETF",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4760,6 +6303,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "360750",
+        "signalTime": 1797296409694,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     },
     {
@@ -4787,6 +6338,14 @@
       "allocationStatus": "매수 보류",
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
+      "allocationBasis": {
+        "ticker": "435420",
+        "signalTime": 1797296409694,
+        "industry": "채권·국채 ETF",
+        "availableAt": "2026-12-14T05:23:37Z",
+        "trendRank": 99,
+        "rankText": ""
+      },
       "allocationSignalStatus": "보유 중"
     }
   ]
