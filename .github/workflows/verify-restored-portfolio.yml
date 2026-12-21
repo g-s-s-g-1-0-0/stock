@@ -1,0 +1,47 @@
+# Operator-only incident check. Retire after recovery verification on 2026-12-28.
+name: Verify restored operator portfolio
+on:
+  workflow_dispatch:
+    inputs:
+      apply_public:
+        description: "Publish validated public allocations only"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Load the live snapshot
+        run: bash scripts/publish_live_data.sh --overlay
+      - name: Check owner and replay public ledger
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+          APPLY_PUBLIC: ${{ inputs.apply_public }}
+        run: python -m scripts.verify_restored_portfolio
+      - name: Publish only the verified snapshot if still current
+        if: inputs.apply_public
+        run: |
+          base=$(git rev-parse origin/live-data)
+          git read-tree "$base"
+          git add -- {data/cache,web/public/api}/{stocks,technical,trade-logs}.json
+          if git diff --cached --quiet "$base"; then
+            echo "Allocations already match"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$(git write-tree)" -p "$base" -m "Reconcile recovered public trades with verified operator settings")
+          git push origin "$commit:refs/heads/live-data"

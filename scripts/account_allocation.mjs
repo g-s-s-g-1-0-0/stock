@@ -1,4 +1,5 @@
 import { calculateAccountPortfolio } from '../web/src/accountAllocation.mjs'
+process.stdin.setEncoding('utf8')
 let raw = ''
 for await (const chunk of process.stdin) raw += chunk
 const input = JSON.parse(raw)

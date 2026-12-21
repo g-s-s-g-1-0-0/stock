@@ -1635,6 +1635,11 @@ def build_stocks_cache(universe: list[dict[str, str]] | None = None) -> dict[str
             "opinionReason": technical.get("opinionReason", "-"),
             "marketEvent": technical.get("marketEvent", "당분간 없음"),
             "strategies": stock_strategies_from_technical(technical),
+            # Valuation and weekly jobs rebuild stocks without running the trade engine.
+            **{field: technical[field] for field in (
+                "allocationStatus", "allocationReason", "recommendedAllocationPercent", "riskGroup",
+                "currentRiskGroupPercent", "postRiskGroupPercent", "openPositionCount", "maxPositionCount",
+            ) if field in technical},
             "category": stock_category(stock),
             "industry": stock_industry(stock, valuation),
             "updatedAt": technical.get("updatedAt", now_iso()),
