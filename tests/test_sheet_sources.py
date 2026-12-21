@@ -104,3 +104,8 @@ def test_korean_valuation_uses_naver_mobile_api(monkeypatch):
     assert values[1] == "₩ 500억"
     assert values[9:12] == ["10.00", "1.50", "12.00%"]
     assert values[13] == "120,000,000"
+
+    assert values[16] == "₩510"
+    eps = next(r for r in responses["/finance/quarter"]["financeInfo"]["rowList"] if r["title"] == "EPS")
+    eps["columns"]["202504"]["value"] = "-"
+    assert sheet_sources.fetch_korean_valuation("000001")[16] == "-"

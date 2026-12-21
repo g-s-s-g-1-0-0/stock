@@ -2,10 +2,10 @@
   "meta": {
     "kind": "valuation",
     "schedule": "0 15 * * *",
-    "updatedAt": "2026-12-20T15:00:00+00:00",
-    "lastSuccessfulRun": "2026-12-20T15:00:00+00:00",
-    "failedReason": "QLD: HTTP Error 429: Too Many Requests; VOO: HTTP Error 429: Too Many Requests; 418660: 네이버 재무 API 데이터 없음; 360750: 네이버 재무 API 데이터 없음; 435420: 네이버 재무 API 데이터 없음; 133690: 네이버 재무 API 데이터 없음",
-    "successfulRows": 54
+    "updatedAt": "2026-12-21T05:48:09+00:00",
+    "lastSuccessfulRun": "2026-12-21T05:48:09+00:00",
+    "failedReason": null,
+    "successfulRows": 60
   },
   "rows": {
     "QLD": {
@@ -31,7 +31,7 @@
       "earningsDate": "-",
       "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
       "ruleOf40": "-",
-      "checkedAt": "2026-12-20T14:56:23+00:00",
+      "checkedAt": "2026-12-21T05:48:09+00:00",
       "dataStatus": "not_applicable"
     },
     "VOO": {
@@ -57,11 +57,115 @@
       "earningsDate": "-",
       "industry": "S&P500 지수 ETF",
       "ruleOf40": "-",
-      "checkedAt": "2026-12-20T14:56:23+00:00",
+      "checkedAt": "2026-12-21T05:48:09+00:00",
+      "dataStatus": "not_applicable"
+    },
+    "418660": {
+      "marketCap": "-",
+      "sales": "-",
+      "salesQoq": "-",
+      "salesYoyTtm": "-",
+      "salesPastYears": "-",
+      "currentRatio": "-",
+      "debtToEquity": "-",
+      "priceToFreeCashFlow": "-",
+      "priceToSales": "-",
+      "per": "-",
+      "pbr": "-",
+      "roe": "-",
+      "peg": "-",
+      "sharesOutstanding": "-",
+      "grossMargin": "-",
+      "operatingMargin": "-",
+      "epsTtm": "-",
+      "epsNextYear": "-",
+      "epsQoq": "-",
+      "earningsDate": "-",
+      "industry": "TIGER 미국나스닥100레버리지(합성) ETF",
+      "ruleOf40": "-",
+      "checkedAt": "2026-12-21T05:48:09+00:00",
+      "dataStatus": "not_applicable"
+    },
+    "360750": {
+      "marketCap": "-",
+      "sales": "-",
+      "salesQoq": "-",
+      "salesYoyTtm": "-",
+      "salesPastYears": "-",
+      "currentRatio": "-",
+      "debtToEquity": "-",
+      "priceToFreeCashFlow": "-",
+      "priceToSales": "-",
+      "per": "-",
+      "pbr": "-",
+      "roe": "-",
+      "peg": "-",
+      "sharesOutstanding": "-",
+      "grossMargin": "-",
+      "operatingMargin": "-",
+      "epsTtm": "-",
+      "epsNextYear": "-",
+      "epsQoq": "-",
+      "earningsDate": "-",
+      "industry": "S&P500 지수 ETF",
+      "ruleOf40": "-",
+      "checkedAt": "2026-12-21T05:48:09+00:00",
+      "dataStatus": "not_applicable"
+    },
+    "435420": {
+      "marketCap": "-",
+      "sales": "-",
+      "salesQoq": "-",
+      "salesYoyTtm": "-",
+      "salesPastYears": "-",
+      "currentRatio": "-",
+      "debtToEquity": "-",
+      "priceToFreeCashFlow": "-",
+      "priceToSales": "-",
+      "per": "-",
+      "pbr": "-",
+      "roe": "-",
+      "peg": "-",
+      "sharesOutstanding": "-",
+      "grossMargin": "-",
+      "operatingMargin": "-",
+      "epsTtm": "-",
+      "epsNextYear": "-",
+      "epsQoq": "-",
+      "earningsDate": "-",
+      "industry": "채권·국채 ETF",
+      "ruleOf40": "-",
+      "checkedAt": "2026-12-21T05:48:09+00:00",
+      "dataStatus": "not_applicable"
+    },
+    "133690": {
+      "marketCap": "-",
+      "sales": "-",
+      "salesQoq": "-",
+      "salesYoyTtm": "-",
+      "salesPastYears": "-",
+      "currentRatio": "-",
+      "debtToEquity": "-",
+      "priceToFreeCashFlow": "-",
+      "priceToSales": "-",
+      "per": "-",
+      "pbr": "-",
+      "roe": "-",
+      "peg": "-",
+      "sharesOutstanding": "-",
+      "grossMargin": "-",
+      "operatingMargin": "-",
+      "epsTtm": "-",
+      "epsNextYear": "-",
+      "epsQoq": "-",
+      "earningsDate": "-",
+      "industry": "TIGER 미국나스닥100 ETF",
+      "ruleOf40": "-",
+      "checkedAt": "2026-12-21T05:48:09+00:00",
       "dataStatus": "not_applicable"
     },
     "000150": {
-      "marketCap": "₩ 9조 6,103억",
+      "marketCap": "₩ 9조 5,960억",
       "sales": "₩ 21조 7,988억",
       "salesQoq": "-2.85%",
       "salesYoyTtm": "22.20%",
@@ -70,11 +174,11 @@
       "debtToEquity": "173.78%",
       "priceToFreeCashFlow": "-",
       "priceToSales": "0.44",
-      "per": "43.86",
-      "pbr": "4.90",
+      "per": "43.79",
+      "pbr": "4.89",
       "roe": "15.57%",
       "peg": "0.20",
-      "sharesOutstanding": "14,237,481",
+      "sharesOutstanding": "14,258,544",
       "grossMargin": "-",
       "operatingMargin": "7.19%",
       "epsTtm": "₩15,476",
@@ -83,11 +187,11 @@
       "earningsDate": "2026-04-29 (D+236)",
       "industry": "AI 인프라, 전자소재 CCL, 데이터센터 전력, 피지컬 AI·로보틱스, 연료전지",
       "ruleOf40": "29.39%",
-      "checkedAt": "2026-12-20T19:01:56+00:00",
+      "checkedAt": "2026-12-21T05:48:33+00:00",
       "dataStatus": "available"
     },
     "000660": {
-      "marketCap": "₩ 865조 1,221억",
+      "marketCap": "₩ 884조 2,057억",
       "sales": "₩ 269조 3,372억",
       "salesQoq": "31.89%",
       "salesYoyTtm": "327.89%",
@@ -95,12 +199,12 @@
       "currentRatio": "219.87%",
       "debtToEquity": "26.76%",
       "priceToFreeCashFlow": "-",
-      "priceToSales": "3.21",
-      "per": "4.68",
-      "pbr": "2.82",
+      "priceToSales": "3.28",
+      "per": "4.78",
+      "pbr": "2.88",
       "roe": "92.49%",
       "peg": "0.02",
-      "sharesOutstanding": "706,799,101",
+      "sharesOutstanding": "706,799,121",
       "grossMargin": "-",
       "operatingMargin": "74.50%",
       "epsTtm": "₩262,919",
@@ -109,11 +213,11 @@
       "earningsDate": "2026-04-23 (D+242)",
       "industry": "반도체, 메모리, HBM, AI 메모리, DRAM",
       "ruleOf40": "402.39%",
-      "checkedAt": "2026-12-20T19:02:02+00:00",
+      "checkedAt": "2026-12-21T05:48:37+00:00",
       "dataStatus": "available"
     },
     "005380": {
-      "marketCap": "₩ 55조 8,516억",
+      "marketCap": "₩ 63조 5,833억",
       "sales": "₩ 187조 1,030억",
       "salesQoq": "-8.34%",
       "salesYoyTtm": "-3.45%",
@@ -121,12 +225,12 @@
       "currentRatio": "43.38%",
       "debtToEquity": "183.71%",
       "priceToFreeCashFlow": "-",
-      "priceToSales": "0.30",
-      "per": "9.59",
-      "pbr": "0.62",
+      "priceToSales": "0.34",
+      "per": "10.92",
+      "pbr": "0.70",
       "roe": "6.61%",
       "peg": "-",
-      "sharesOutstanding": "203,466,667",
+      "sharesOutstanding": "203,466,560",
       "grossMargin": "-",
       "operatingMargin": "5.20%",
       "epsTtm": "₩28,619",
@@ -135,11 +239,11 @@
       "earningsDate": "2026-04-23 (D+242)",
       "industry": "자동차, 피지컬 AI, 자율주행·SDV, 로보틱스, 전기차",
       "ruleOf40": "1.75%",
-      "checkedAt": "2026-12-20T19:02:07+00:00",
+      "checkedAt": "2026-12-21T05:48:41+00:00",
       "dataStatus": "available"
     },
     "005930": {
-      "marketCap": "₩ 1,039조 4,683억",
+      "marketCap": "₩ 1,087조 4,078억",
       "sales": "₩ 594조 4,635억",
       "salesQoq": "13.85%",
       "salesYoyTtm": "126.88%",
@@ -147,12 +251,12 @@
       "currentRatio": "255.97%",
       "debtToEquity": "28.94%",
       "priceToFreeCashFlow": "-",
-      "priceToSales": "1.75",
-      "per": "5.59",
-      "pbr": "1.91",
+      "priceToSales": "1.83",
+      "per": "5.85",
+      "pbr": "2.00",
       "roe": "42.26%",
       "peg": "0.01",
-      "sharesOutstanding": "5,846,278,403",
+      "sharesOutstanding": "5,846,278,495",
       "grossMargin": "-",
       "operatingMargin": "46.13%",
       "epsTtm": "₩31,887",
@@ -161,11 +265,11 @@
       "earningsDate": "2026-04-07 (D+258)",
       "industry": "반도체, 메모리·파운드리, 스마트폰, 소비자 가전",
       "ruleOf40": "173.01%",
-      "checkedAt": "2026-12-20T19:02:12+00:00",
+      "checkedAt": "2026-12-21T05:49:04+00:00",
       "dataStatus": "available"
     },
     "011070": {
-      "marketCap": "₩ 7조 5,963억",
+      "marketCap": "₩ 8조 814억",
       "sales": "₩ 25조 389억",
       "salesQoq": "15.20%",
       "salesYoyTtm": "18.58%",
@@ -173,12 +277,12 @@
       "currentRatio": "97.66%",
       "debtToEquity": "100.12%",
       "priceToFreeCashFlow": "-",
-      "priceToSales": "0.30",
-      "per": "12.06",
-      "pbr": "1.24",
+      "priceToSales": "0.32",
+      "per": "12.83",
+      "pbr": "1.31",
       "roe": "10.83%",
       "peg": "0.01",
-      "sharesOutstanding": "23,664,486",
+      "sharesOutstanding": "23,664,422",
       "grossMargin": "-",
       "operatingMargin": "3.84%",
       "epsTtm": "₩26,619",
@@ -187,11 +291,11 @@
       "earningsDate": "-",
       "industry": "AI 반도체 기판, FC-BGA, 카메라 모듈, 자동차 전장, RF-SiP",
       "ruleOf40": "22.42%",
-      "checkedAt": "2026-12-20T19:02:16+00:00",
+      "checkedAt": "2026-12-21T05:49:27+00:00",
       "dataStatus": "available"
     },
     "039030": {
-      "marketCap": "₩ 3조 8,499억",
+      "marketCap": "₩ 3조 9,484억",
       "sales": "₩ 4,764억",
       "salesQoq": "3.44%",
       "salesYoyTtm": "31.54%",
@@ -199,12 +303,12 @@
       "currentRatio": "549.65%",
       "debtToEquity": "10.28%",
       "priceToFreeCashFlow": "-",
-      "priceToSales": "8.08",
-      "per": "35.97",
-      "pbr": "5.06",
+      "priceToSales": "8.29",
+      "per": "36.89",
+      "pbr": "5.19",
       "roe": "14.98%",
       "peg": "0.04",
-      "sharesOutstanding": "12,319,680",
+      "sharesOutstanding": "12,319,501",
       "grossMargin": "-",
       "operatingMargin": "27.37%",
       "epsTtm": "₩8,689",
@@ -213,11 +317,11 @@
       "earningsDate": "-",
       "industry": "반도체 레이저 장비, HBM·AI 반도체, 레이저 어닐링, 그루빙·다이싱",
       "ruleOf40": "58.91%",
-      "checkedAt": "2026-12-20T19:02:21+00:00",
+      "checkedAt": "2026-12-21T05:49:50+00:00",
       "dataStatus": "available"
     },
     "042700": {
-      "marketCap": "₩ 16조 9,084억",
+      "marketCap": "₩ 17조 1,181억",
       "sales": "₩ 5,661억",
       "salesQoq": "-27.95%",
       "salesYoyTtm": "8.90%",
@@ -225,12 +329,12 @@
       "currentRatio": "289.58%",
       "debtToEquity": "15.91%",
       "priceToFreeCashFlow": "-",
-      "priceToSales": "29.87",
-      "per": "88.39",
-      "pbr": "21.53",
+      "priceToSales": "30.24",
+      "per": "89.49",
+      "pbr": "21.80",
       "roe": "26.60%",
       "peg": "1.54",
-      "sharesOutstanding": "95,312,289",
+      "sharesOutstanding": "95,312,361",
       "grossMargin": "-",
       "operatingMargin": "45.43%",
       "epsTtm": "₩2,008",
@@ -239,11 +343,11 @@
       "earningsDate": "2026-05-15 (D+220)",
       "industry": "반도체 장비, HBM 패키징, TC본더, 열압착 본딩",
       "ruleOf40": "54.33%",
-      "checkedAt": "2026-12-20T19:02:24+00:00",
+      "checkedAt": "2026-12-21T05:50:13+00:00",
       "dataStatus": "available"
     },
     "277810": {
-      "marketCap": "₩ 10조 3,013억",
+      "marketCap": "₩ 10조 5,535억",
       "sales": "₩ 483억",
       "salesQoq": "13.01%",
       "salesYoyTtm": "29.91%",
@@ -251,12 +355,12 @@
       "currentRatio": "760.34%",
       "debtToEquity": "8.69%",
       "priceToFreeCashFlow": "-",
-      "priceToSales": "213.28",
+      "priceToSales": "218.50",
       "per": "4477.27",
-      "pbr": "78.72",
+      "pbr": "80.65",
       "roe": "-0.12%",
       "peg": "52.56",
-      "sharesOutstanding": "19,399,812",
+      "sharesOutstanding": "19,399,816",
       "grossMargin": "-",
       "operatingMargin": "-7.66%",
       "epsTtm": "₩-9",
@@ -265,11 +369,11 @@
       "earningsDate": "-",
       "industry": "협동로봇, 자동화, AI 로보틱스",
       "ruleOf40": "22.25%",
-      "checkedAt": "2026-12-20T19:02:30+00:00",
+      "checkedAt": "2026-12-21T05:50:36+00:00",
       "dataStatus": "available"
     },
     "278470": {
-      "marketCap": "₩ 10조 6,886억",
+      "marketCap": "₩ 10조 5,950억",
       "sales": "₩ 2조 6,816억",
       "salesQoq": "0.73%",
       "salesYoyTtm": "100.34%",
@@ -277,12 +381,12 @@
       "currentRatio": "83.70%",
       "debtToEquity": "91.10%",
       "priceToFreeCashFlow": "-",
-      "priceToSales": "3.99",
-      "per": "22.85",
-      "pbr": "16.10",
+      "priceToSales": "3.95",
+      "per": "22.65",
+      "pbr": "15.96",
       "roe": "92.38%",
       "peg": "0.47",
-      "sharesOutstanding": "37,438,179",
+      "sharesOutstanding": "37,438,163",
       "grossMargin": "-",
       "operatingMargin": "23.75%",
       "epsTtm": "₩12,494",
@@ -291,7 +395,7 @@
       "earningsDate": "2026-05-07 (D+228)",
       "industry": "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스",
       "ruleOf40": "124.09%",
-      "checkedAt": "2026-12-20T19:02:33+00:00",
+      "checkedAt": "2026-12-21T05:50:59+00:00",
       "dataStatus": "available"
     },
     "AEHR": {
@@ -312,12 +416,12 @@
       "grossMargin": "35.30%",
       "operatingMargin": "-28.29%",
       "epsTtm": "$ -0.24",
-      "epsNextYear": "1.40",
+      "epsNextYear": "-",
       "epsQoq": "407.76%",
       "earningsDate": "2026-11-03 (D+48)",
       "industry": "반도체, 반도체 테스트 장비, 후공정 검사",
       "ruleOf40": "-43.50%",
-      "checkedAt": "2026-12-20T19:02:34+00:00",
+      "checkedAt": "2026-12-21T05:50:59+00:00",
       "dataStatus": "available"
     },
     "AMD": {
@@ -343,7 +447,7 @@
       "earningsDate": "2026-11-04 (D+47)",
       "industry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
       "ruleOf40": "59.59%",
-      "checkedAt": "2026-12-20T19:02:34+00:00",
+      "checkedAt": "2026-12-21T05:50:59+00:00",
       "dataStatus": "available"
     },
     "ASTS": {
@@ -364,12 +468,12 @@
       "grossMargin": "-237.59%",
       "operatingMargin": "-393.34%",
       "epsTtm": "$ -2.13",
-      "epsNextYear": "$ -1.42",
+      "epsNextYear": "$ -1.49",
       "epsQoq": "2.06%",
       "earningsDate": "2026-11-10 (D+41)",
       "industry": "우주 산업, 위성통신, LEO 위성, D2D 통신",
       "ruleOf40": "277.70%",
-      "checkedAt": "2026-12-20T19:02:34+00:00",
+      "checkedAt": "2026-12-21T05:50:59+00:00",
       "dataStatus": "available"
     },
     "ASX": {
@@ -395,7 +499,7 @@
       "earningsDate": "2026-10-29 (D+53)",
       "industry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
       "ruleOf40": "35.70%",
-      "checkedAt": "2026-12-20T19:02:34+00:00",
+      "checkedAt": "2026-12-21T05:50:59+00:00",
       "dataStatus": "available"
     },
     "BE": {
@@ -421,7 +525,7 @@
       "earningsDate": "2026-10-23 (D+59)",
       "industry": "AI 인프라, 에너지, 연료전지·수소, 데이터센터 전력",
       "ruleOf40": "125.39%",
-      "checkedAt": "2026-12-20T19:02:34+00:00",
+      "checkedAt": "2026-12-21T05:50:59+00:00",
       "dataStatus": "available"
     },
     "CIFR": {
@@ -447,7 +551,7 @@
       "earningsDate": "2026-11-02 (D+49)",
       "industry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, HPC",
       "ruleOf40": "-200.89%",
-      "checkedAt": "2026-12-20T19:02:34+00:00",
+      "checkedAt": "2026-12-21T05:51:00+00:00",
       "dataStatus": "available"
     },
     "CRDO": {
@@ -468,12 +572,12 @@
       "grossMargin": "66.05%",
       "operatingMargin": "31.10%",
       "epsTtm": "$ 3.17",
-      "epsNextYear": "$ 9.83",
+      "epsNextYear": "$ 9.81",
       "epsQoq": "82.52%",
       "earningsDate": "2026-12-02 (D+19)",
       "industry": "데이터센터, AI 인프라, 고속 인터커넥트",
       "ruleOf40": "165.13%",
-      "checkedAt": "2026-12-20T19:02:35+00:00",
+      "checkedAt": "2026-12-21T05:51:00+00:00",
       "dataStatus": "available"
     },
     "HOOG": {
@@ -499,7 +603,7 @@
       "earningsDate": "-",
       "industry": "Robinhood(HOOD) 단일종목 2배 레버리지 ETF(일일 2배)",
       "ruleOf40": "-",
-      "checkedAt": "2026-12-20T19:02:35+00:00",
+      "checkedAt": "2026-12-21T05:51:00+00:00",
       "dataStatus": "not_applicable"
     },
     "INTC": {
@@ -525,7 +629,7 @@
       "earningsDate": "2026-10-30 (D+52)",
       "industry": "반도체, 데이터센터·AI 서버 칩, 파운드리, 네트워크·5G",
       "ruleOf40": "22.59%",
-      "checkedAt": "2026-12-20T19:02:35+00:00",
+      "checkedAt": "2026-12-21T05:51:00+00:00",
       "dataStatus": "available"
     },
     "IONQ": {
@@ -551,7 +655,7 @@
       "earningsDate": "2026-11-06 (D+45)",
       "industry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
       "ruleOf40": "62.12%",
-      "checkedAt": "2026-12-20T19:02:35+00:00",
+      "checkedAt": "2026-12-21T05:51:00+00:00",
       "dataStatus": "available"
     },
     "IREN": {
@@ -577,7 +681,7 @@
       "earningsDate": "2026-11-06 (D+45)",
       "industry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, GPU 클라우드, HPC",
       "ruleOf40": "-72.41%",
-      "checkedAt": "2026-12-20T19:02:35+00:00",
+      "checkedAt": "2026-12-21T05:51:00+00:00",
       "dataStatus": "available"
     },
     "LITE": {
@@ -598,12 +702,12 @@
       "grossMargin": "44.39%",
       "operatingMargin": "23.45%",
       "epsTtm": "$ -78.74",
-      "epsNextYear": "$ 39.97",
+      "epsNextYear": "$ 39.98",
       "epsQoq": "6509.70%",
       "earningsDate": "2026-11-02 (D+49)",
       "industry": "광통신·데이터센터용 광부품, 트랜시버, 광송수신기",
       "ruleOf40": "126.65%",
-      "checkedAt": "2026-12-20T19:02:36+00:00",
+      "checkedAt": "2026-12-21T05:51:00+00:00",
       "dataStatus": "available"
     },
     "MU": {
@@ -619,17 +723,17 @@
       "per": "7.28",
       "pbr": "4.97",
       "roe": "104.48%",
-      "peg": "0.10",
+      "peg": "0.11",
       "sharesOutstanding": "1.28B",
       "grossMargin": "84.64%",
       "operatingMargin": "80.00%",
       "epsTtm": "$ 110.80",
-      "epsNextYear": "$ 208.58",
+      "epsNextYear": "$ 207.25",
       "epsQoq": "794.68%",
       "earningsDate": "2026-12-18 (D+3)",
       "industry": "반도체, 메모리, DRAM, NAND, HBM",
       "ruleOf40": "412.87%",
-      "checkedAt": "2026-12-20T19:02:36+00:00",
+      "checkedAt": "2026-12-21T05:51:00+00:00",
       "dataStatus": "available"
     },
     "NBIS": {
@@ -655,7 +759,7 @@
       "earningsDate": "2026-11-12 (D+39)",
       "industry": "AI 인프라, AI 클라우드, GPU 클러스터, 데이터센터",
       "ruleOf40": "513.54%",
-      "checkedAt": "2026-12-20T19:02:36+00:00",
+      "checkedAt": "2026-12-21T05:51:00+00:00",
       "dataStatus": "available"
     },
     "PL": {
@@ -681,7 +785,7 @@
       "earningsDate": "2026-12-11 (D+10)",
       "industry": "우주 산업, 위성 지구관측 데이터, 위성 이미지",
       "ruleOf40": "18.86%",
-      "checkedAt": "2026-12-20T19:02:36+00:00",
+      "checkedAt": "2026-12-21T05:51:01+00:00",
       "dataStatus": "available"
     },
     "RKLB": {
@@ -707,7 +811,7 @@
       "earningsDate": "2026-11-10 (D+41)",
       "industry": "우주 산업, 소형 발사체, 위성 배포",
       "ruleOf40": "31.39%",
-      "checkedAt": "2026-12-20T19:02:36+00:00",
+      "checkedAt": "2026-12-21T05:51:01+00:00",
       "dataStatus": "available"
     },
     "SNDK": {
@@ -733,7 +837,7 @@
       "earningsDate": "2026-10-30 (D+52)",
       "industry": "반도체, 플래시 스토리지, NAND, SSD",
       "ruleOf40": "345.06%",
-      "checkedAt": "2026-12-20T19:02:36+00:00",
+      "checkedAt": "2026-12-21T05:51:01+00:00",
       "dataStatus": "available"
     },
     "SOXL": {
@@ -759,7 +863,7 @@
       "earningsDate": "-",
       "industry": "NYSE 반도체 지수 3배 레버리지 ETF(일일 3배)",
       "ruleOf40": "-",
-      "checkedAt": "2026-12-20T19:02:37+00:00",
+      "checkedAt": "2026-12-21T05:51:01+00:00",
       "dataStatus": "not_applicable"
     },
     "STX": {
@@ -785,7 +889,7 @@
       "earningsDate": "2026-10-28 (D+54)",
       "industry": "AI 인프라, 대용량 HDD, 스토리지, 데이터센터 저장장치",
       "ruleOf40": "84.86%",
-      "checkedAt": "2026-12-20T19:02:37+00:00",
+      "checkedAt": "2026-12-21T05:51:01+00:00",
       "dataStatus": "available"
     },
     "COHR": {
@@ -811,7 +915,7 @@
       "earningsDate": "2026-11-05 (D+46)",
       "industry": "광학·레이저, 광인터커넥트, AI 데이터센터 부품",
       "ruleOf40": "45.95%",
-      "checkedAt": "2026-12-20T19:02:37+00:00",
+      "checkedAt": "2026-12-21T05:51:01+00:00",
       "dataStatus": "available"
     },
     "GLW": {
@@ -837,7 +941,7 @@
       "earningsDate": "2026-10-27 (D+55)",
       "industry": "광통신 인프라, 특수유리, 광케이블, AI 데이터센터 광섬유",
       "ruleOf40": "36.17%",
-      "checkedAt": "2026-12-20T19:02:37+00:00",
+      "checkedAt": "2026-12-21T05:51:01+00:00",
       "dataStatus": "available"
     },
     "ALAB": {
@@ -863,7 +967,7 @@
       "earningsDate": "2026-11-04 (D+47)",
       "industry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
       "ruleOf40": "140.76%",
-      "checkedAt": "2026-12-20T19:02:38+00:00",
+      "checkedAt": "2026-12-21T05:51:01+00:00",
       "dataStatus": "available"
     },
     "VRT": {
@@ -889,11 +993,11 @@
       "earningsDate": "2026-10-28 (D+54)",
       "industry": "AI 인프라, 데이터센터 전력·냉각, 액침냉각, UPS",
       "ruleOf40": "56.18%",
-      "checkedAt": "2026-12-20T19:02:38+00:00",
+      "checkedAt": "2026-12-21T05:51:02+00:00",
       "dataStatus": "available"
     },
     "079550": {
-      "marketCap": "₩ 8조 6,130억",
+      "marketCap": "₩ 9조 1,960억",
       "sales": "₩ 4조 7,541억",
       "salesQoq": "-3.50%",
       "salesYoyTtm": "2.11%",
@@ -901,9 +1005,9 @@
       "currentRatio": "49.90%",
       "debtToEquity": "454.09%",
       "priceToFreeCashFlow": "-",
-      "priceToSales": "1.81",
-      "per": "38.71",
-      "pbr": "5.43",
+      "priceToSales": "1.93",
+      "per": "41.33",
+      "pbr": "5.80",
       "roe": "14.91%",
       "peg": "0.78",
       "sharesOutstanding": "22,000,000",
@@ -915,7 +1019,7 @@
       "earningsDate": "-",
       "industry": "AI 방산, 유도무기, 레이더, 무인체계·드론, 우주·위성",
       "ruleOf40": "10.17%",
-      "checkedAt": "2026-12-20T19:03:00+00:00",
+      "checkedAt": "2026-12-21T05:51:26+00:00",
       "dataStatus": "available"
     },
     "WULF": {
@@ -941,7 +1045,7 @@
       "earningsDate": "2026-11-06 (D+45)",
       "industry": "AI 컴퓨팅·비트코인 채굴, 저탄소 데이터센터, HPC",
       "ruleOf40": "-214.85%",
-      "checkedAt": "2026-12-20T19:03:00+00:00",
+      "checkedAt": "2026-12-21T05:51:26+00:00",
       "dataStatus": "available"
     },
     "CRWV": {
@@ -962,12 +1066,12 @@
       "grossMargin": "17.80%",
       "operatingMargin": "-0.76%",
       "epsTtm": "$ -4.71",
-      "epsNextYear": "$ -1.54",
+      "epsNextYear": "$ -1.53",
       "epsQoq": "-473.11%",
       "earningsDate": "2026-11-11 (D+40)",
-      "industry": "소프트웨어·클라우드, AI 플랫폼",
+      "industry": "CoreWeave Class A",
       "ruleOf40": "128.80%",
-      "checkedAt": "2026-12-20T19:03:00+00:00",
+      "checkedAt": "2026-12-21T05:51:26+00:00",
       "dataStatus": "available"
     },
     "LRCX": {
@@ -993,7 +1097,7 @@
       "earningsDate": "2026-10-22 (D+60)",
       "industry": "반도체 장비, 식각·증착",
       "ruleOf40": "70.31%",
-      "checkedAt": "2026-12-20T19:03:01+00:00",
+      "checkedAt": "2026-12-21T05:51:26+00:00",
       "dataStatus": "available"
     },
     "AMAT": {
@@ -1017,9 +1121,9 @@
       "epsNextYear": "$ 24.86",
       "epsQoq": "43.28%",
       "earningsDate": "2026-11-13 (D+38)",
-      "industry": "산업재, 장비·제조, 자동화",
+      "industry": "원자재, 광산·금속 소재, 배터리 공급망",
       "ruleOf40": "54.37%",
-      "checkedAt": "2026-12-20T19:03:01+00:00",
+      "checkedAt": "2026-12-21T05:51:26+00:00",
       "dataStatus": "available"
     },
     "TER": {
@@ -1045,7 +1149,7 @@
       "earningsDate": "2026-10-28 (D+54)",
       "industry": "반도체 테스트 장비, 자동화 테스트, 협동로봇",
       "ruleOf40": "107.54%",
-      "checkedAt": "2026-12-20T19:03:01+00:00",
+      "checkedAt": "2026-12-21T05:51:26+00:00",
       "dataStatus": "available"
     },
     "VST": {
@@ -1071,7 +1175,7 @@
       "earningsDate": "2026-11-06 (D+45)",
       "industry": "전력 발전, 원전·가스, AI 데이터센터 전력수요, AI 인프라",
       "ruleOf40": "38.64%",
-      "checkedAt": "2026-12-20T19:03:01+00:00",
+      "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
     },
     "GNRC": {
@@ -1095,9 +1199,9 @@
       "epsNextYear": "$ 14.12",
       "epsQoq": "63.88%",
       "earningsDate": "2026-10-28 (D+54)",
-      "industry": "산업재, 장비·제조, 자동화",
+      "industry": "Generac Holdlings",
       "ruleOf40": "19.43%",
-      "checkedAt": "2026-12-20T19:03:01+00:00",
+      "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
     },
     "QQQ": {
@@ -1123,7 +1227,7 @@
       "earningsDate": "-",
       "industry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
       "ruleOf40": "-",
-      "checkedAt": "2026-12-20T19:03:02+00:00",
+      "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "not_applicable"
     },
     "USD": {
@@ -1149,7 +1253,7 @@
       "earningsDate": "-",
       "industry": "다우존스 미국 반도체 지수 2배 레버리지 ETF(일일 2배)",
       "ruleOf40": "-",
-      "checkedAt": "2026-12-20T19:03:02+00:00",
+      "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "not_applicable"
     },
     "ARM": {
@@ -1173,9 +1277,9 @@
       "epsNextYear": "$ 3.06",
       "epsQoq": "-45.87%",
       "earningsDate": "2026-11-05 (D+46)",
-      "industry": "반도체, 광전자·포토닉스, 데이터센터",
+      "industry": "Arm Holdings",
       "ruleOf40": "40.82%",
-      "checkedAt": "2026-12-20T19:03:02+00:00",
+      "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
     },
     "SOXS": {
@@ -1201,7 +1305,7 @@
       "earningsDate": "-",
       "industry": "반도체 지수 3배 인버스 레버리지 ETF(일일 3배)",
       "ruleOf40": "-",
-      "checkedAt": "2026-12-20T19:03:02+00:00",
+      "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "not_applicable"
     },
     "COHU": {
@@ -1225,9 +1329,9 @@
       "epsNextYear": "$ 2.40",
       "epsQoq": "354.39%",
       "earningsDate": "2026-10-29 (D+53)",
-      "industry": "산업재, 장비·제조, 자동화",
+      "industry": "Cohu",
       "ruleOf40": "32.01%",
-      "checkedAt": "2026-12-20T19:03:03+00:00",
+      "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
     },
     "SPCX": {
@@ -1253,7 +1357,7 @@
       "earningsDate": "2026-10-21 (D+61)",
       "industry": "우주 산업, 발사체, 위성통신, Starlink",
       "ruleOf40": "130.42%",
-      "checkedAt": "2026-12-20T19:03:03+00:00",
+      "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
     },
     "UBER": {
@@ -1277,9 +1381,9 @@
       "epsNextYear": "$ 4.35",
       "epsQoq": "-91.98%",
       "earningsDate": "2026-11-04 (D+47)",
-      "industry": "소프트웨어·클라우드, AI 플랫폼",
+      "industry": "Uber Technologies",
       "ruleOf40": "27.97%",
-      "checkedAt": "2026-12-20T19:03:03+00:00",
+      "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
     },
     "AAPL": {
@@ -1295,17 +1399,17 @@
       "per": "37.64",
       "pbr": "43.79",
       "roe": "142.26%",
-      "peg": "3.76",
+      "peg": "3.77",
       "sharesOutstanding": "14.53B",
       "grossMargin": "48.79%",
       "operatingMargin": "33.01%",
       "epsTtm": "$ 8.97",
-      "epsNextYear": "$ 10.51",
+      "epsNextYear": "$ 10.48",
       "epsQoq": "13.59%",
       "earningsDate": "2026-11-03 (D+48)",
       "industry": "스마트폰, 소비자 전자, 서비스, 자체 반도체",
       "ruleOf40": "48.07%",
-      "checkedAt": "2026-12-20T19:03:03+00:00",
+      "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
     },
     "TSLA": {
@@ -1331,7 +1435,7 @@
       "earningsDate": "2026-10-22 (D+60)",
       "industry": "전기차, 에너지, AI, FSD, 로보택시",
       "ruleOf40": "11.80%",
-      "checkedAt": "2026-12-20T19:03:03+00:00",
+      "checkedAt": "2026-12-21T05:51:27+00:00",
       "dataStatus": "available"
     },
     "PLTR": {
@@ -1357,7 +1461,7 @@
       "earningsDate": "2026-11-03 (D+48)",
       "industry": "AI·빅데이터·방산, AIP, 정부계약, AI 플랫폼",
       "ruleOf40": "132.70%",
-      "checkedAt": "2026-12-20T19:03:04+00:00",
+      "checkedAt": "2026-12-21T05:51:28+00:00",
       "dataStatus": "available"
     },
     "COIN": {
@@ -1383,7 +1487,7 @@
       "earningsDate": "2026-10-30 (D+52)",
       "industry": "가상화폐, 핀테크, 블록체인",
       "ruleOf40": "-80.24%",
-      "checkedAt": "2026-12-20T19:03:04+00:00",
+      "checkedAt": "2026-12-21T05:51:28+00:00",
       "dataStatus": "available"
     },
     "GOOGL": {
@@ -1409,7 +1513,7 @@
       "earningsDate": "2026-10-29 (D+53)",
       "industry": "AI, 광고, 클라우드, Waymo, TPU",
       "ruleOf40": "55.54%",
-      "checkedAt": "2026-12-20T19:03:04+00:00",
+      "checkedAt": "2026-12-21T05:51:28+00:00",
       "dataStatus": "available"
     },
     "NVDA": {
@@ -1435,7 +1539,7 @@
       "earningsDate": "2026-11-18 (D+33)",
       "industry": "반도체, AI GPU, 데이터센터, CUDA",
       "ruleOf40": "159.41%",
-      "checkedAt": "2026-12-20T19:03:04+00:00",
+      "checkedAt": "2026-12-21T05:51:28+00:00",
       "dataStatus": "available"
     },
     "META": {
@@ -1459,36 +1563,11 @@
       "epsNextYear": "$ 34.00",
       "epsQoq": "263.82%",
       "earningsDate": "2026-10-22 (D+60)",
-      "industry": "Communication Services | Internet Content &amp; Information",
+      "industry": "소셜미디어, 광고, AI",
       "ruleOf40": "60.39%",
-      "checkedAt": "2026-12-20T19:03:04+00:00",
+      "checkedAt": "2026-12-21T05:51:28+00:00",
       "dataStatus": "available"
     }
   },
-  "errors": [
-    {
-      "ticker": "QLD",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "ticker": "VOO",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "ticker": "418660",
-      "error": "네이버 재무 API 데이터 없음"
-    },
-    {
-      "ticker": "360750",
-      "error": "네이버 재무 API 데이터 없음"
-    },
-    {
-      "ticker": "435420",
-      "error": "네이버 재무 API 데이터 없음"
-    },
-    {
-      "ticker": "133690",
-      "error": "네이버 재무 API 데이터 없음"
-    }
-  ]
+  "errors": []
 }

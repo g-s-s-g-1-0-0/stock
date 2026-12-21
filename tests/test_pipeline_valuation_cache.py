@@ -45,6 +45,8 @@ class PipelineValuationCacheTest(unittest.TestCase):
                                 "salesQoq": "10.00%",
                                 "salesYoyTtm": "20.00%",
                                 "operatingMargin": "30.00%",
+                                "epsTtm": "$8",
+                                "epsNextYear": "$9",
                                 "earningsDate": "2026-05-20",
                                 "industry": "기존 산업",
                             }
@@ -74,7 +76,8 @@ class PipelineValuationCacheTest(unittest.TestCase):
                 self.assertEqual("50B", old_row["sales"])
                 self.assertEqual("11.00%", old_row["salesQoq"])
                 self.assertTrue(old_row["earningsDate"].startswith("2026-05-20"))
-                self.assertEqual("50.00%", old_row["ruleOf40"])
+                for field in ("ruleOf40", "salesYoyTtm", "operatingMargin", "epsTtm", "epsNextYear"):
+                    self.assertEqual("-", old_row[field])
                 self.assertEqual("-", new_row["marketCap"])
                 self.assertEqual("신규 산업", new_row["industry"])
                 self.assertEqual(1, payload["meta"]["successfulRows"])

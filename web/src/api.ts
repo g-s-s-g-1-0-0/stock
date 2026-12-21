@@ -2,6 +2,7 @@ import { readRequest } from './readRequest'
 
 export type RuntimeMeta = {
   kind?: string
+  quoteRevision?: string
   schedule?: string
   updatedAt?: string
   lastSuccessfulRun?: string | null

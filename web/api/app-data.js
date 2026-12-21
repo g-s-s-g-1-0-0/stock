@@ -1,3 +1,5 @@
+import { withMarketQuotes } from '../lib/market-quotes.js'
+
 const FILES = {
   stocks: 'stocks.json',
   valuation: 'valuation.json',
@@ -94,7 +96,7 @@ export default async function handler(req, res) {
 
     const snapshot = await readSnapshot(repo, sha, headers)
     res.statusCode = 200
-    return res.end(JSON.stringify(snapshot))
+    return res.end(JSON.stringify(await withMarketQuotes(snapshot)))
   } catch (error) {
     console.error('[app-data]', error instanceof Error ? error.message : 'Source unavailable.')
     res.statusCode = 502
