@@ -717,6 +717,8 @@ def rule_of_40(metric: dict[str, str]) -> str:
 
 
 def stock_industry(stock: dict[str, Any], metric: dict[str, str] | None = None) -> str:
+    if stock.get("businessProfile") and stock.get("ticker") not in INDUSTRY_PROFILES:
+        return stock["businessProfile"]["industry"]
     classified = classify_stock(stock)
     if is_curated_ticker(stock.get("ticker")) and classified["industry"] != "-":
         return classified["industry"]
@@ -1543,6 +1545,7 @@ def build_stock_search_cache() -> dict[str, Any]:
             "market": stock["market"],
             "category": stock_category(stock),
             "industry": stock_industry(stock, {}),
+            **({"businessProfile": stock["businessProfile"]} if "businessProfile" in stock else {}),
         })
     return {
         "meta": {
@@ -1642,6 +1645,7 @@ def build_stocks_cache(universe: list[dict[str, str]] | None = None) -> dict[str
             ) if field in technical},
             "category": stock_category(stock),
             "industry": stock_industry(stock, valuation),
+            **({"businessProfile": stock["businessProfile"]} if "businessProfile" in stock else {}),
             "updatedAt": technical.get("updatedAt", now_iso()),
         })
     return {
@@ -1675,18 +1679,10 @@ def stock_trend_themes(stock: dict[str, Any]) -> list[str]:
     profile = INDUSTRY_PROFILES.get(str(stock.get("ticker", "")).strip().upper())
     if profile is not None:
         return list(profile["themes"])
-    haystack = " ".join(str(stock.get(key) or "") for key in ("ticker", "name", "category", "industry", "rawIndustry", "products"))
-    normalized_haystack = normalize_trend_token(haystack)
-    themes: list[str] = []
-    for label, keywords, _ in MEGA_TREND_RULES:
-        if any(normalize_trend_token(keyword) in normalized_haystack for keyword in keywords):
-            themes.append(label)
-
-    if themes:
-        return themes[:3]
-
-    fallback_tokens = split_trend_tokens(stock.get("industry"))
-    return fallback_tokens[:1]
+    evidence = stock.get("businessProfile") or {}
+    if evidence.get("status") != "verified":
+        return []
+    return list(evidence["themes"])
 
 
 def parse_metric_number(value: Any) -> float | None:

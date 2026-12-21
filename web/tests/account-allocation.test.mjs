@@ -213,3 +213,26 @@ test('a rank description, an index ETF and an inverse position cannot create a b
     assert.equal(row.investmentAmount > 0,expected <= 5,ticker)
   }
 })
+
+test('a new issuer must have verified business evidence before its signal', () => {
+  const row = trade('ZTEST', {buyTimestamp:'2026-10-15T01:00:00Z'})
+  const stock = {ticker:'ZTEST',industry:'광산·소재'}
+  const evidence = {status:'verified',identity:[1,'US','ZTEST'], industry:'반도체 장비', themes:['AI 반도체'],
+    riskGroup:'반도체·AI 인프라', checkedAt:'2026-10-14T04:00:00Z',expiresAt:'2026-10-24T04:00:00Z'}
+  const reports = [{date:'2026.10.12',availableAt:'2026-10-12T01:00:00Z',ranks:['로봇·자동화 | 반도체','AI 반도체 | GPU']}]
+  const run = (changes, t=row, megaTrendOnly=true) => calc([t],settings({}, {megaTrendOnly}),
+    [{...stock,businessProfile:{...evidence,...changes}}],reports).trades[0]
+  const verified = run({})
+  assert.equal(verified.allocationBasis.trendRank,2)
+  assert.equal(verified.riskGroup,evidence.riskGroup)
+  assert.equal(verified.investmentAmount,1000000)
+  assert.deepEqual(run({status:'pending'},verified),verified)
+  for (const changes of [{checkedAt:'2026-10-15T02:00:00Z'}, {status:'pending'},
+    {expiresAt:row.buyTimestamp}, {identity:[1,'US','OTHER']}]) {
+    const pending = run(changes,row,false)
+    assert.equal(pending.investmentAmount,0)
+    assert.match(pending.allocationReason,/사업 내용 확인/)
+    assert.equal(run({},pending).investmentAmount,0)
+  }
+  assert.equal(run({themes:[]}).investmentAmount,0)
+})

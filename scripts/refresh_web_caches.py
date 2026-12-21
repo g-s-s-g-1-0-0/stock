@@ -8,6 +8,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -16,7 +17,9 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from calculator import build_stock_universe
-from calculator.industry_review import preserve_reviewed_industries, review_universe_industries
+from calculator.business_profile import resolve
+from calculator.industry_classification import INDUSTRY_PROFILES
+from calculator.industry_review import preserve_reviewed_industries
 from calculator.pipeline import build_stock_search_cache, read_search_universe, run, write_cache
 from calculator.ticker_aliases import canonical_ticker
 
@@ -198,35 +201,11 @@ def universe_for_tickers(tickers: list[str]) -> list[dict[str, str]]:
             continue
         universe.append({
             key: row[key]
-            for key in ("ticker", "name", "market", "category", "industry", "rawIndustry", "products", "industryReviewedAt", "etfFlag", "instrumentType")
+            for key in ("ticker", "name", "market", "category", "industry", "rawIndustry", "products", "industryReviewedAt", "etfFlag", "instrumentType", "businessProfile")
             if key in row
         })
 
     return universe
-
-
-def latest_market_trend_text() -> str:
-    for path in (
-        ROOT_DIR / "web" / "public" / "api" / "market-trends.json",
-        ROOT_DIR / "data" / "cache" / "market-trends.json",
-    ):
-        if not path.exists():
-            continue
-        try:
-            payload = json.loads(path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            continue
-        rows = payload.get("rows") if isinstance(payload, dict) else []
-        if not isinstance(rows, list) or not rows:
-            continue
-        latest = next((row for row in reversed(rows) if isinstance(row, dict)), {})
-        ranks = latest.get("ranks") if isinstance(latest.get("ranks"), list) else []
-        summary = str(latest.get("summary") or "").strip()
-        rank_text = "\n".join(str(rank) for rank in ranks if str(rank).strip())
-        parts = [part for part in (summary, rank_text) if part]
-        if parts:
-            return "\n".join(parts)
-    return ""
 
 
 def refresh_search_universe() -> dict:
@@ -249,59 +228,31 @@ def refresh_search_universe() -> dict:
     return payload
 
 
-def enrich_search_universe(tickers: list[str]) -> int:
-    if not tickers or not build_stock_universe.OUTPUT_PATH.exists():
-        return 0
-    try:
-        payload = json.loads(build_stock_universe.OUTPUT_PATH.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return 0
-    if not isinstance(payload, dict):
-        return 0
-
-    enriched_payload, changed = build_stock_universe.enrich_industries(payload, tickers)
-    if not changed:
-        return 0
-
-    build_stock_universe.OUTPUT_PATH.write_text(
-        json.dumps(enriched_payload, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    search_payload = build_stock_search_cache()
-    write_cache("stock-search", search_payload)
-    return changed
-
-
-def review_search_universe_industries(tickers: list[str]) -> int:
-    if not tickers or not build_stock_universe.OUTPUT_PATH.exists():
-        return 0
-    api_key = os.environ.get("GROQ_API_KEY", "").strip()
-    if not api_key:
-        print("industry review skipped: GROQ_API_KEY missing")
-        return 0
-    try:
-        payload = json.loads(build_stock_universe.OUTPUT_PATH.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return 0
-    if not isinstance(payload, dict):
-        return 0
-
-    reviewed_payload, changed = review_universe_industries(
-        payload,
-        tickers,
-        trend_text=latest_market_trend_text(),
-        api_key=api_key,
-    )
-    if not changed:
-        return 0
-
-    build_stock_universe.OUTPUT_PATH.write_text(
-        json.dumps(reviewed_payload, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    search_payload = build_stock_search_cache()
-    write_cache("stock-search", search_payload)
-    return changed
+def refresh_business_profiles(tickers, previous):
+    """Review new listings before valuation, signals and any account replay."""
+    path = build_stock_universe.OUTPUT_PATH
+    selected = set(tickers) - INDUSTRY_PROFILES.keys()
+    if not selected or not path.exists():
+        return
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    rows = [row for row in payload["rows"] if row["ticker"] in selected]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        profiles = list(pool.map(lambda row: resolve(row, previous.get(row["ticker"])), rows))
+    changed = pending = 0
+    for row, profile in zip(rows, profiles):
+        pending += profile["status"] != "verified"
+        if profile == row.get("businessProfile") and row.get("industry") == profile["industry"]:
+            continue
+        row["businessProfile"] = profile
+        row["industry"] = profile["industry"]
+        row.pop("industryReviewedAt", None)
+        changed += 1
+    print(f"Business profiles reviewed={len(rows)} pending={pending} updated={changed}")
+    if pending:
+        print(f"::warning::{pending} business profiles need evidence. Automatic swing allocation deferred.")
+    if changed:
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        write_cache("stock-search", build_stock_search_cache())
 
 
 def parse_tasks(argv: list[str]) -> list[str]:
@@ -331,15 +282,12 @@ def parse_tasks(argv: list[str]) -> list[str]:
 def main() -> None:
     tasks = parse_tasks(sys.argv[1:])
     tickers = refresh_tickers()
+    previous = {row["ticker"]: row for row in read_search_universe()} if "stocks" in tasks else {}
     if "stock-universe" in tasks:
         payload = refresh_search_universe()
         print(f"wrote search-universe: {payload['meta']['updatedAt']} ({payload['meta']['count']} stocks)")
-    if any(task in tasks for task in ("stock-universe", "valuation", "stocks")):
-        enriched_count = enrich_search_universe(tickers)
-        print(f"industry enriched search-universe rows: {enriched_count}")
-    if "stock-universe" in tasks:
-        reviewed_count = review_search_universe_industries(tickers)
-        print(f"industry reviewed search-universe rows: {reviewed_count}")
+    if "stocks" in tasks:
+        refresh_business_profiles(tickers, previous)
     universe = universe_for_tickers(tickers)
     print(f"refresh universe size: {len(universe)}")
     print(f"refresh tasks: {', '.join(tasks)}")
