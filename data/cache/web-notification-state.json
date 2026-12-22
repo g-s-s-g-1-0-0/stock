@@ -351,6 +351,7 @@
       "61d37feb70925edcacc9c0c42fcd803995301935812f63b0327e246c59b252c8",
       "62534c413907e3cea3ec7e3b6cab8ef83fa127aee7389310ee184deb6b0543f0",
       "6253b30ed84700f22cc1391050efcc5008c2dfd5ad870089c73ac1055d1adebc",
+      "62c430d9b7d34606a3b4ed28162952b41b4e20db17196ede8e906206c1361d9d",
       "62c8f981ec4815b3c6ba77cc48c5cda2c9f262a2b07bcf518232eec908539ccb",
       "62e98900a35749d65ae0eb63fd93f1c5a47d39f3b5c7f0e09cd0cc3f892afe55",
       "6336b998f8b458ae8850e004267fc79ca8e36dc364dd6fcc964496a277fea4a6",
@@ -409,6 +410,7 @@
       "9e128830ccfad2dc36344d82a3bd91acb08ddf07b9ce86f393ff310b7d44ca31",
       "9f678c009fc28f8305858b96c885f2a650d9f49541d78e7c79235701f062a34f",
       "a379cd258896a7a3abc81582fd93a603f5c0b495e40e73b8882d2512cf91a5dd",
+      "a3c393ff349a97587bcd8d8eeb3a3fdd75ca15db003209519a8223c8b1b9d3de",
       "a3d0c82ad66faa802d1d23168af3ca68f85d70cbb8beadefae80a859d5a43f73",
       "a56a3d8c17eb97931c7eaeb37bfe9e7278ef78b2b70189c20800784684588194",
       "a7dbb243dd3b80e9a90dcf2af2efb309c737c3dac3e0d068850791d12c219c9b",
@@ -459,6 +461,7 @@
       "c875cc2a1b2e9b006a4830f3a342cbdeef2895864983ae71934014720adf51e6",
       "c8fe83b0172cd6703b275ff0a5b9ae03a0bab6dbee47dafa27943bf89ac07a09",
       "ca373318d5eece47a0c220e33994b6860d407d6ba8f9b1c061775e8b620ecae0",
+      "cadddec86c811556190dee8dc27177bec766177a2f97858d9b623f2e482a1fcd",
       "cbdd16eb9bf1affe2d9fa2f428eda251f97e72444df47c1ecd64fc1ba4ccab97",
       "cd3c5b4c60950e7dfcf0139df5fec4b0cb14651ac63425d8d83b832172182a51",
       "cdcb26195024d4bc975663df7fb3e008ae870185fb293b7f32324a7c7f45ca91",
@@ -491,6 +494,7 @@
       "ea5e1d317dd752f16a0e5173edaaca5eb919175dff746a24cb328ae00d6390e6",
       "eaa7b7c9f1c654d6ebfdd8857f0aa9621f9fb0b6a2c47a7b6249c2c41751e7a3",
       "eb14a5b92f2de1bd8b41b53dd514ec9ace9c296cc5074b9d213b1663ea79bfc4",
+      "ebbaed9ac56e04aeb6031d1a57ea6ee6385934d7f86ecf0293c8309016dad457",
       "ebfc76738bc99e16af931d29c83d004800cad5166b8b003312be5b2e018188a4",
       "ec81e193277398e36521d619af64426f5892583846d372eceb88f3c5df8fba52",
       "ec9318396b9484851c628ac560658f3701a0e4c9050e0a81da728ba27f5c6c3b",
@@ -512,25 +516,22 @@
       "fd31acf0847510bb73db793cccf20d70204736a673ebaae8a7529bb54e3a6d6a",
       "fd9b89cad04d08be50d6531e47f2a1848f8c5daf1bedf1b949af0d989ef7d10f",
       "fe0b0eb35a45dd7fe9764e984bd50abd6dc04bbffd61ff05e8cfcdb3dd9b5cb3",
-      "ffe759f69cf48289a3580a7beb09fa58ccede03fe835e6d112bd5c1a1536f95c",
-      "a3c393ff349a97587bcd8d8eeb3a3fdd75ca15db003209519a8223c8b1b9d3de",
-      "cadddec86c811556190dee8dc27177bec766177a2f97858d9b623f2e482a1fcd",
-      "ebbaed9ac56e04aeb6031d1a57ea6ee6385934d7f86ecf0293c8309016dad457"
+      "ffe759f69cf48289a3580a7beb09fa58ccede03fe835e6d112bd5c1a1536f95c"
     ],
-    "updatedAt": "2026-12-18T15:03:23.477070+00:00"
+    "updatedAt": "2026-12-22T17:00:07.308104+00:00"
   },
   "regimeShift": {
     "isRecoveryMarket": false,
     "updatedAt": "2026-07-15T04:59:59.592963+00:00"
   },
   "strategySeason": {
-    "open": true,
-    "sawRecovery": false,
-    "nonRecoveryStreak": 0,
     "nonRecoverySession": null,
+    "nonRecoveryStreak": 0,
+    "open": true,
     "openedAt": "2026-08-16T08:23:12.862536Z",
     "openedByTicker": "MSFT",
-    "updatedAt": "2026-12-22T15:00:00+00:00"
+    "sawRecovery": false,
+    "updatedAt": "2026-12-22T17:00:00+00:00"
   },
   "weeklyTrend": {
     "sentKeys": [
