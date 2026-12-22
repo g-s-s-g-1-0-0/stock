@@ -1,8 +1,8 @@
 {
   "version": "bb-breakout-v1",
   "startSession": "2026-10-05",
-  "lastSession": "2026-12-21",
-  "observations": 2394,
+  "lastSession": "2026-12-22",
+  "observations": 2438,
   "signalCounts": {
     "bb_squeeze_breakout": 3
   },

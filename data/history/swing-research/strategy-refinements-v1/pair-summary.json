@@ -26,7 +26,7 @@
     },
     "s4_ma200_rising": {
       "refine_s4_base": {
-        "closed": 19,
+        "closed": 20,
         "entryDates": 10,
         "signals": 30
       },
