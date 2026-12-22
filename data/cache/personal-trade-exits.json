@@ -1,52 +1,7 @@
 {
   "meta": {
     "kind": "personal-trade-exits",
-    "updatedAt": "2026-12-22T16:56:42Z"
+    "updatedAt": "2026-12-22T18:56:42Z"
   },
-  "events": [
-    {
-      "ownerId": "8d43baaf-3e29-40d0-b516-6ea8ccd1615e",
-      "trades": [
-        {
-          "name": "IonQ",
-          "market": "US",
-          "slotId": "IONQ_swing_7_20261219_1",
-          "status": "손절",
-          "ticker": "IONQ",
-          "buyDate": "2026.12.19",
-          "buyPrice": "$36.76",
-          "sellDate": "2026.12.23",
-          "strategy": "7. 이평선 눌림 반등",
-          "returnPct": -9.44,
-          "riskGroup": "양자컴퓨팅",
-          "sellPrice": "$33.29",
-          "holdingDays": "-",
-          "buyTimestamp": "2026-12-19T00:57:27.395402+00:00",
-          "currentPrice": "$33.29",
-          "entryRiskGroup": "양자컴퓨팅",
-          "investmentType": "swing",
-          "allocationBasis": {
-            "ticker": "IONQ",
-            "industry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
-            "rankText": "",
-            "trendRank": 99,
-            "signalTime": 1797641847395,
-            "availableAt": "2026-12-14T05:23:37Z"
-          },
-          "allocationReason": "",
-          "allocationSource": "account",
-          "allocationStatus": "진입 가능",
-          "investmentAmount": 382792,
-          "maxPositionCount": 10,
-          "openPositionCount": 0,
-          "postRiskGroupPercent": 10,
-          "currentRiskGroupPercent": 0,
-          "recommendedAllocationPercent": 10,
-          "sellTimestamp": "2026-12-22T17:00:00Z",
-          "exitReason": "손절 기준 도달 -9.44% [이평선 눌림 반등 기준 -8%]",
-          "allocationSignalStatus": "보유 중"
-        }
-      ]
-    }
-  ]
+  "events": []
 }
