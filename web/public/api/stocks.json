@@ -2,8 +2,8 @@
   "meta": {
     "kind": "stocks",
     "schedule": "derived",
-    "updatedAt": "2026-12-23T20:21:17+00:00",
-    "lastSuccessfulRun": "2026-12-23T20:21:17+00:00",
+    "updatedAt": "2026-12-23T20:56:32+00:00",
+    "lastSuccessfulRun": "2026-12-23T20:56:32+00:00",
     "failedReason": null
   },
   "rows": [
@@ -13,14 +13,15 @@
       "market": "US",
       "fairPrice": "-",
       "fairPriceReason": "etf",
-      "currentPrice": "$76.46",
+      "currentPrice": "$77.01",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "신호 추적 유지 — 4. 장기선 아래 반등 초입 · 추가매수 대기 (익절 +15% 또는 회복장 종료 청산 · 손절 -8%)",
       "marketEvent": "당분간 없음",
-      "strategies": [
-        "4. 장기선 아래 반등 초입"
-      ],
+      "strategies": [],
+      "category": "스윙주",
+      "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+      "updatedAt": "2026-12-23T20:55:50+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -28,10 +29,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "스윙주",
-      "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
-      "updatedAt": "2026-12-23T18:56:01+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "VOO",
@@ -39,7 +37,7 @@
       "market": "US",
       "fairPrice": "-",
       "fairPriceReason": "etf",
-      "currentPrice": "$673.84",
+      "currentPrice": "$675.01",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "매수 조건 해제 — 1. 시장 공포 저점 진입: 과매도 해소 · 신호 추적 유지 (익절 회복장 종료 청산 · 손절 -30%)",
@@ -47,7 +45,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "S&P500 지수 ETF",
-      "updatedAt": "2026-12-23T18:56:02+00:00"
+      "updatedAt": "2026-12-23T20:55:51+00:00"
     },
     {
       "ticker": "418660",
@@ -63,7 +61,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "나스닥100 지수 2배 레버리지 ETF(합성)",
-      "updatedAt": "2026-12-23T18:56:03+00:00"
+      "updatedAt": "2026-12-23T20:55:52+00:00"
     },
     {
       "ticker": "360750",
@@ -79,7 +77,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "S&P500 지수 ETF",
-      "updatedAt": "2026-12-23T18:56:04+00:00"
+      "updatedAt": "2026-12-23T20:55:54+00:00"
     },
     {
       "ticker": "435420",
@@ -95,7 +93,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "나스닥100·국내 채권 혼합 ETF",
-      "updatedAt": "2026-12-23T18:56:05+00:00"
+      "updatedAt": "2026-12-23T20:55:55+00:00"
     },
     {
       "ticker": "133690",
@@ -111,7 +109,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "나스닥100 지수 ETF",
-      "updatedAt": "2026-12-23T18:56:06+00:00"
+      "updatedAt": "2026-12-23T20:55:57+00:00"
     },
     {
       "ticker": "000150",
@@ -127,7 +125,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "지주회사, 전자소재 CCL, 로봇·에너지 계열사",
-      "updatedAt": "2026-12-23T18:56:08+00:00"
+      "updatedAt": "2026-12-23T20:55:59+00:00"
     },
     {
       "ticker": "000660",
@@ -141,6 +139,9 @@
       "opinionReason": "이벤트 기간 관망 (개인소비지출물가지수 발표 (PCE))",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "반도체, 메모리, HBM, AI 메모리, DRAM",
+      "updatedAt": "2026-12-23T20:56:01+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
       "recommendedAllocationPercent": 0,
@@ -148,10 +149,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 12.5,
       "openPositionCount": 3,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "반도체, 메모리, HBM, AI 메모리, DRAM",
-      "updatedAt": "2026-12-23T18:56:09+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "005380",
@@ -165,6 +163,9 @@
       "opinionReason": "이벤트 기간 관망 (개인소비지출물가지수 발표 (PCE))",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "가치주",
+      "industry": "자동차, 전기차, 하이브리드, 자율주행·SDV",
+      "updatedAt": "2026-12-23T20:56:03+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
       "recommendedAllocationPercent": 0,
@@ -172,10 +173,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 3,
-      "maxPositionCount": 8,
-      "category": "가치주",
-      "industry": "자동차, 전기차, 하이브리드, 자율주행·SDV",
-      "updatedAt": "2026-12-23T18:56:10+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "005930",
@@ -189,6 +187,9 @@
       "opinionReason": "이벤트 기간 관망 (개인소비지출물가지수 발표 (PCE))",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "혼합주",
+      "industry": "반도체, 메모리·파운드리, 스마트폰, 소비자 가전",
+      "updatedAt": "2026-12-23T20:56:05+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
       "recommendedAllocationPercent": 0,
@@ -196,10 +197,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 12.5,
       "openPositionCount": 3,
-      "maxPositionCount": 8,
-      "category": "혼합주",
-      "industry": "반도체, 메모리·파운드리, 스마트폰, 소비자 가전",
-      "updatedAt": "2026-12-23T18:56:11+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "011070",
@@ -215,7 +213,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "카메라 모듈, 반도체 패키지 기판·FC-BGA, 자동차 전장",
-      "updatedAt": "2026-12-23T18:56:13+00:00"
+      "updatedAt": "2026-12-23T20:56:06+00:00"
     },
     {
       "ticker": "039030",
@@ -231,7 +229,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체 레이저 장비, HBM·AI 반도체, 레이저 어닐링, 그루빙·다이싱",
-      "updatedAt": "2026-12-23T18:56:14+00:00"
+      "updatedAt": "2026-12-23T20:56:08+00:00"
     },
     {
       "ticker": "042700",
@@ -245,6 +243,9 @@
       "opinionReason": "이벤트 기간 관망 (개인소비지출물가지수 발표 (PCE))",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "반도체 장비, HBM 패키징, TC본더, 열압착 본딩",
+      "updatedAt": "2026-12-23T20:56:10+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
       "recommendedAllocationPercent": 0,
@@ -252,10 +253,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 12.5,
       "openPositionCount": 3,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "반도체 장비, HBM 패키징, TC본더, 열압착 본딩",
-      "updatedAt": "2026-12-23T18:56:15+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "277810",
@@ -269,6 +267,9 @@
       "opinionReason": "이벤트 기간 관망 (개인소비지출물가지수 발표 (PCE))",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "협동로봇, 자동화, AI 로보틱스",
+      "updatedAt": "2026-12-23T20:56:11+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
       "recommendedAllocationPercent": 0,
@@ -276,10 +277,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 3,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "협동로봇, 자동화, AI 로보틱스",
-      "updatedAt": "2026-12-23T18:56:16+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "278470",
@@ -295,6 +293,9 @@
       "strategies": [
         "7. 이평선 눌림 반등"
       ],
+      "category": "성장주",
+      "industry": "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스",
+      "updatedAt": "2026-12-23T20:56:13+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
       "recommendedAllocationPercent": 0,
@@ -302,10 +303,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 3,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스",
-      "updatedAt": "2026-12-23T18:56:17+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "AEHR",
@@ -313,7 +311,7 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$51.43",
+      "currentPrice": "$52.80",
       "valuation": "판단 불가",
       "opinion": "매도",
       "opinionReason": "7. 이평선 눌림 반등 · 손절 기준 도달 -8.16% [이평선 눌림 반등 기준 -8%]",
@@ -321,7 +319,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체, 반도체 테스트 장비, 후공정 검사",
-      "updatedAt": "2026-12-23T18:56:18+00:00"
+      "updatedAt": "2026-12-23T20:56:14+00:00"
     },
     {
       "ticker": "AMD",
@@ -329,12 +327,15 @@
       "market": "US",
       "fairPrice": "$134.89 ~ $182.50",
       "fairPriceReason": null,
-      "currentPrice": "$477.74",
+      "currentPrice": "$489.58",
       "valuation": "고평가",
       "opinion": "관망",
       "opinionReason": "매수 조건 해제 — 1. 시장 공포 저점 진입: 200일선 위 회복 · 보유 유지 (익절 회복장 종료 청산 · 손절 -30%)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
+      "updatedAt": "2026-12-23T20:56:15+00:00",
       "allocationStatus": "진입 가능",
       "allocationReason": "",
       "recommendedAllocationPercent": 12.5,
@@ -342,10 +343,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 12.5,
       "openPositionCount": 0,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
-      "updatedAt": "2026-12-23T18:56:18+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "ASTS",
@@ -353,7 +351,7 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$28.65",
+      "currentPrice": "$28.48",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -361,7 +359,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "우주 산업, 위성통신, LEO 위성, D2D 통신",
-      "updatedAt": "2026-12-23T18:56:19+00:00"
+      "updatedAt": "2026-12-23T20:56:15+00:00"
     },
     {
       "ticker": "ASX",
@@ -369,12 +367,15 @@
       "market": "US",
       "fairPrice": "$32.40 ~ $43.83",
       "fairPriceReason": null,
-      "currentPrice": "$31.08",
+      "currentPrice": "$31.48",
       "valuation": "저평가",
       "opinion": "관망",
       "opinionReason": "매수 조건 해제 — 1. 시장 공포 저점 진입: 과매도 해소 · 신호 추적 유지 (익절 회복장 종료 청산 · 손절 -30%)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
+      "updatedAt": "2026-12-23T20:56:15+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -382,10 +383,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
-      "updatedAt": "2026-12-23T18:56:19+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "BE",
@@ -393,14 +391,15 @@
       "market": "US",
       "fairPrice": "$50.50 ~ $68.32",
       "fairPriceReason": null,
-      "currentPrice": "$213.91",
+      "currentPrice": "$216.45",
       "valuation": "고평가",
       "opinion": "관망",
       "opinionReason": "신호 추적 유지 — 4. 장기선 아래 반등 초입 · 추가매수 대기 (익절 +15% 또는 회복장 종료 청산 · 손절 -8%)",
       "marketEvent": "당분간 없음",
-      "strategies": [
-        "4. 장기선 아래 반등 초입"
-      ],
+      "strategies": [],
+      "category": "성장주",
+      "industry": "연료전지, 분산 발전, 데이터센터 전력 공급",
+      "updatedAt": "2026-12-23T20:56:16+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -408,10 +407,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "연료전지, 분산 발전, 데이터센터 전력 공급",
-      "updatedAt": "2026-12-23T18:56:19+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "CIFR",
@@ -419,7 +415,7 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$6.72",
+      "currentPrice": "$6.87",
       "valuation": "판단 불가",
       "opinion": "매도",
       "opinionReason": "7. 이평선 눌림 반등 · 손절 기준 도달 -10.13% [이평선 눌림 반등 기준 -8%]",
@@ -427,7 +423,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, HPC",
-      "updatedAt": "2026-12-23T18:56:19+00:00"
+      "updatedAt": "2026-12-23T20:56:16+00:00"
     },
     {
       "ticker": "CRDO",
@@ -435,7 +431,7 @@
       "market": "US",
       "fairPrice": "$105.89 ~ $143.27",
       "fairPriceReason": null,
-      "currentPrice": "$94.53",
+      "currentPrice": "$96.97",
       "valuation": "저평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -443,7 +439,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체, 데이터센터 네트워크, 고속 인터커넥트·AEC",
-      "updatedAt": "2026-12-23T18:56:20+00:00"
+      "updatedAt": "2026-12-23T20:56:16+00:00"
     },
     {
       "ticker": "HOOG",
@@ -451,7 +447,7 @@
       "market": "US",
       "fairPrice": "-",
       "fairPriceReason": "etf",
-      "currentPrice": "$12.40",
+      "currentPrice": "$12.43",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -459,7 +455,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "Robinhood(HOOD) 단일종목 2배 레버리지 ETF(일일 2배)",
-      "updatedAt": "2026-12-23T18:56:20+00:00"
+      "updatedAt": "2026-12-23T20:56:16+00:00"
     },
     {
       "ticker": "INTC",
@@ -467,12 +463,15 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$56.73",
+      "currentPrice": "$58.24",
       "valuation": "판단 불가",
       "opinion": "관망",
-      "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: 이평선 터치 이탈 (저가 55.36 / 종가 56.73 / 20일 56.86, 50일 66.60, 120일 87.54, 200일 88.70) · 신호 추적 유지",
+      "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: 이평선 터치 이탈 (저가 55.36 / 종가 58.24 / 20일 56.93, 50일 66.63, 120일 87.56, 200일 88.71) · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "반도체, 데이터센터·AI 서버 칩, 파운드리, 네트워크·5G",
+      "updatedAt": "2026-12-23T20:56:17+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -480,10 +479,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "반도체, 데이터센터·AI 서버 칩, 파운드리, 네트워크·5G",
-      "updatedAt": "2026-12-23T18:56:20+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "IONQ",
@@ -491,7 +487,7 @@
       "market": "US",
       "fairPrice": "$7.37 ~ $11.06",
       "fairPriceReason": null,
-      "currentPrice": "$30.98",
+      "currentPrice": "$31.09",
       "valuation": "고평가",
       "opinion": "매도",
       "opinionReason": "7. 이평선 눌림 반등 · 손절 기준 도달 -9.44% [이평선 눌림 반등 기준 -8%]",
@@ -499,7 +495,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
-      "updatedAt": "2026-12-23T18:56:21+00:00"
+      "updatedAt": "2026-12-23T20:56:17+00:00"
     },
     {
       "ticker": "IREN",
@@ -507,7 +503,7 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$12.39",
+      "currentPrice": "$12.64",
       "valuation": "판단 불가",
       "opinion": "매도",
       "opinionReason": "7. 이평선 눌림 반등 · 손절 기준 도달 -9.89% [이평선 눌림 반등 기준 -8%]",
@@ -515,7 +511,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, GPU 클라우드, HPC",
-      "updatedAt": "2026-12-23T18:56:21+00:00"
+      "updatedAt": "2026-12-23T20:56:18+00:00"
     },
     {
       "ticker": "LITE",
@@ -523,12 +519,15 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$632.96",
+      "currentPrice": "$645.52",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "매수 조건 해제 — 1. 시장 공포 저점 진입: 과매도 해소 · 신호 추적 유지 (익절 회복장 종료 청산 · 손절 -30%)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "광통신·데이터센터용 광부품, 트랜시버, 광송수신기",
+      "updatedAt": "2026-12-23T20:56:18+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -536,10 +535,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "광통신·데이터센터용 광부품, 트랜시버, 광송수신기",
-      "updatedAt": "2026-12-23T18:56:21+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "MU",
@@ -547,7 +543,7 @@
       "market": "US",
       "fairPrice": "$3,701.27 ~ $5,007.61",
       "fairPriceReason": null,
-      "currentPrice": "$769.55",
+      "currentPrice": "$773.45",
       "valuation": "저평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -555,7 +551,7 @@
       "strategies": [],
       "category": "혼합주",
       "industry": "반도체, 메모리, DRAM, NAND, HBM",
-      "updatedAt": "2026-12-23T18:56:21+00:00"
+      "updatedAt": "2026-12-23T20:56:18+00:00"
     },
     {
       "ticker": "NBIS",
@@ -563,7 +559,7 @@
       "market": "US",
       "fairPrice": "$4.09 ~ $6.14",
       "fairPriceReason": null,
-      "currentPrice": "$93.83",
+      "currentPrice": "$95.36",
       "valuation": "고평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -571,7 +567,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "AI 인프라, AI 클라우드, GPU 클러스터, 데이터센터",
-      "updatedAt": "2026-12-23T18:56:22+00:00"
+      "updatedAt": "2026-12-23T20:56:19+00:00"
     },
     {
       "ticker": "PL",
@@ -579,12 +575,15 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$12.88",
+      "currentPrice": "$12.80",
       "valuation": "판단 불가",
       "opinion": "관망",
-      "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: 이평선 터치 이탈 (저가 12.69 / 종가 12.88 / 20일 11.87, 50일 12.73, 120일 17.36, 200일 24.48) · 신호 추적 유지",
+      "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: 이평선 터치 이탈 (저가 12.69 / 종가 12.80 / 20일 11.86, 50일 12.73, 120일 17.36, 200일 24.48) · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "우주 산업, 위성 지구관측 데이터, 위성 이미지",
+      "updatedAt": "2026-12-23T20:56:19+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "방산·우주 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -592,10 +591,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "우주 산업, 위성 지구관측 데이터, 위성 이미지",
-      "updatedAt": "2026-12-23T18:56:22+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "RKLB",
@@ -603,12 +599,15 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$56.87",
+      "currentPrice": "$57.37",
       "valuation": "판단 불가",
       "opinion": "관망",
-      "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: 이평선 터치 이탈 (저가 55.77 / 종가 56.87 / 20일 55.78, 50일 55.44, 120일 64.56, 200일 76.08) · 신호 추적 유지",
+      "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: 이평선 터치 이탈 (저가 55.77 / 종가 57.37 / 20일 55.80, 50일 55.45, 120일 64.56, 200일 76.09) · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "우주 산업, 발사체, 위성·우주 시스템, 미사일 방어 위성",
+      "updatedAt": "2026-12-23T20:56:19+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "방산·우주 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -616,10 +615,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "우주 산업, 발사체, 위성·우주 시스템, 미사일 방어 위성",
-      "updatedAt": "2026-12-23T18:56:22+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "SNDK",
@@ -627,7 +623,7 @@
       "market": "US",
       "fairPrice": "$520.78 ~ $704.59",
       "fairPriceReason": null,
-      "currentPrice": "$86.26",
+      "currentPrice": "$87.76",
       "valuation": "저평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -635,7 +631,7 @@
       "strategies": [],
       "category": "가치주",
       "industry": "반도체, 플래시 스토리지, NAND, SSD",
-      "updatedAt": "2026-12-23T18:56:23+00:00"
+      "updatedAt": "2026-12-23T20:56:19+00:00"
     },
     {
       "ticker": "SOXL",
@@ -643,7 +639,7 @@
       "market": "US",
       "fairPrice": "-",
       "fairPriceReason": "etf",
-      "currentPrice": "$38.58",
+      "currentPrice": "$40.40",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -651,7 +647,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "NYSE 반도체 지수 3배 레버리지 ETF(일일 3배)",
-      "updatedAt": "2026-12-23T18:56:23+00:00"
+      "updatedAt": "2026-12-23T20:56:20+00:00"
     },
     {
       "ticker": "STX",
@@ -659,7 +655,7 @@
       "market": "US",
       "fairPrice": "$636.03 ~ $860.51",
       "fairPriceReason": null,
-      "currentPrice": "$597.54",
+      "currentPrice": "$606.38",
       "valuation": "저평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -667,7 +663,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "AI 인프라, 대용량 HDD, 스토리지, 데이터센터 저장장치",
-      "updatedAt": "2026-12-23T18:56:24+00:00"
+      "updatedAt": "2026-12-23T20:56:20+00:00"
     },
     {
       "ticker": "COHR",
@@ -675,7 +671,7 @@
       "market": "US",
       "fairPrice": "$141.64 ~ $191.63",
       "fairPriceReason": null,
-      "currentPrice": "$254.51",
+      "currentPrice": "$261.68",
       "valuation": "고평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -683,7 +679,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "광학·레이저, 광인터커넥트, AI 데이터센터 부품",
-      "updatedAt": "2026-12-23T18:56:24+00:00"
+      "updatedAt": "2026-12-23T20:56:20+00:00"
     },
     {
       "ticker": "GLW",
@@ -691,7 +687,7 @@
       "market": "US",
       "fairPrice": "$76.21 ~ $103.11",
       "fairPriceReason": null,
-      "currentPrice": "$108.31",
+      "currentPrice": "$109.39",
       "valuation": "고평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -699,7 +695,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "광통신 인프라, 특수유리, 광케이블, AI 데이터센터 광섬유",
-      "updatedAt": "2026-12-23T18:56:24+00:00"
+      "updatedAt": "2026-12-23T20:56:21+00:00"
     },
     {
       "ticker": "ALAB",
@@ -707,7 +703,7 @@
       "market": "US",
       "fairPrice": "$84.18 ~ $113.89",
       "fairPriceReason": null,
-      "currentPrice": "$206.95",
+      "currentPrice": "$211.88",
       "valuation": "고평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -715,7 +711,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
-      "updatedAt": "2026-12-23T18:56:24+00:00"
+      "updatedAt": "2026-12-23T20:56:21+00:00"
     },
     {
       "ticker": "VRT",
@@ -723,7 +719,7 @@
       "market": "US",
       "fairPrice": "$173.26 ~ $234.41",
       "fairPriceReason": null,
-      "currentPrice": "$184.01",
+      "currentPrice": "$186.33",
       "valuation": "보통",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -731,7 +727,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "AI 인프라, 데이터센터 전력·냉각, 액침냉각, UPS",
-      "updatedAt": "2026-12-23T18:56:25+00:00"
+      "updatedAt": "2026-12-23T20:56:21+00:00"
     },
     {
       "ticker": "079550",
@@ -747,6 +743,9 @@
       "strategies": [
         "7. 이평선 눌림 반등"
       ],
+      "category": "성장주",
+      "industry": "방산, 유도무기, 레이더, 무인체계·드론, 위성",
+      "updatedAt": "2026-12-23T20:56:22+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -754,10 +753,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "방산, 유도무기, 레이더, 무인체계·드론, 위성",
-      "updatedAt": "2026-12-23T18:56:25+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "WULF",
@@ -765,7 +761,7 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$10.15",
+      "currentPrice": "$10.49",
       "valuation": "판단 불가",
       "opinion": "매도",
       "opinionReason": "7. 이평선 눌림 반등 · 손절 기준 도달 -10.65% [이평선 눌림 반등 기준 -8%]",
@@ -773,7 +769,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "HPC 데이터센터 임대, 비트코인 채굴",
-      "updatedAt": "2026-12-23T18:56:26+00:00"
+      "updatedAt": "2026-12-23T20:56:23+00:00"
     },
     {
       "ticker": "CRWV",
@@ -781,14 +777,15 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$55.38",
+      "currentPrice": "$55.82",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "신호 추적 유지 — 7. 이평선 눌림 반등 · 추가매수 대기",
       "marketEvent": "당분간 없음",
-      "strategies": [
-        "7. 이평선 눌림 반등"
-      ],
+      "strategies": [],
+      "category": "성장주",
+      "industry": "AI 인프라, GPU 클라우드, 데이터센터",
+      "updatedAt": "2026-12-23T20:56:24+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -796,10 +793,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 3,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "AI 인프라, GPU 클라우드, 데이터센터",
-      "updatedAt": "2026-12-23T18:56:26+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "LRCX",
@@ -807,14 +801,15 @@
       "market": "US",
       "fairPrice": "$224.48 ~ $303.71",
       "fairPriceReason": null,
-      "currentPrice": "$178.41",
+      "currentPrice": "$181.54",
       "valuation": "저평가",
       "opinion": "관망",
       "opinionReason": "신호 추적 유지 — 6. 하락 추세 이탈 시도 · 추가매수 대기 (익절 +12% · 손절 $166.07 · 최대 60거래일)",
       "marketEvent": "당분간 없음",
-      "strategies": [
-        "6. 하락 추세 이탈 시도"
-      ],
+      "strategies": [],
+      "category": "혼합주",
+      "industry": "반도체 장비, 식각·증착",
+      "updatedAt": "2026-12-23T20:56:24+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -822,10 +817,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "혼합주",
-      "industry": "반도체 장비, 식각·증착",
-      "updatedAt": "2026-12-23T18:56:26+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "AMAT",
@@ -833,7 +825,7 @@
       "market": "US",
       "fairPrice": "$421.91 ~ $570.81",
       "fairPriceReason": null,
-      "currentPrice": "$297.15",
+      "currentPrice": "$303.11",
       "valuation": "저평가",
       "opinion": "매도",
       "opinionReason": "7. 이평선 눌림 반등 · 손절 기준 도달 -9.29% [이평선 눌림 반등 기준 -8%]",
@@ -841,7 +833,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체 제조장비, 증착·식각, 계측·검사, 디스플레이 장비",
-      "updatedAt": "2026-12-23T18:56:27+00:00"
+      "updatedAt": "2026-12-23T20:56:24+00:00"
     },
     {
       "ticker": "TER",
@@ -849,7 +841,7 @@
       "market": "US",
       "fairPrice": "$290.96 ~ $393.65",
       "fairPriceReason": null,
-      "currentPrice": "$222.35",
+      "currentPrice": "$227.00",
       "valuation": "저평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -857,7 +849,7 @@
       "strategies": [],
       "category": "혼합주",
       "industry": "반도체 테스트 장비, 자동화 테스트, 협동로봇",
-      "updatedAt": "2026-12-23T18:56:27+00:00"
+      "updatedAt": "2026-12-23T20:56:25+00:00"
     },
     {
       "ticker": "VST",
@@ -865,12 +857,15 @@
       "market": "US",
       "fairPrice": "$184.45 ~ $249.55",
       "fairPriceReason": null,
-      "currentPrice": "$148.60",
+      "currentPrice": "$147.98",
       "valuation": "저평가",
       "opinion": "관망",
-      "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: 이평선 터치 이탈 (저가 147.50 / 종가 148.60 / 20일 131.70, 50일 134.93, 120일 142.38, 200일 147.61) · 신호 추적 유지",
+      "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: 이평선 터치 이탈 (저가 147.50 / 종가 147.98 / 20일 131.67, 50일 134.91, 120일 142.37, 200일 147.60) · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "전력 발전·소매, 원전·가스, 데이터센터 전력 공급",
+      "updatedAt": "2026-12-23T20:56:25+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -878,10 +873,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 3,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "전력 발전·소매, 원전·가스, 데이터센터 전력 공급",
-      "updatedAt": "2026-12-23T18:56:28+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "GNRC",
@@ -889,7 +881,7 @@
       "market": "US",
       "fairPrice": "$148.09 ~ $200.36",
       "fairPriceReason": null,
-      "currentPrice": "$224.26",
+      "currentPrice": "$225.35",
       "valuation": "고평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -897,7 +889,7 @@
       "strategies": [],
       "category": "가치주",
       "industry": "전력 인프라, 비상 발전기, 에너지 저장",
-      "updatedAt": "2026-12-23T18:56:28+00:00"
+      "updatedAt": "2026-12-23T20:56:25+00:00"
     },
     {
       "ticker": "QQQ",
@@ -905,12 +897,15 @@
       "market": "US",
       "fairPrice": "-",
       "fairPriceReason": "etf",
-      "currentPrice": "$674.81",
+      "currentPrice": "$677.26",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "매수 조건 해제 — 1. 시장 공포 저점 진입: 과매도 해소 · 신호 추적 유지 (익절 회복장 종료 청산 · 손절 -30%)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "스윙주",
+      "industry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
+      "updatedAt": "2026-12-23T20:56:26+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -918,10 +913,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "스윙주",
-      "industry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
-      "updatedAt": "2026-12-23T18:56:28+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "USD",
@@ -929,7 +921,7 @@
       "market": "US",
       "fairPrice": "-",
       "fairPriceReason": "etf",
-      "currentPrice": "$43.68",
+      "currentPrice": "$44.85",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -937,7 +929,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "다우존스 미국 반도체 지수 2배 레버리지 ETF(일일 2배)",
-      "updatedAt": "2026-12-23T18:56:28+00:00"
+      "updatedAt": "2026-12-23T20:56:26+00:00"
     },
     {
       "ticker": "ARM",
@@ -945,12 +937,15 @@
       "market": "US",
       "fairPrice": "$25.51 ~ $34.52",
       "fairPriceReason": null,
-      "currentPrice": "$184.97",
+      "currentPrice": "$187.85",
       "valuation": "고평가",
       "opinion": "관망",
-      "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: 이평선 터치 이탈 (저가 183.02 / 종가 184.97 / 20일 169.34, 50일 190.21, 120일 238.19, 200일 239.24) · 신호 추적 유지",
+      "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: 이평선 터치 이탈 (저가 183.02 / 종가 187.85 / 20일 169.49, 50일 190.27, 120일 238.22, 200일 239.26) · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "반도체 설계 IP, CPU 아키텍처, 라이선스·로열티",
+      "updatedAt": "2026-12-23T20:56:26+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -958,10 +953,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "반도체 설계 IP, CPU 아키텍처, 라이선스·로열티",
-      "updatedAt": "2026-12-23T18:56:29+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "SOXS",
@@ -969,7 +961,7 @@
       "market": "US",
       "fairPrice": "-",
       "fairPriceReason": "etf",
-      "currentPrice": "$37.35",
+      "currentPrice": "$35.56",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -977,7 +969,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "반도체 지수 3배 인버스 레버리지 ETF(일일 3배)",
-      "updatedAt": "2026-12-23T18:56:29+00:00"
+      "updatedAt": "2026-12-23T20:56:27+00:00"
     },
     {
       "ticker": "COHU",
@@ -985,12 +977,15 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$39.23",
+      "currentPrice": "$39.98",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "매수 조건 해제 — 1. 시장 공포 저점 진입: 과매도 해소 · 신호 추적 유지 (익절 회복장 종료 청산 · 손절 -30%)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "반도체 후공정, 테스트·검사 장비, 핸들러",
+      "updatedAt": "2026-12-23T20:56:27+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -998,10 +993,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "반도체 후공정, 테스트·검사 장비, 핸들러",
-      "updatedAt": "2026-12-23T18:56:29+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "SPCX",
@@ -1009,14 +1001,15 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$157.20",
+      "currentPrice": "$154.88",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "신호 추적 유지 — 5. 저항선 돌파 후 눌림 · 추가매수 대기 (익절 +10% · 손절 $142.28 · 최대 60거래일)",
       "marketEvent": "당분간 없음",
-      "strategies": [
-        "5. 저항선 돌파 후 눌림"
-      ],
+      "strategies": [],
+      "category": "성장주",
+      "industry": "우주 산업, 발사체, 위성통신, Starlink",
+      "updatedAt": "2026-12-23T20:56:27+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "방산·우주 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -1024,10 +1017,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "우주 산업, 발사체, 위성통신, Starlink",
-      "updatedAt": "2026-12-23T18:56:30+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "UBER",
@@ -1035,14 +1025,15 @@
       "market": "US",
       "fairPrice": "$49.56 ~ $67.05",
       "fairPriceReason": null,
-      "currentPrice": "$61.44",
+      "currentPrice": "$61.06",
       "valuation": "보통",
       "opinion": "매수",
       "opinionReason": "신호 추적 유지 — 4. 장기선 아래 반등 초입 · 추가매수 대기 (익절 +15% 또는 회복장 종료 청산 · 손절 -8%)",
       "marketEvent": "당분간 없음",
-      "strategies": [
-        "4. 장기선 아래 반등 초입"
-      ],
+      "strategies": [],
+      "category": "성장주",
+      "industry": "모빌리티 플랫폼, 차량 호출, 배달·물류",
+      "updatedAt": "2026-12-23T20:56:27+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -1050,10 +1041,7 @@
       "currentRiskGroupPercent": 0.0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "모빌리티 플랫폼, 차량 호출, 배달·물류",
-      "updatedAt": "2026-12-23T18:56:30+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "AAPL",
@@ -1061,14 +1049,15 @@
       "market": "US",
       "fairPrice": "$201.17 ~ $272.17",
       "fairPriceReason": null,
-      "currentPrice": "$342.80",
+      "currentPrice": "$342.11",
       "valuation": "고평가",
       "opinion": "관망",
       "opinionReason": "신호 추적 유지 — 3. 정상장 볼린저 워시아웃 · 추가매수 대기 (고정 익절 +12% · 종가 지지선 이탈 $322.89 · 비상 손절 -25% · 횡보장 고점·시장 청산)",
       "marketEvent": "당분간 없음",
-      "strategies": [
-        "3. 정상장 볼린저 워시아웃"
-      ],
+      "strategies": [],
+      "category": "혼합주",
+      "industry": "스마트폰, 소비자 전자, 서비스, 자체 반도체",
+      "updatedAt": "2026-12-23T20:56:28+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -1076,10 +1065,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "혼합주",
-      "industry": "스마트폰, 소비자 전자, 서비스, 자체 반도체",
-      "updatedAt": "2026-12-23T18:56:30+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "TSLA",
@@ -1087,7 +1073,7 @@
       "market": "US",
       "fairPrice": "$22.51 ~ $30.45",
       "fairPriceReason": null,
-      "currentPrice": "$393.75",
+      "currentPrice": "$394.44",
       "valuation": "고평가",
       "opinion": "매수",
       "opinionReason": "-",
@@ -1097,7 +1083,7 @@
       ],
       "category": "성장주",
       "industry": "전기차, 에너지 저장, 자율주행, 로보택시, 로봇 연구",
-      "updatedAt": "2026-12-23T18:56:30+00:00"
+      "updatedAt": "2026-12-23T20:56:28+00:00"
     },
     {
       "ticker": "PLTR",
@@ -1105,7 +1091,7 @@
       "market": "US",
       "fairPrice": "$47.77 ~ $64.63",
       "fairPriceReason": null,
-      "currentPrice": "$207.50",
+      "currentPrice": "$207.56",
       "valuation": "고평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -1113,7 +1099,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "AI·빅데이터·방산, AIP, 정부계약, AI 플랫폼",
-      "updatedAt": "2026-12-23T18:56:31+00:00"
+      "updatedAt": "2026-12-23T20:56:28+00:00"
     },
     {
       "ticker": "COIN",
@@ -1121,7 +1107,7 @@
       "market": "US",
       "fairPrice": "적자 상태라 판단 불가",
       "fairPriceReason": "loss_making",
-      "currentPrice": "$97.72",
+      "currentPrice": "$98.21",
       "valuation": "판단 불가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -1129,7 +1115,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "암호화폐 거래소, 수탁·스테이킹, 스테이블코인",
-      "updatedAt": "2026-12-23T18:56:31+00:00"
+      "updatedAt": "2026-12-23T20:56:29+00:00"
     },
     {
       "ticker": "GOOGL",
@@ -1137,7 +1123,7 @@
       "market": "US",
       "fairPrice": "$200.68 ~ $271.50",
       "fairPriceReason": null,
-      "currentPrice": "$288.77",
+      "currentPrice": "$288.88",
       "valuation": "고평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -1145,7 +1131,7 @@
       "strategies": [],
       "category": "혼합주",
       "industry": "디지털 광고, AI 클라우드, 검색, Waymo, TPU",
-      "updatedAt": "2026-12-23T18:56:31+00:00"
+      "updatedAt": "2026-12-23T20:56:29+00:00"
     },
     {
       "ticker": "NVDA",
@@ -1153,7 +1139,7 @@
       "market": "US",
       "fairPrice": "$311.00 ~ $420.77",
       "fairPriceReason": null,
-      "currentPrice": "$139.10",
+      "currentPrice": "$141.05",
       "valuation": "저평가",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -1161,7 +1147,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체, AI GPU, 데이터센터, CUDA",
-      "updatedAt": "2026-12-23T18:56:31+00:00"
+      "updatedAt": "2026-12-23T20:56:29+00:00"
     },
     {
       "ticker": "META",
@@ -1169,7 +1155,7 @@
       "market": "US",
       "fairPrice": "$691.79 ~ $935.95",
       "fairPriceReason": null,
-      "currentPrice": "$730.91",
+      "currentPrice": "$729.11",
       "valuation": "보통",
       "opinion": "관망",
       "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
@@ -1177,7 +1163,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "소셜미디어, 디지털 광고, AI",
-      "updatedAt": "2026-12-23T18:56:32+00:00"
+      "updatedAt": "2026-12-23T20:56:29+00:00"
     }
   ]
 }
