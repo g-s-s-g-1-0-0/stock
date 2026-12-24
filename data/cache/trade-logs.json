@@ -2,10 +2,10 @@
   "meta": {
     "kind": "trade-logs",
     "schedule": "auto",
-    "updatedAt": "2026-12-24T13:00:00Z",
-    "lastSuccessfulRun": "2026-12-24T13:00:00Z",
+    "updatedAt": "2026-12-24T14:00:00Z",
+    "lastSuccessfulRun": "2026-12-24T14:00:00Z",
     "failedReason": null,
-    "appendedOpenTrades": 1,
+    "appendedOpenTrades": 0,
     "closedTrades": 0,
     "correctedClosedStatuses": 0,
     "nasdaqPeakLiquidation": false,
@@ -5684,8 +5684,8 @@
         "trendRank": 2,
         "rankText": "AI 인프라 | 데이터센터, 전력·냉각, GPU 클러스터, HPC, AI 클라우드"
       },
-      "allocationSignalStatus": "보유 중",
-      "entryRiskGroup": "금융·가상자산"
+      "entryRiskGroup": "금융·가상자산",
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-11-09:406f7071348ecaa004ba853e2dd0e60a6bde7a85bb2566b31fc2deef07f653a1",
