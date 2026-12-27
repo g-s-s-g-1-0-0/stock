@@ -178,6 +178,22 @@ def collecting_strategy_code(strategy):
                  "2. 상승 추세 이평선 눌림목": "4", "간편 공포 매수": "2"}.get(strategy))
 
 
+def operator_buy_history(payload, now, retry_slots):
+    """A recorded signal, including a deferred one, survives a lost cooldown."""
+    latest = {}
+    for row in payload.get("rows", []):
+        if not row.get("collectingSystemEntry") or row.get("slotId") in retry_slots:
+            continue
+        code = collecting_strategy_code(row.get("strategy"))
+        at = date_time(row.get("buyTimestamp"))
+        if code not in {"2", "3", "4"} or at is None or at > now:
+            continue
+        key = (row.get("investmentAccountId") or "default", row.get("ticker"), code)
+        if key not in latest or at > latest[key][0]:
+            latest[key] = (at, positive_price(row.get("buyPrice")))
+    return latest
+
+
 def strategy_criterion(code, account, settings, stock):
     rules = STRATEGY_RULES
     if code == "1":
@@ -331,6 +347,8 @@ def send_collecting_notifications(now: datetime | None = None) -> int:
         actual_buys = {}
         operator = recipient.is_admin and recipient.email.lower() == primary_admin
         operator_log = notifications.read_json(notifications.DEFAULT_CURRENT_TRADE_LOGS) if operator else {}
+        retry_slots = set(state.get("collectingRetrySlots", []))
+        system_buys = operator_buy_history(operator_log, now, retry_slots)
         for trade in rows[0].get("personal_trade_logs") or []:
             recorded = date_time(trade.get("collectingRecordedAt"))
             if not trade.get("collectingEntry") or not trade.get("slotId") or recorded is None or recorded > now:
@@ -381,6 +399,9 @@ def send_collecting_notifications(now: datetime | None = None) -> int:
                 last = last or {}
                 last_time = date_time(last.get("at"))
                 previous = (last_time, positive_price(last.get("price"))) if last_time is not None else None
+                system = system_buys.get((account_id, ticker, code))
+                if system and (previous is None or system[0] > previous[0]):
+                    previous = system
                 actual = actual_buys.get((account_id, ticker, code))
                 if actual is not None and (previous is None or actual[0] >= previous[0]):
                     previous = actual
@@ -405,6 +426,7 @@ def send_collecting_notifications(now: datetime | None = None) -> int:
                     next_active.discard(identity)
 
         if pending:
+            signals = []
             if operator:
                 signals = [
                     operator_signal_row(accounts[account_id], ticker, stocks[ticker], entry[1], entry[2], now)
@@ -420,11 +442,22 @@ def send_collecting_notifications(now: datetime | None = None) -> int:
                     for index, trade in zip(positions, allocated, strict=True):
                         rows[index] = trade
                     write_trade_logs(operator_log)
-            body = collecting_email_body(cards, accounts, settings, stocks, technical, snapshot)
-            notifications.send_notification(
-                recipient, "가치투자 계좌별 투자 알림",
-                notifications.append_notification_footer(body, recipient, "opinionChangeEmail"),
-            )
+            # Keep the historical signal even if delivery fails. Only undelivered
+            # rows are excluded from the log fallback on the next attempt.
+            signal_slots = {row["slotId"] for row in signals}
+            try:
+                body = collecting_email_body(cards, accounts, settings, stocks, technical, snapshot)
+                notifications.send_notification(
+                    recipient, "가치투자 계좌별 투자 알림",
+                    notifications.append_notification_footer(body, recipient, "opinionChangeEmail"),
+                )
+            except Exception:
+                if signal_slots:
+                    state["collectingRetrySlots"] = sorted(retry_slots | signal_slots)
+                    notifications.write_json(notifications.NOTIFICATION_STATE, state)
+                raise
+            if signal_slots & retry_slots:
+                state["collectingRetrySlots"] = sorted(retry_slots - signal_slots)
             sent.update(pending)
             state["collecting"] = {"sentKeys": sorted(sent)[-20000:], "updatedAt": now.isoformat()}
             count += 1
