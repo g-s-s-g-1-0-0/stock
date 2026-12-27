@@ -2,8 +2,8 @@
   "meta": {
     "kind": "market-trends",
     "schedule": "0 15 * * 0",
-    "updatedAt": "2026-12-27T14:51:13+00:00",
-    "lastSuccessfulRun": "2026-12-27T14:51:13+00:00",
+    "updatedAt": "2026-12-27T19:20:53+00:00",
+    "lastSuccessfulRun": "2026-12-27T19:20:53+00:00",
     "analysisStatus": "news-verified",
     "failedReason": null
   },
@@ -2567,22 +2567,28 @@
         "전력 인프라 | 전력망, 원전, SMR, 데이터센터 전력, 에너지 저장",
         "우주항공 | 위성, 발사체, 위성통신, 지구관측, SpaceX",
         "전기차·배터리 | 전기차, 배터리, 리튬, 자율주행, 로보택시",
-        "에너지·석유 | Rosebank, 오일, 전력",
-        "자동차 | 중국 모방차, 현대, 전기차",
-        "사이버보안 | AI 사이버 공격, 보안, 위협",
-        "암호화폐 | 트럼프 암호은행, 비트코인, 거래소",
-        "농업 | 농업법, SNAP, 농산물"
+        "사이버보안 | AI 공격, 사이버 공격, Airbnb 투자자",
+        "구리 채굴 | 구리, 채굴 투자, 가격 하락",
+        "암호화폐 | 트럼프 암호은행, UAE 스파이, 비트코인",
+        "농업 보조금 | 트럼프 농업법, SNAP, 농업 안전망",
+        "우주 기술 | SpaceX, Starlink, Starship"
       ],
-      "summary": "인공지능·반도체와 에너지·석유가 주도하며, 사이버보안과 암호화폐, 우주·농업 등 다양한 테마가 시장 관심을 끌고 있습니다.",
+      "summary": "최근 인공지능과 사이버보안, 구리 채굴, 암호화폐, 농업·우주·에너지 등 다양한 테마가 투자자 관심을 끌며 시장은 변동성을 보이고 있습니다.",
       "newsEvidence": [
         {
-          "sector": "AI·반도체",
+          "sector": "AI 반도체",
           "articles": [
             {
-              "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
-              "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+              "title": "U.S., China extend trade truce by six months as Trump weighs AI chip export bill",
+              "url": "https://www.cnbc.com/2026/12/23/trump-china-trade-truce-extension-bessent-greer.html",
               "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-              "publishedAt": "2026-12-26T06:00:01+00:00"
+              "publishedAt": "2026-12-23T22:12:49+00:00"
+            },
+            {
+              "title": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia",
+              "url": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-23T17:10:38+00:00"
             },
             {
               "title": "Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker",
@@ -2591,38 +2597,28 @@
               "publishedAt": "2026-12-23T08:46:15+00:00"
             },
             {
-              "title": "ASML plans lobbying push against U.S. AI chip bill that targeted Nvidia",
-              "url": "https://www.cnbc.com/2026/12/23/asml-ai-chip-export-bill-china.html",
+              "title": "Trump reportedly warns AI chip export curbs risk ‘large-scale trade war’",
+              "url": "https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html",
               "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
-              "publishedAt": "2026-12-23T17:10:38+00:00"
-            }
-          ]
-        },
-        {
-          "sector": "에너지·석유",
-          "articles": [
+              "publishedAt": "2026-12-23T11:06:44+00:00"
+            },
             {
-              "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
-              "url": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
-              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-              "publishedAt": "2026-12-24T06:07:43+00:00"
-            }
-          ]
-        },
-        {
-          "sector": "자동차",
-          "articles": [
-            {
-              "title": "China's lookalike cars are forcing Western automakers into a fight on two fronts",
-              "url": "https://www.cnbc.com/2026/12/27/autos-china-copycat-cars-byd-jlr-evs.html",
-              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-              "publishedAt": "2026-12-27T06:00:01+00:00"
+              "title": "Trump leaves open whether he’ll sign AI chip export control bill",
+              "url": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-23T16:04:16+00:00"
             }
           ]
         },
         {
           "sector": "사이버보안",
           "articles": [
+            {
+              "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
+              "url": "https://www.cnbc.com/2026/12/26/syz-group-2027-market-surprises.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-26T06:00:01+00:00"
+            },
             {
               "title": "AI is accelerating cyberattacks. The playbook looks familiar",
               "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
@@ -2644,6 +2640,17 @@
           ]
         },
         {
+          "sector": "구리 채굴",
+          "articles": [
+            {
+              "title": "Copper faces a $332 billion mining investment gap even as prices slide",
+              "url": "https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-25T02:26:05+00:00"
+            }
+          ]
+        },
+        {
           "sector": "암호화폐",
           "articles": [
             {
@@ -2653,21 +2660,21 @@
               "publishedAt": "2026-12-25T00:22:25+00:00"
             },
             {
+              "title": "Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses",
+              "url": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-24T13:43:10+00:00"
+            },
+            {
               "title": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
               "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
               "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
               "publishedAt": "2026-12-23T21:02:02+00:00"
-            },
-            {
-              "title": "Bitcoin rallies after Anthropic research appears to temper quantum jitters",
-              "url": "https://www.cnbc.com/2026/12/22/bitcoin-rallies-after-as-anthropic-research-tempers-quantum-jitters.html",
-              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
-              "publishedAt": "2026-12-23T00:08:53+00:00"
             }
           ]
         },
         {
-          "sector": "농업",
+          "sector": "농업 보조금",
           "articles": [
             {
               "title": "Trump signs farm bill into law, shoring up ag safety net and delaying SNAP cuts",
@@ -2678,7 +2685,7 @@
           ]
         },
         {
-          "sector": "우주",
+          "sector": "우주 기술",
           "articles": [
             {
               "title": "SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits",
@@ -2695,8 +2702,48 @@
           ]
         },
         {
-          "sector": "부동산",
+          "sector": "에너지",
           "articles": [
+            {
+              "title": "The controversial Rosebank oil field in Britain highlights a global energy tension",
+              "url": "https://www.cnbc.com/2026/12/24/rosebank-oil-field-uk-approval-north-sea.html",
+              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+              "publishedAt": "2026-12-24T06:07:43+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "AI 음성",
+          "articles": [
+            {
+              "title": "AI enters its voice era as OpenAI, Anthropic and Meta vie to win users",
+              "url": "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-23T12:00:01+00:00"
+            },
+            {
+              "title": "OpenAI’s ‘wedding’ report shows the risks of humanizing AI, experts say",
+              "url": "https://www.cnbc.com/2026/12/23/openai-wedding-ai-language-trust.html",
+              "source": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+              "publishedAt": "2026-12-23T04:45:19+00:00"
+            }
+          ]
+        },
+        {
+          "sector": "주식시장 동향",
+          "articles": [
+            {
+              "title": "The stock market hasn’t bottomed yet. Here’s why I’m buying anyway.",
+              "url": "https://www.marketwatch.com/story/the-stock-market-hasnt-bottomed-yet-heres-why-im-buying-anyway-aa98ac39?mod=mw_rss_topstories",
+              "source": "https://feeds.marketwatch.com/marketwatch/topstories/",
+              "publishedAt": "2026-12-27T18:29:00+00:00"
+            },
+            {
+              "title": "Why history gives the stock market a 74.1% chance of rising again in 2027",
+              "url": "https://www.marketwatch.com/story/why-history-gives-the-stock-market-a-74-1-chance-of-rising-again-in-2027-85f05ac2?mod=mw_rss_topstories",
+              "source": "https://feeds.marketwatch.com/marketwatch/topstories/",
+              "publishedAt": "2026-12-27T15:25:00+00:00"
+            },
             {
               "title": "Don’t worry too much about a broad stock-market crash. But these two hot sectors are another story.",
               "url": "https://www.marketwatch.com/story/dont-worry-too-much-about-a-broad-stock-market-crash-but-these-two-hot-sectors-are-another-story-8d6a9507?mod=mw_rss_topstories",
@@ -2706,39 +2753,28 @@
           ]
         },
         {
-          "sector": "소비자기술",
+          "sector": "소비자 재정",
           "articles": [
             {
-              "title": "Christmas Eve rally lifts our stocks — and why we’re not sweating Meta’s glasses setback",
-              "url": "https://www.cnbc.com/investingclub/2026/12/24/christmas-eve-rally-lifts-our-stocks-and-why-were-not-sweating-metas-glasses-setback.html",
+              "title": "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
+              "url": "https://www.cnbc.com/2026/12/23/states-home-energy-rebates-rollout.html",
               "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-              "publishedAt": "2026-12-24T16:44:04+00:00"
-            }
-          ]
-        },
-        {
-          "sector": "금융",
-          "articles": [
-            {
-              "title": "Buffett's children remain in control at Berkshire... for now",
-              "url": "https://www.cnbc.com/2026/12/26/buffetts-children-remain-in-control-at-berkshire-for-now.html",
-              "source": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
-              "publishedAt": "2026-12-26T13:52:10+00:00"
+              "publishedAt": "2026-12-23T13:15:02+00:00"
             }
           ]
         }
       ],
       "newsRanks": [
-        "AI·반도체 | AI 칩, Nvidia, ASML",
-        "에너지·석유 | Rosebank, 오일, 전력",
-        "자동차 | 중국 모방차, 현대, 전기차",
-        "사이버보안 | AI 사이버 공격, 보안, 위협",
-        "암호화폐 | 트럼프 암호은행, 비트코인, 거래소",
-        "농업 | 농업법, SNAP, 농산물",
-        "우주 | SpaceX, Starship, 드론",
-        "부동산 | 주택시장, 임대, 주택가격",
-        "소비자기술 | Meta Glasses, Meta, 가상현실",
-        "금융 | 버핏 자녀, Berkshire Hathaway, 주식"
+        "AI 반도체 | Nvidia, ASML, AI chip export",
+        "사이버보안 | AI 공격, 사이버 공격, Airbnb 투자자",
+        "구리 채굴 | 구리, 채굴 투자, 가격 하락",
+        "암호화폐 | 트럼프 암호은행, UAE 스파이, 비트코인",
+        "농업 보조금 | 트럼프 농업법, SNAP, 농업 안전망",
+        "우주 기술 | SpaceX, Starlink, Starship",
+        "에너지 | Rosebank 유전, 전력 수요, 전기차",
+        "AI 음성 | OpenAI, Anthropic, Meta",
+        "주식시장 동향 | 시장 하락, 투자자 심리, 주가",
+        "소비자 재정 | 주택 보조금, 에너지 보조금, 소비자 혜택"
       ],
       "analysis": {
         "status": "news-verified",
@@ -2753,7 +2789,7 @@
         ],
         "recoveryErrors": []
       },
-      "availableAt": "2026-12-27T14:51:15+00:00"
+      "availableAt": "2026-12-27T19:20:55+00:00"
     }
   ]
 }
