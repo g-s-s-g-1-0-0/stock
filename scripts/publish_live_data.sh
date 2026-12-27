@@ -9,6 +9,9 @@ set -euo pipefail
 
 BRANCH="live-data"
 MESSAGE="${1:-}"
+BASE_FILE="$(git rev-parse --git-path live-data-base)"
+LEDGER=(data/cache/trade-logs.json web/public/api/trade-logs.json data/cache/web-notification-state.json)
+VALIDATOR="$(dirname "$0")/validate_signal_history.py"
 
 # A failed overlay must never turn the old main snapshot into live data.
 fetch_live_data() {
@@ -24,9 +27,14 @@ fetch_live_data() {
 }
 
 overlay_published_data() {
+  # A failed retry in the same checkout must invalidate the previous overlay.
+  : > "$BASE_FILE"
   fetch_live_data
-  git checkout "origin/$BRANCH" -- data web/public/api
-  git rev-parse "origin/$BRANCH" > "$(git rev-parse --git-path live-data-base)"
+  local base
+  base="$(git rev-parse "origin/$BRANCH")"
+  python3 "$VALIDATOR" "$base"
+  git checkout "$base" -- data web/public/api
+  echo "$base" > "$BASE_FILE"
 }
 
 publish_index() {
@@ -37,11 +45,25 @@ publish_index() {
   git config user.name "github-actions[bot]"
   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
   local base parent tree commit attempt
-  base="$(cat "$(git rev-parse --git-path live-data-base)")"
+  base="$(cat "$BASE_FILE")"
+  if [ -z "$base" ]; then
+    echo "::error::A successful live-data overlay is required." >&2
+    exit 1
+  fi
   local search=(data/search_universe.json data/cache/stock-search.json web/public/api/stock-search.json)
   for attempt in 1 2 3; do
     fetch_live_data
     parent="$(git rev-parse "origin/$BRANCH")"
+    # The trade log and its cooldowns form one unit. Include unstaged writes
+    # because the notification job stages its results after the research step.
+    if ! git diff --quiet "$base" "$parent" -- "${LEDGER[@]}"; then
+      if ! git diff --cached --quiet "$base" -- "${LEDGER[@]}" ||
+          ! git diff --quiet -- "${LEDGER[@]}"; then
+        echo "::error::Concurrent signal history change. Refresh from the new live snapshot." >&2
+        exit 1
+      fi
+      git restore --source="$parent" --staged --worktree -- "${LEDGER[@]}"
+    fi
     # A concurrent research job may still have the pre-refresh search index.
     if ! git diff --quiet "$base" "$parent" -- data/search_universe.json; then
       if ! git diff --cached --quiet "$base" -- data/search_universe.json; then
@@ -60,6 +82,7 @@ publish_index() {
       git restore --source="$parent" --staged --worktree -- "${trends[@]}"
     fi
     tree="$(git write-tree)"
+    python3 "$VALIDATOR" "$parent" "$tree"
     if [ "$tree" = "$(git rev-parse "$parent^{tree}")" ]; then
       echo "No live-data changes."
       exit 0
