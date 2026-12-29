@@ -1,7 +1,7 @@
 {
   "meta": {
     "kind": "watchlists",
-    "updatedAt": "2026-12-29T15:02:20Z",
+    "updatedAt": "2026-12-29T16:56:06Z",
     "rowCount": 9
   },
   "rows": [
@@ -82,7 +82,7 @@
         "primary": "market_kr_first",
         "secondary": "registered"
       },
-      "remoteUpdatedAt": "2026-12-21T06:23:04.455789+00:00"
+      "remoteUpdatedAt": "2026-12-29T15:50:16.558676+00:00"
     },
     {
       "id": "71d761c7-b0c3-4a1d-9f10-cc34d5ccb8a6",
@@ -242,7 +242,7 @@
         "primary": "registered",
         "secondary": "registered"
       },
-      "remoteUpdatedAt": "2026-12-21T06:23:04.455798+00:00"
+      "remoteUpdatedAt": "2026-12-29T15:50:16.557183+00:00"
     }
   ]
 }
