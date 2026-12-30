@@ -223,7 +223,7 @@
     "updatedAt": "2026-07-20T00:02:15.464806+00:00"
   },
   "marketExtremes": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "fear": 1,
     "greed": 1
   },
@@ -536,7 +536,7 @@
     "openedAt": "2026-08-16T08:23:12.862536Z",
     "openedByTicker": "MSFT",
     "sawRecovery": false,
-    "updatedAt": "2026-12-30T21:00:00+00:00"
+    "updatedAt": "2026-12-30T23:00:00+00:00"
   },
   "weeklyTrend": {
     "sentKeys": [
