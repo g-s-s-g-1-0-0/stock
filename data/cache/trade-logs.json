@@ -6874,7 +6874,6 @@
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
       "entryIndustry": "S&P500 지수 ETF",
-      "allocationSignalStatus": "보유 중",
       "collectingRecovery": {
         "sourceCommit": "cd6c856fd57c090b3070bf1b3980201879b145c6",
         "strategyCode": "2",
@@ -6887,7 +6886,8 @@
         "availableAt": "2026-12-14T05:23:37Z",
         "trendRank": 99,
         "rankText": ""
-      }
+      },
+      "allocationSignalStatus": "보유 중"
     },
     {
       "slotId": "2026-12-16:bc08084c70a2b89af7d924e7ecaae7c938939678a6905a336751407d32a8c8b6",
@@ -6915,7 +6915,6 @@
       "recommendedAllocationPercent": 0,
       "allocationReason": "매수 시점 보유 현금 부족",
       "entryIndustry": "S&P500 지수 ETF",
-      "allocationSignalStatus": "보유 중",
       "collectingRecovery": {
         "sourceCommit": "cd6c856fd57c090b3070bf1b3980201879b145c6",
         "strategyCode": "2",
@@ -6928,7 +6927,78 @@
         "availableAt": "2026-12-14T05:23:37Z",
         "trendRank": 99,
         "rankText": ""
-      }
+      },
+      "allocationSignalStatus": "보유 중"
+    },
+    {
+      "slotId": "2026-12-31:5c044694e7d6da35fb6b09107c60344553c72babcf0620c6588c22a683f3abfb",
+      "investmentType": "long_term",
+      "investmentAccountId": "cfc679ee-c280-4e4c-bd2b-a2ae7b80e2f2",
+      "investmentAccountName": "일반증권",
+      "collectingSystemEntry": true,
+      "ticker": "QLD",
+      "name": "ProShares Ultra QQQ",
+      "market": "US",
+      "strategy": "공포 구간 매수 (선택)",
+      "buyDate": "2026.12.31",
+      "buyTimestamp": "2026-12-31T06:00:08.257596+09:00",
+      "buyPrice": "$75.32",
+      "currentPrice": "$75.32",
+      "investmentAmount": 0,
+      "allocationRequestedAmount": 2100000,
+      "status": "매수 보류",
+      "sellDate": "-",
+      "sellPrice": "-",
+      "returnPct": 0,
+      "holdingDays": "-",
+      "allocationBasis": {
+        "ticker": "QLD",
+        "signalTime": 1798664408257,
+        "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+        "availableAt": null,
+        "trendRank": 99,
+        "rankText": ""
+      },
+      "allocationSignalStatus": "보유 중",
+      "allocationSource": "account",
+      "allocationStatus": "매수 보류",
+      "recommendedAllocationPercent": 0,
+      "allocationReason": "매수 시점 보유 현금 부족"
+    },
+    {
+      "slotId": "2026-12-31:6802049968aa9c3473678a165b33f80082c99bd9973a1e5c9236b67894008831",
+      "investmentType": "long_term",
+      "investmentAccountId": "cfc679ee-c280-4e4c-bd2b-a2ae7b80e2f2",
+      "investmentAccountName": "일반증권",
+      "collectingSystemEntry": true,
+      "ticker": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "market": "US",
+      "strategy": "공포 구간 매수 (선택)",
+      "buyDate": "2026.12.31",
+      "buyTimestamp": "2026-12-31T06:00:08.257596+09:00",
+      "buyPrice": "$671.17",
+      "currentPrice": "$671.17",
+      "investmentAmount": 0,
+      "allocationRequestedAmount": 900000,
+      "status": "매수 보류",
+      "sellDate": "-",
+      "sellPrice": "-",
+      "returnPct": 0,
+      "holdingDays": "-",
+      "allocationBasis": {
+        "ticker": "VOO",
+        "signalTime": 1798664408257,
+        "industry": "S&P500 지수 ETF",
+        "availableAt": null,
+        "trendRank": 99,
+        "rankText": ""
+      },
+      "allocationSignalStatus": "보유 중",
+      "allocationSource": "account",
+      "allocationStatus": "매수 보류",
+      "recommendedAllocationPercent": 0,
+      "allocationReason": "매수 시점 보유 현금 부족"
     }
   ]
 }
