@@ -1,8 +1,8 @@
 {
   "version": "data-first-paper-v1",
   "startSession": "2026-10-05",
-  "lastSession": "2026-12-29",
-  "observations": 2614,
+  "lastSession": "2026-12-30",
+  "observations": 2658,
   "signalCounts": {
     "data_S3_ma200_distance25_base": 66,
     "data_S3_ma200_distance25_filtered": 58,
@@ -14,14 +14,14 @@
     "data_S4_debt1_filtered": 26,
     "data_S4_eps_growth_base": 30,
     "data_S4_eps_growth_filtered": 24,
-    "data_S7_high52_drawdown30_base": 105,
-    "data_S7_high52_drawdown30_filtered": 59,
-    "data_N_expanded_below200_base": 950,
+    "data_S7_high52_drawdown30_base": 106,
+    "data_S7_high52_drawdown30_filtered": 60,
+    "data_N_expanded_below200_base": 988,
     "data_N_expanded_below200_filtered": 303,
-    "data_N_rsi_ahead_macd_base": 950,
-    "data_N_rsi_ahead_macd_filtered": 27,
-    "data_N_value_laggard_base": 950,
-    "data_N_value_laggard_filtered": 141
+    "data_N_rsi_ahead_macd_base": 988,
+    "data_N_rsi_ahead_macd_filtered": 28,
+    "data_N_value_laggard_base": 988,
+    "data_N_value_laggard_filtered": 148
   },
   "filteredClosed": 13,
   "filteredEntryDates": 5,
@@ -31,7 +31,7 @@
   "collectorHash": "aa0d08cd3744aa0a6681f0e0f539bd888ff491a731adec78e9af7daa8ad5484d",
   "pairs": {
     "S3_ma200_distance25": {
-      "knownObservations": 2565,
+      "knownObservations": 2609,
       "unknownObservations": 49,
       "data_S3_ma200_distance25_base": {
         "closed": 18,
@@ -43,7 +43,7 @@
       }
     },
     "S3_rsi35": {
-      "knownObservations": 2565,
+      "knownObservations": 2609,
       "unknownObservations": 49,
       "data_S3_rsi35_base": {
         "closed": 18,
@@ -56,7 +56,7 @@
     },
     "S3_intraday_positive": {
       "knownObservations": 849,
-      "unknownObservations": 1765,
+      "unknownObservations": 1809,
       "data_S3_intraday_positive_base": {
         "closed": 15,
         "entryDates": 4
@@ -67,8 +67,8 @@
       }
     },
     "S4_debt1": {
-      "knownObservations": 2194,
-      "unknownObservations": 420,
+      "knownObservations": 2232,
+      "unknownObservations": 426,
       "data_S4_debt1_base": {
         "closed": 21,
         "entryDates": 10
@@ -79,8 +79,8 @@
       }
     },
     "S4_eps_growth": {
-      "knownObservations": 2194,
-      "unknownObservations": 420,
+      "knownObservations": 2232,
+      "unknownObservations": 426,
       "data_S4_eps_growth_base": {
         "closed": 21,
         "entryDates": 10
@@ -91,7 +91,7 @@
       }
     },
     "S7_high52_drawdown30": {
-      "knownObservations": 2565,
+      "knownObservations": 2609,
       "unknownObservations": 49,
       "data_S7_high52_drawdown30_base": {
         "closed": 59,
@@ -103,10 +103,10 @@
       }
     },
     "N_expanded_below200": {
-      "knownObservations": 2565,
+      "knownObservations": 2609,
       "unknownObservations": 49,
       "data_N_expanded_below200_base": {
-        "closed": 175,
+        "closed": 176,
         "entryDates": 15
       },
       "data_N_expanded_below200_filtered": {
@@ -115,10 +115,10 @@
       }
     },
     "N_rsi_ahead_macd": {
-      "knownObservations": 2565,
+      "knownObservations": 2609,
       "unknownObservations": 49,
       "data_N_rsi_ahead_macd_base": {
-        "closed": 175,
+        "closed": 176,
         "entryDates": 15
       },
       "data_N_rsi_ahead_macd_filtered": {
@@ -127,10 +127,10 @@
       }
     },
     "N_value_laggard": {
-      "knownObservations": 2194,
-      "unknownObservations": 420,
+      "knownObservations": 2232,
+      "unknownObservations": 426,
       "data_N_value_laggard_base": {
-        "closed": 175,
+        "closed": 176,
         "entryDates": 15
       },
       "data_N_value_laggard_filtered": {
