@@ -1,15 +1,15 @@
 {
   "version": "swing-paired-v1",
   "startSession": "2026-10-05",
-  "lastSession": "2026-12-30",
-  "observations": 2658,
+  "lastSession": "2026-12-31",
+  "observations": 2702,
   "signalCounts": {
     "s7_base": 106,
     "s7_rs_positive": 57,
     "laggard_rebound": 0
   },
-  "filteredClosed": 32,
-  "filteredEntryDates": 11,
+  "filteredClosed": 34,
+  "filteredEntryDates": 12,
   "earliestReviewKST": "2026-12-08",
   "sampleReady": false,
   "status": "collecting",
