@@ -35,14 +35,13 @@
       "2026-12-21T22:00:12.807652+09:00:e1ad8d59a36415f5832bdab70548bafa2b1c601f235eb41edb15d0d840025652",
       "2026-12-21T22:00:12.807652+09:00:f7dce8c9df8fa71c791bb97914a7a3d19e543e452975d78df40b26b28f6b6704",
       "2026-12-31T06:00:08.257596+09:00:06f3c1a15c4bc1fcef05e9a5d7f87888674c0b904b56806b8341781d38c41742",
-      "2026-12-31T06:00:08.257596+09:00:cb119d64228dfef71177c50957f9853b70f9a0957d0cd94d1e72433b1b32439d"
+      "2026-12-31T06:00:08.257596+09:00:cb119d64228dfef71177c50957f9853b70f9a0957d0cd94d1e72433b1b32439d",
+      "2026-12-31T23:00:09.512551+09:00:4e47fa636664b98d8e96c13c771bbcf0fd1528c0b29f4b63734f7d8451051ab8",
+      "2026-12-31T23:00:09.512551+09:00:e1ad8d59a36415f5832bdab70548bafa2b1c601f235eb41edb15d0d840025652"
     ],
-    "updatedAt": "2026-12-31T06:00:08.257596+09:00"
+    "updatedAt": "2026-12-31T23:00:09.512551+09:00"
   },
-  "collectingActive": [
-    "active:60d6c4dc2c251dcd1eaef374f7b6f2568444f0653e1c781f54cc57aba4d50652",
-    "active:cf4a7e30243980d88bd9640bfaa973c585465cdebdbef2bef9c5cb70c612d037"
-  ],
+  "collectingActive": [],
   "collectingLastBuy": {
     "buy:18de8addc3b17cf094977dc56b4f4bb15c8cf42ac793213be9164d4147b2b9d4": {
       "at": "2026-11-09T10:00:11.118374+09:00",
@@ -530,13 +529,13 @@
     "updatedAt": "2026-07-15T04:59:59.592963+00:00"
   },
   "strategySeason": {
-    "open": true,
-    "sawRecovery": false,
-    "nonRecoveryStreak": 0,
     "nonRecoverySession": null,
+    "nonRecoveryStreak": 0,
+    "open": true,
     "openedAt": "2026-08-16T08:23:12.862536Z",
     "openedByTicker": "MSFT",
-    "updatedAt": "2026-12-31T13:00:00+00:00"
+    "sawRecovery": false,
+    "updatedAt": "2026-12-31T14:00:00+00:00"
   },
   "weeklyTrend": {
     "sentKeys": [
