@@ -2,8 +2,8 @@
   "meta": {
     "kind": "stocks",
     "schedule": "derived",
-    "updatedAt": "2027-01-01T14:57:37+00:00",
-    "lastSuccessfulRun": "2027-01-01T14:57:37+00:00",
+    "updatedAt": "2027-01-01T15:02:31+00:00",
+    "lastSuccessfulRun": "2027-01-01T15:02:31+00:00",
     "failedReason": null
   },
   "rows": [
@@ -18,9 +18,10 @@
       "opinion": "관망",
       "opinionReason": "신호 추적 유지 — 4. 장기선 아래 반등 초입 · 추가매수 대기 (익절 +15% 또는 회복장 종료 청산 · 손절 -8%)",
       "marketEvent": "당분간 없음",
-      "strategies": [
-        "4. 장기선 아래 반등 초입"
-      ],
+      "strategies": [],
+      "category": "스윙주",
+      "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
+      "updatedAt": "2027-01-01T15:01:48+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -28,10 +29,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "스윙주",
-      "industry": "나스닥100 지수 2배 레버리지 ETF(일일 2배)",
-      "updatedAt": "2027-01-01T13:50:55+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "VOO",
@@ -47,7 +45,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "S&P500 지수 ETF",
-      "updatedAt": "2027-01-01T13:50:56+00:00"
+      "updatedAt": "2027-01-01T15:01:48+00:00"
     },
     {
       "ticker": "418660",
@@ -63,7 +61,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "나스닥100 지수 2배 레버리지 ETF(합성)",
-      "updatedAt": "2027-01-01T13:50:58+00:00"
+      "updatedAt": "2027-01-01T15:01:50+00:00"
     },
     {
       "ticker": "360750",
@@ -79,7 +77,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "S&P500 지수 ETF",
-      "updatedAt": "2027-01-01T13:50:59+00:00"
+      "updatedAt": "2027-01-01T15:01:51+00:00"
     },
     {
       "ticker": "435420",
@@ -95,7 +93,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "나스닥100·국내 채권 혼합 ETF",
-      "updatedAt": "2027-01-01T13:51:01+00:00"
+      "updatedAt": "2027-01-01T15:01:53+00:00"
     },
     {
       "ticker": "133690",
@@ -111,7 +109,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "나스닥100 지수 ETF",
-      "updatedAt": "2027-01-01T13:51:03+00:00"
+      "updatedAt": "2027-01-01T15:01:54+00:00"
     },
     {
       "ticker": "000150",
@@ -127,7 +125,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "지주회사, 전자소재 CCL, 로봇·에너지 계열사",
-      "updatedAt": "2027-01-01T13:51:04+00:00"
+      "updatedAt": "2027-01-01T15:01:56+00:00"
     },
     {
       "ticker": "000660",
@@ -143,7 +141,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체, 메모리, HBM, AI 메모리, DRAM",
-      "updatedAt": "2027-01-01T13:51:06+00:00"
+      "updatedAt": "2027-01-01T15:01:58+00:00"
     },
     {
       "ticker": "005380",
@@ -159,7 +157,7 @@
       "strategies": [],
       "category": "가치주",
       "industry": "자동차, 전기차, 하이브리드, 자율주행·SDV",
-      "updatedAt": "2027-01-01T13:51:08+00:00"
+      "updatedAt": "2027-01-01T15:01:59+00:00"
     },
     {
       "ticker": "005930",
@@ -173,6 +171,9 @@
       "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: QQQ 이격 -4.0% < -3% · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "혼합주",
+      "industry": "반도체, 메모리·파운드리, 스마트폰, 소비자 가전",
+      "updatedAt": "2027-01-01T15:02:01+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
       "recommendedAllocationPercent": 0,
@@ -180,10 +181,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 12.5,
       "openPositionCount": 3,
-      "maxPositionCount": 8,
-      "category": "혼합주",
-      "industry": "반도체, 메모리·파운드리, 스마트폰, 소비자 가전",
-      "updatedAt": "2027-01-01T13:51:09+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "011070",
@@ -197,6 +195,9 @@
       "opinionReason": "매수 조건 해제 — 5. 저항선 돌파 후 눌림: 추세형 매수 허용 구간 종료 · 신호 추적 유지 (익절 +10% · 손절 ₩324,760 · 최대 60거래일)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "카메라 모듈, 반도체 패키지 기판·FC-BGA, 자동차 전장",
+      "updatedAt": "2027-01-01T15:02:02+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -204,10 +205,7 @@
       "currentRiskGroupPercent": 17.5,
       "postRiskGroupPercent": 30,
       "openPositionCount": 4,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "카메라 모듈, 반도체 패키지 기판·FC-BGA, 자동차 전장",
-      "updatedAt": "2027-01-01T13:51:11+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "039030",
@@ -223,7 +221,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체 레이저 장비, HBM·AI 반도체, 레이저 어닐링, 그루빙·다이싱",
-      "updatedAt": "2027-01-01T13:51:12+00:00"
+      "updatedAt": "2027-01-01T15:02:03+00:00"
     },
     {
       "ticker": "042700",
@@ -239,7 +237,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체 장비, HBM 패키징, TC본더, 열압착 본딩",
-      "updatedAt": "2027-01-01T13:51:14+00:00"
+      "updatedAt": "2027-01-01T15:02:05+00:00"
     },
     {
       "ticker": "277810",
@@ -253,6 +251,9 @@
       "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: QQQ 이격 -4.0% < -3% · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "협동로봇, 자동화, AI 로보틱스",
+      "updatedAt": "2027-01-01T15:02:06+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
       "recommendedAllocationPercent": 0,
@@ -260,10 +261,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 3,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "협동로봇, 자동화, AI 로보틱스",
-      "updatedAt": "2027-01-01T13:51:15+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "278470",
@@ -277,6 +275,9 @@
       "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: QQQ 이격 -4.0% < -3% · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스",
+      "updatedAt": "2027-01-01T15:02:08+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "매수 신호 시점 시장 트렌드 데이터 없음 · Top 5 확인 불가",
       "recommendedAllocationPercent": 0,
@@ -284,10 +285,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 3,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "글로벌 K-뷰티, 뷰티테크, 홈 뷰티 디바이스, D2C·소셜커머스",
-      "updatedAt": "2027-01-01T13:51:17+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "AEHR",
@@ -297,13 +295,13 @@
       "fairPriceReason": "loss_making",
       "currentPrice": "$44.25",
       "valuation": "판단 불가",
-      "opinion": "매도",
-      "opinionReason": "7. 이평선 눌림 반등 · 손절 기준 도달 -8.65% [이평선 눌림 반등 기준 -8%]",
+      "opinion": "관망",
+      "opinionReason": "관망 — 현재 신규 매수 조건 미충족",
       "marketEvent": "당분간 없음",
       "strategies": [],
       "category": "성장주",
       "industry": "반도체, 반도체 테스트 장비, 후공정 검사",
-      "updatedAt": "2027-01-01T13:51:18+00:00"
+      "updatedAt": "2027-01-01T15:02:09+00:00"
     },
     {
       "ticker": "AMD",
@@ -317,6 +315,9 @@
       "opinionReason": "매수 조건 해제 — 1. 시장 공포 저점 진입: 200일선 위 회복 · 보유 유지 (익절 회복장 종료 청산 · 손절 -30%)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
+      "updatedAt": "2027-01-01T15:02:09+00:00",
       "allocationStatus": "진입 가능",
       "allocationReason": "",
       "recommendedAllocationPercent": 12.5,
@@ -324,10 +325,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 12.5,
       "openPositionCount": 0,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "반도체, CPU·GPU, AI 가속기, 데이터센터 GPU",
-      "updatedAt": "2027-01-01T13:51:18+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "ASTS",
@@ -343,7 +341,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "우주 산업, 위성통신, LEO 위성, D2D 통신",
-      "updatedAt": "2027-01-01T13:51:19+00:00"
+      "updatedAt": "2027-01-01T15:02:10+00:00"
     },
     {
       "ticker": "ASX",
@@ -357,6 +355,9 @@
       "opinionReason": "매수 조건 해제 — 1. 시장 공포 저점 진입: 과매도 해소 · 신호 추적 유지 (익절 회복장 종료 청산 · 손절 -30%)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
+      "updatedAt": "2027-01-01T15:02:10+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -364,10 +365,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "반도체 후공정, 패키징·테스트·EMS, 첨단패키징",
-      "updatedAt": "2027-01-01T13:51:20+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "BE",
@@ -380,9 +378,10 @@
       "opinion": "관망",
       "opinionReason": "신호 추적 유지 — 4. 장기선 아래 반등 초입 · 추가매수 대기 (익절 +15% 또는 회복장 종료 청산 · 손절 -8%)",
       "marketEvent": "당분간 없음",
-      "strategies": [
-        "4. 장기선 아래 반등 초입"
-      ],
+      "strategies": [],
+      "category": "성장주",
+      "industry": "연료전지, 분산 발전, 데이터센터 전력 공급",
+      "updatedAt": "2027-01-01T15:02:11+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -390,10 +389,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "연료전지, 분산 발전, 데이터센터 전력 공급",
-      "updatedAt": "2027-01-01T13:51:21+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "CIFR",
@@ -409,7 +405,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, HPC",
-      "updatedAt": "2027-01-01T13:51:21+00:00"
+      "updatedAt": "2027-01-01T15:02:11+00:00"
     },
     {
       "ticker": "CRDO",
@@ -425,7 +421,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체, 데이터센터 네트워크, 고속 인터커넥트·AEC",
-      "updatedAt": "2027-01-01T13:51:22+00:00"
+      "updatedAt": "2027-01-01T15:02:12+00:00"
     },
     {
       "ticker": "HOOG",
@@ -441,7 +437,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "Robinhood(HOOD) 단일종목 2배 레버리지 ETF(일일 2배)",
-      "updatedAt": "2027-01-01T13:51:22+00:00"
+      "updatedAt": "2027-01-01T15:02:12+00:00"
     },
     {
       "ticker": "INTC",
@@ -455,6 +451,9 @@
       "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: QQQ 이격 -4.0% < -3% · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "반도체, 데이터센터·AI 서버 칩, 파운드리, 네트워크·5G",
+      "updatedAt": "2027-01-01T15:02:13+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -462,10 +461,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "반도체, 데이터센터·AI 서버 칩, 파운드리, 네트워크·5G",
-      "updatedAt": "2027-01-01T13:51:23+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "IONQ",
@@ -481,7 +477,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "양자컴퓨팅, 이온트랩, 양자 네트워크",
-      "updatedAt": "2027-01-01T13:51:24+00:00"
+      "updatedAt": "2027-01-01T15:02:13+00:00"
     },
     {
       "ticker": "IREN",
@@ -497,7 +493,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "AI 컴퓨팅·비트코인 채굴, 데이터센터, GPU 클라우드, HPC",
-      "updatedAt": "2027-01-01T13:51:25+00:00"
+      "updatedAt": "2027-01-01T15:02:13+00:00"
     },
     {
       "ticker": "LITE",
@@ -511,6 +507,9 @@
       "opinionReason": "매수 조건 해제 — 1. 시장 공포 저점 진입: 과매도 해소 · 신호 추적 유지 (익절 회복장 종료 청산 · 손절 -30%)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "광통신·데이터센터용 광부품, 트랜시버, 광송수신기",
+      "updatedAt": "2027-01-01T15:02:14+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -518,10 +517,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "광통신·데이터센터용 광부품, 트랜시버, 광송수신기",
-      "updatedAt": "2027-01-01T13:51:25+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "MU",
@@ -537,7 +533,7 @@
       "strategies": [],
       "category": "혼합주",
       "industry": "반도체, 메모리, DRAM, NAND, HBM",
-      "updatedAt": "2027-01-01T13:51:26+00:00"
+      "updatedAt": "2027-01-01T15:02:14+00:00"
     },
     {
       "ticker": "NBIS",
@@ -553,7 +549,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "AI 인프라, AI 클라우드, GPU 클러스터, 데이터센터",
-      "updatedAt": "2027-01-01T13:51:26+00:00"
+      "updatedAt": "2027-01-01T15:02:15+00:00"
     },
     {
       "ticker": "PL",
@@ -569,7 +565,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "우주 산업, 위성 지구관측 데이터, 위성 이미지",
-      "updatedAt": "2027-01-01T13:51:27+00:00"
+      "updatedAt": "2027-01-01T15:02:15+00:00"
     },
     {
       "ticker": "RKLB",
@@ -585,7 +581,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "우주 산업, 발사체, 위성·우주 시스템, 미사일 방어 위성",
-      "updatedAt": "2027-01-01T13:51:28+00:00"
+      "updatedAt": "2027-01-01T15:02:15+00:00"
     },
     {
       "ticker": "SNDK",
@@ -601,7 +597,7 @@
       "strategies": [],
       "category": "가치주",
       "industry": "반도체, 플래시 스토리지, NAND, SSD",
-      "updatedAt": "2027-01-01T13:51:28+00:00"
+      "updatedAt": "2027-01-01T15:02:16+00:00"
     },
     {
       "ticker": "SOXL",
@@ -617,7 +613,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "NYSE 반도체 지수 3배 레버리지 ETF(일일 3배)",
-      "updatedAt": "2027-01-01T13:51:29+00:00"
+      "updatedAt": "2027-01-01T15:02:16+00:00"
     },
     {
       "ticker": "STX",
@@ -633,7 +629,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "AI 인프라, 대용량 HDD, 스토리지, 데이터센터 저장장치",
-      "updatedAt": "2027-01-01T13:51:30+00:00"
+      "updatedAt": "2027-01-01T15:02:17+00:00"
     },
     {
       "ticker": "COHR",
@@ -649,7 +645,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "광학·레이저, 광인터커넥트, AI 데이터센터 부품",
-      "updatedAt": "2027-01-01T13:51:30+00:00"
+      "updatedAt": "2027-01-01T15:02:18+00:00"
     },
     {
       "ticker": "GLW",
@@ -663,6 +659,9 @@
       "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: QQQ 이격 -4.0% < -3% · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "광통신 인프라, 특수유리, 광케이블, AI 데이터센터 광섬유",
+      "updatedAt": "2027-01-01T15:02:18+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -670,10 +669,7 @@
       "currentRiskGroupPercent": 17.5,
       "postRiskGroupPercent": 30,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "광통신 인프라, 특수유리, 광케이블, AI 데이터센터 광섬유",
-      "updatedAt": "2027-01-01T13:51:31+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "ALAB",
@@ -689,7 +685,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체, AI 데이터센터 연결, PCIe·CXL 인터커넥트, 리타이머",
-      "updatedAt": "2027-01-01T13:51:32+00:00"
+      "updatedAt": "2027-01-01T15:02:18+00:00"
     },
     {
       "ticker": "VRT",
@@ -703,6 +699,9 @@
       "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: QQQ 이격 -4.0% < -3% · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "AI 인프라, 데이터센터 전력·냉각, 액침냉각, UPS",
+      "updatedAt": "2027-01-01T15:02:19+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -710,10 +709,7 @@
       "currentRiskGroupPercent": 17.5,
       "postRiskGroupPercent": 30,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "AI 인프라, 데이터센터 전력·냉각, 액침냉각, UPS",
-      "updatedAt": "2027-01-01T13:51:33+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "079550",
@@ -727,6 +723,9 @@
       "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: QQQ 이격 -4.0% < -3% · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "방산, 유도무기, 레이더, 무인체계·드론, 위성",
+      "updatedAt": "2027-01-01T15:02:20+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -734,10 +733,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "방산, 유도무기, 레이더, 무인체계·드론, 위성",
-      "updatedAt": "2027-01-01T13:51:34+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "WULF",
@@ -753,7 +749,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "HPC 데이터센터 임대, 비트코인 채굴",
-      "updatedAt": "2027-01-01T13:51:35+00:00"
+      "updatedAt": "2027-01-01T15:02:21+00:00"
     },
     {
       "ticker": "CRWV",
@@ -769,7 +765,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "AI 인프라, GPU 클라우드, 데이터센터",
-      "updatedAt": "2027-01-01T13:51:35+00:00"
+      "updatedAt": "2027-01-01T15:02:21+00:00"
     },
     {
       "ticker": "LRCX",
@@ -783,6 +779,9 @@
       "opinionReason": "매수 조건 해제 — 6. 하락 추세 이탈 시도: 추세형 매수 허용 구간 종료 · 신호 추적 유지 (익절 +12% · 손절 $166.07 · 최대 60거래일)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "혼합주",
+      "industry": "반도체 장비, 식각·증착",
+      "updatedAt": "2027-01-01T15:02:22+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -790,10 +789,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "혼합주",
-      "industry": "반도체 장비, 식각·증착",
-      "updatedAt": "2027-01-01T13:51:36+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "AMAT",
@@ -809,7 +805,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체 제조장비, 증착·식각, 계측·검사, 디스플레이 장비",
-      "updatedAt": "2027-01-01T13:51:37+00:00"
+      "updatedAt": "2027-01-01T15:02:22+00:00"
     },
     {
       "ticker": "TER",
@@ -825,7 +821,7 @@
       "strategies": [],
       "category": "혼합주",
       "industry": "반도체 테스트 장비, 자동화 테스트, 협동로봇",
-      "updatedAt": "2027-01-01T13:51:37+00:00"
+      "updatedAt": "2027-01-01T15:02:22+00:00"
     },
     {
       "ticker": "VST",
@@ -839,6 +835,9 @@
       "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: QQQ 이격 -4.0% < -3% · 신호 추적 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "전력 발전·소매, 원전·가스, 데이터센터 전력 공급",
+      "updatedAt": "2027-01-01T15:02:23+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -846,10 +845,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 3,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "전력 발전·소매, 원전·가스, 데이터센터 전력 공급",
-      "updatedAt": "2027-01-01T13:51:38+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "GNRC",
@@ -863,6 +859,9 @@
       "opinionReason": "매수 조건 해제 — 7. 이평선 눌림 반등: QQQ 이격 -4.0% < -3% · 보유 유지",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "가치주",
+      "industry": "전력 인프라, 비상 발전기, 에너지 저장",
+      "updatedAt": "2027-01-01T15:02:23+00:00",
       "allocationStatus": "진입 가능",
       "allocationReason": "",
       "recommendedAllocationPercent": 12.5,
@@ -870,10 +869,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 12.5,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "가치주",
-      "industry": "전력 인프라, 비상 발전기, 에너지 저장",
-      "updatedAt": "2027-01-01T13:51:38+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "QQQ",
@@ -887,6 +883,9 @@
       "opinionReason": "매수 조건 해제 — 1. 시장 공포 저점 진입: 과매도 해소 · 신호 추적 유지 (익절 회복장 종료 청산 · 손절 -30%)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "스윙주",
+      "industry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
+      "updatedAt": "2027-01-01T15:02:24+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -894,10 +893,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "스윙주",
-      "industry": "나스닥100 지수 ETF(1배), 대형 기술·성장주 묶음",
-      "updatedAt": "2027-01-01T13:51:39+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "USD",
@@ -913,7 +909,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "다우존스 미국 반도체 지수 2배 레버리지 ETF(일일 2배)",
-      "updatedAt": "2027-01-01T13:51:40+00:00"
+      "updatedAt": "2027-01-01T15:02:24+00:00"
     },
     {
       "ticker": "ARM",
@@ -929,7 +925,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체 설계 IP, CPU 아키텍처, 라이선스·로열티",
-      "updatedAt": "2027-01-01T13:51:40+00:00"
+      "updatedAt": "2027-01-01T15:02:25+00:00"
     },
     {
       "ticker": "SOXS",
@@ -945,7 +941,7 @@
       "strategies": [],
       "category": "스윙주",
       "industry": "반도체 지수 3배 인버스 레버리지 ETF(일일 3배)",
-      "updatedAt": "2027-01-01T13:51:41+00:00"
+      "updatedAt": "2027-01-01T15:02:25+00:00"
     },
     {
       "ticker": "COHU",
@@ -959,6 +955,9 @@
       "opinionReason": "매수 조건 해제 — 1. 시장 공포 저점 진입: 과매도 해소 · 신호 추적 유지 (익절 회복장 종료 청산 · 손절 -30%)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "반도체 후공정, 테스트·검사 장비, 핸들러",
+      "updatedAt": "2027-01-01T15:02:26+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "반도체·AI 인프라 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -966,10 +965,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "반도체 후공정, 테스트·검사 장비, 핸들러",
-      "updatedAt": "2027-01-01T13:51:42+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "SPCX",
@@ -983,6 +979,9 @@
       "opinionReason": "매수 조건 해제 — 5. 저항선 돌파 후 눌림: 추세형 매수 허용 구간 종료 · 신호 추적 유지 (익절 +10% · 손절 $142.28 · 최대 60거래일)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "성장주",
+      "industry": "우주 산업, 발사체, 위성통신, Starlink",
+      "updatedAt": "2027-01-01T15:02:26+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "방산·우주 산업 비중 20% 한도 초과",
       "recommendedAllocationPercent": 0,
@@ -990,10 +989,7 @@
       "currentRiskGroupPercent": 12.5,
       "postRiskGroupPercent": 25,
       "openPositionCount": 2,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "우주 산업, 발사체, 위성통신, Starlink",
-      "updatedAt": "2027-01-01T13:51:43+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "UBER",
@@ -1006,9 +1002,10 @@
       "opinion": "매수",
       "opinionReason": "신호 추적 유지 — 4. 장기선 아래 반등 초입 · 추가매수 대기 (익절 +15% 또는 회복장 종료 청산 · 손절 -8%)",
       "marketEvent": "당분간 없음",
-      "strategies": [
-        "4. 장기선 아래 반등 초입"
-      ],
+      "strategies": [],
+      "category": "성장주",
+      "industry": "모빌리티 플랫폼, 차량 호출, 배달·물류",
+      "updatedAt": "2027-01-01T15:02:27+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -1016,10 +1013,7 @@
       "currentRiskGroupPercent": 0.0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "성장주",
-      "industry": "모빌리티 플랫폼, 차량 호출, 배달·물류",
-      "updatedAt": "2027-01-01T13:51:43+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "AAPL",
@@ -1033,6 +1027,9 @@
       "opinionReason": "매수 조건 해제 — 3. 정상장 볼린저 워시아웃: 워시아웃·정상장 조건 이탈 · 신호 추적 유지 (고정 익절 +12% · 종가 지지선 이탈 $322.89 · 비상 손절 -25% · 횡보장 고점·시장 청산)",
       "marketEvent": "당분간 없음",
       "strategies": [],
+      "category": "혼합주",
+      "industry": "스마트폰, 소비자 전자, 서비스, 자체 반도체",
+      "updatedAt": "2027-01-01T15:02:27+00:00",
       "allocationStatus": "매수 보류",
       "allocationReason": "메가트렌드 Top 5 미충족",
       "recommendedAllocationPercent": 0,
@@ -1040,10 +1037,7 @@
       "currentRiskGroupPercent": 0,
       "postRiskGroupPercent": 0,
       "openPositionCount": 1,
-      "maxPositionCount": 8,
-      "category": "혼합주",
-      "industry": "스마트폰, 소비자 전자, 서비스, 자체 반도체",
-      "updatedAt": "2027-01-01T13:51:44+00:00"
+      "maxPositionCount": 8
     },
     {
       "ticker": "TSLA",
@@ -1059,7 +1053,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "전기차, 에너지 저장, 자율주행, 로보택시, 로봇 연구",
-      "updatedAt": "2027-01-01T13:51:45+00:00"
+      "updatedAt": "2027-01-01T15:02:27+00:00"
     },
     {
       "ticker": "PLTR",
@@ -1075,7 +1069,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "AI·빅데이터·방산, AIP, 정부계약, AI 플랫폼",
-      "updatedAt": "2027-01-01T13:51:45+00:00"
+      "updatedAt": "2027-01-01T15:02:28+00:00"
     },
     {
       "ticker": "COIN",
@@ -1091,7 +1085,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "암호화폐 거래소, 수탁·스테이킹, 스테이블코인",
-      "updatedAt": "2027-01-01T13:51:46+00:00"
+      "updatedAt": "2027-01-01T15:02:28+00:00"
     },
     {
       "ticker": "GOOGL",
@@ -1107,7 +1101,7 @@
       "strategies": [],
       "category": "혼합주",
       "industry": "디지털 광고, AI 클라우드, 검색, Waymo, TPU",
-      "updatedAt": "2027-01-01T13:51:46+00:00"
+      "updatedAt": "2027-01-01T15:02:29+00:00"
     },
     {
       "ticker": "NVDA",
@@ -1123,7 +1117,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "반도체, AI GPU, 데이터센터, CUDA",
-      "updatedAt": "2027-01-01T13:51:47+00:00"
+      "updatedAt": "2027-01-01T15:02:29+00:00"
     },
     {
       "ticker": "META",
@@ -1139,7 +1133,7 @@
       "strategies": [],
       "category": "성장주",
       "industry": "소셜미디어, 디지털 광고, AI",
-      "updatedAt": "2027-01-01T13:51:48+00:00"
+      "updatedAt": "2027-01-01T15:02:30+00:00"
     }
   ]
 }
